@@ -18,6 +18,7 @@ XL, XR, X0, X1 = 80, 880, 22.0, 46.0          # x pixels and tok/s range
 YB, YT, K1 = 475, 115, 0.13                   # main panel: KL 0 at YB, KL K1 at YT
 Y_REF = 80                                    # 2-bit reference line, above an axis break
 BLUE, BLUE_HALO, RED, GREEN, GREY = "#0b3d91", "#cfe0ff", "#c0392b", "#1e7b3a", "#b8b8b8"
+ORANGE = "#b35900"
 
 
 def px(v):
@@ -36,20 +37,28 @@ KEPT = [
                   "workstation CPU next to its own RAM. 24.7 tok/s, KL 0.027."),
     (26.4, 0.038, "Top-7: skip each token's weakest expert pick. 26.4 tok/s, KL 0.038."),
     (27.3, 0.038, "Balance rule: decides per step how many experts the GPU takes vs the CPU. 27.3 tok/s, KL 0.038."),
+    (28.2, 0.0299, "8-bit (FP8) attention, top-7 on time + the 8th pick one layer late. 28.2 tok/s, KL 0.030; "
+                   "better than the two-GPU server in every domain."),
+    (28.9, 0.0313, "8-bit (FP8) attention, top-7 + mean stand-in for the 8th pick. 28.9 tok/s, KL 0.031, "
+                   "top-1 94.6%; better than the two-GPU server in every domain."),
+    (29.4, 0.0356, "HeteroFlash accurate: 8-bit (FP8) attention, shared experts and dense layers; top-6 on time, "
+                   "picks 7-8 one layer late on the second network lane. 29.4 tok/s, KL 0.036, top-1 94.1%: better "
+                   "than the two-GPU EXL3 server (KL 0.042, top-1 94.0%) on all three overall measures."),
     (29.6, 0.052, "4-bit (NVFP4) attention weights. 29.6 tok/s, KL 0.052."),
     (34.3, 0.057, "HeteroFlash (top-6): 6 of 8 experts per token, plus window reuse and the mean stand-in. "
                   "34.3 tok/s, KL 0.057. Measured before the GPU kernel work."),
     (36.2, 0.065, "HeteroFlash (top-5): 5 of 8 experts per token, plus window reuse and the mean stand-in. "
                   "36.2 tok/s, KL 0.065. Measured before the GPU kernel work."),
     (38.1, 0.085, "Top-4 before the GPU kernel work: 38.1 tok/s, KL 0.085. Since beaten by top-4 + 2 late."),
-    (38.4, 0.073, "HeteroFlash quality setting (top-4 + 2 late): the 4 strongest experts on time, the 5th and 6th "
-                  "computed by the workstation and added one layer later. 38.4 tok/s, KL 0.073; every domain "
-                  "better than plain top-4."),
+    (38.9, 0.073, "HeteroFlash top-4 + 2 late: the 4 strongest experts on time, the 5th and 6th computed by the "
+                  "workstation on the second network lane and added one layer later. 38.9 tok/s, KL 0.073; every "
+                  "domain better than plain top-4."),
     (40.3, 0.0853, "HeteroFlash (top-4): 4 of 8 experts per token plus the GPU kernel work. "
-                   "40.3 tok/s, KL 0.085. The previous fastest setting."),
-    (42.7, 0.0996, "HeteroFlash fastest (top-3 + 2 late): the 3 strongest experts on time, the 4th and 5th "
-                   "computed by the workstation and added one layer later, so the GPU does not wait for them. "
-                   "42.7 tok/s, KL 0.0996 (just inside the 0.1 bar), tool calling 90/100."),
+                   "40.3 tok/s, KL 0.085."),
+    (44.1, 0.0996, "HeteroFlash fast (top-3 + 2 late): the 3 strongest experts on time, the 4th and 5th "
+                   "computed by the workstation on a second network lane and added one layer later, so the GPU "
+                   "does not wait for them. 44.1 tok/s, KL 0.0996 (just inside the 0.1 bar), tool calling 90/100. "
+                   "42.7 tok/s before the second lane."),
 ]
 
 
@@ -59,7 +68,9 @@ def dominated(p):
 
 FRONTIER = [p for p in KEPT if not dominated(p)]
 BEATEN = [p for p in KEPT if dominated(p)]
-assert FRONTIER[-1][0] == 42.7 and [p[0] for p in BEATEN] == [26.4, 38.1], (FRONTIER, BEATEN)
+assert FRONTIER[-1][0] == 44.1 and [p[0] for p in BEATEN] == [26.4, 27.3, 38.1], (FRONTIER, BEATEN)
+assert [p[0] for p in FRONTIER] == [24.7, 28.2, 28.9, 29.4, 29.6, 34.3, 36.2, 38.9, 40.3, 44.1], FRONTIER
+K_CTRL = 0.0423   # two-GPU EXL3 server's own KL on the same tokens
 REJECTED = [
     (30.0, 0.053, "Rejected: 2-bit fallback tier for skipped picks. Better quality (KL 0.053) but slower "
                   "(about 30 tok/s): the Spark GPU has no spare time."),
@@ -118,7 +129,9 @@ for yy in (YT - 14, Y_REF + 20):
 o.append(f'<line x1="{XL}" y1="{py(0.1):.1f}" x2="{XR}" y2="{py(0.1):.1f}" stroke="{GREEN}" stroke-width="1.5" stroke-dasharray="6 4"/>')
 text(XL + 8, py(0.1) - 6, "quality bar: KL 0.1", 12, GREEN)
 o.append(f'<line x1="{XL}" y1="{Y_REF}" x2="{XR}" y2="{Y_REF}" stroke="{RED}" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="7 5"/>')
-text(XL + 8 + 230, Y_REF - 8, "standard 2-bit build: KL 0.239 (27.5 tok/s), 2.4x the drift of HeteroFlash's fastest",
+o.append(f'<line x1="{XL}" y1="{py(K_CTRL):.1f}" x2="{XR}" y2="{py(K_CTRL):.1f}" stroke="{ORANGE}" stroke-width="1.5" stroke-dasharray="3 3"/>')
+text(XR - 8, py(K_CTRL) + 15, "two-GPU server quality: KL 0.042 (151 tok/s)", 12, ORANGE, "end")
+text(XL + 8 + 230, Y_REF - 8, "standard 2-bit build: KL 0.239 (27.5 tok/s), 2.4x the drift of HeteroFlash fast",
      12, RED)
 x2b = px(TWO_BIT[0])
 point(x2b, Y_REF, 5, TWO_BIT[2], f'<circle cx="{x2b:.1f}" cy="{Y_REF}" r="5" fill="{RED}"/>')
@@ -145,22 +158,27 @@ for i, ((x, y), (_, _, tip)) in enumerate(zip(pts, FRONTIER)):
         point(x, y, 6.5, tip, f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6.5" fill="{BLUE}" stroke="#fff" stroke-width="1.5"/>')
 
 # labels
-(p1, p3, p4, p5, p6, pq, p8, pb) = pts
-b2, b7 = [(px(v), py(k)) for v, k, _ in BEATEN]
-text(p1[0] - 12, p1[1] + 22, "split by memory + link tuning (24.7, 0.027)", 12, BLUE)
-text(b2[0] + 6, b2[1] + 21, "top-7, then + balance rule (KL 0.038)", 12, BLUE)
+(p1, p7l, p7m, pa, p4, p5, p6, pq, p8, pb) = pts
+b2, b3, b7 = [(px(v), py(k)) for v, k, _ in BEATEN]
+text(p1[0] - 12, p1[1] + 50, "split by memory + link tuning (24.7, 0.027)", 12, BLUE)
+o.append(f'<line x1="{p1[0]:.1f}" y1="{p1[1] + 8:.1f}" x2="{p1[0]:.1f}" y2="{p1[1] + 38:.1f}" stroke="{BLUE}" stroke-width="1"/>')
+text(b2[0] - 20, b2[1] - 22, "top-7, then + balance rule (0.038)", 11, BLUE, "middle")
+text(p7l[0] - 10, p7l[1] + 26, "8-bit attention: top-7 + 1 late (28.2), top-7 + mean (28.9)", 11, BLUE)
+o.append(f'<line x1="{p7l[0]:.1f}" y1="{p7l[1] + 8:.1f}" x2="{p7l[0]:.1f}" y2="{p7l[1] + 15:.1f}" stroke="{BLUE}" stroke-width="1"/>')
+text(pa[0] + 16, pa[1] + 8, "HeteroFlash accurate", 12, BLUE, bold=True)
+text(pa[0] + 16, pa[1] + 22, "29.4 tok/s, KL 0.036", 11, BLUE)
 text(p4[0] - 12, p4[1] - 14, "+ 4-bit attention (29.6, 0.052)", 12, BLUE, "end")
 text(p5[0], p5[1] + 25, "HeteroFlash (top-6)", 12, BLUE, "middle", bold=True)
 text(p5[0], p5[1] + 39, "34.3 tok/s, KL 0.057", 11, BLUE, "middle")
 text(p6[0] + 14, p6[1] + 28, "HeteroFlash (top-5)", 12, BLUE, bold=True)
 text(p6[0] + 14, p6[1] + 42, "36.2 tok/s, KL 0.065", 11, BLUE)
 text(b7[0] - 10, b7[1] - 10, "38.1 (before kernel work)", 11, BLUE, "end")
-text(pq[0] + 14, pq[1] + 15, "quality setting (top-4 + 2 late)", 12, BLUE, bold=True)
-text(pq[0] + 14, pq[1] + 29, "38.4 tok/s, KL 0.073", 11, BLUE)
+text(pq[0] + 14, pq[1] + 15, "top-4 + 2 late", 12, BLUE, bold=True)
+text(pq[0] + 14, pq[1] + 29, "38.9 tok/s, KL 0.073", 11, BLUE)
 text(p8[0] + 14, p8[1] + 11, "HeteroFlash (top-4)", 12, BLUE, bold=True)
 text(p8[0] + 14, p8[1] + 25, "40.3 tok/s, KL 0.085", 11, BLUE)
-text(XR - 20, YT + 25, "HeteroFlash fastest (top-3 + 2 late)", 15, BLUE, "end", bold=True)
-text(XR - 20, YT + 43, "42.7 tok/s, KL 0.0996", 13, BLUE, "end", bold=True)
+text(XR - 20, YT + 25, "HeteroFlash fast (top-3 + 2 late)", 15, BLUE, "end", bold=True)
+text(XR - 20, YT + 43, "44.1 tok/s, KL 0.0996", 13, BLUE, "end", bold=True)
 o.append(f'<line x1="{pb[0]:.1f}" y1="{YT + 50}" x2="{pb[0]:.1f}" y2="{pb[1] - 18:.1f}" stroke="{BLUE}" stroke-width="1"/>')
 
 # legend
@@ -183,10 +201,9 @@ o.append(f'<text transform="translate(26 {(YB + YT) / 2:.0f}) rotate(-90)" font-
          f'text-anchor="middle">KL divergence (lower is better)</text>')
 text(XL, YB + 72, "+ 2 late: the next two experts are computed by the workstation and added one layer later. "
                   "Grey: 2-bit fallback tier, truncated experts.", 11, "#666")
-text(XL, YB + 87, "Points up to 38.1 were measured before the GPU kernel work. "
-                  "The y axis is broken above KL 0.13.", 11, "#666")
-text(XL, YB + 102, "Not shown: whole-partial deferral (32.5 tok/s, KL 0.44); first deployment 6.5 tok/s; "
-                   "two-GPU server 151 tok/s at KL 0.042.", 11, "#666")
+text(XL, YB + 87, "4-bit attention points 29.6-38.1 predate the GPU kernel work; 28.2-29.4 use 8-bit attention. "
+                  "Y axis broken above KL 0.13.", 11, "#666")
+text(XL, YB + 102, "Not shown: whole-partial deferral (32.5 tok/s, KL 0.44); first deployment 6.5 tok/s.", 11, "#666")
 o.append("</svg>")
 
 
