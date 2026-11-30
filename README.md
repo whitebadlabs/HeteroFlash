@@ -84,12 +84,14 @@ model in fast memory, that leaves four levers, and HeteroFlash pulls all four at
 3. **Which expert work is worth doing: skip what barely matters, reuse what is already loaded.** A token's 8 routed
    experts are not equally important. The strongest picks are always computed; the weakest are replaced by the
    expert's average output instead of being dropped. Speculative decoding checks 4 tokens at once, so a skipped pick is
-   kept for free when its expert is already being read for another token in the same window.
+   kept for free when its expert is already being read for another token in the same window. Both also pay on the
+   consumer gaming PC with Qwen3-30B-A3B and gpt-oss-120b (see below); the average-output stand-in does not.
 4. **When each piece of work has to finish: let weak picks arrive late, speed up the critical path.** GPU and CPU work
    overlap and the link is tuned for latency. The fast setting computes the 3 strongest picks on time and lets the
    workstation compute the next 2 and add them one layer later, so the GPU does not wait for them. The late picks travel
    on a second network connection, and the workstation works on them in its idle moments. Three custom GPU
-   kernels shorten the critical path, and speculative decoding commits about 2.9 tokens per step.
+   kernels shorten the critical path, and speculative decoding commits about 2.9 tokens per step (on the consumer PC it
+   is a net loss).
 
 The yardstick for every change is two numbers: decode speed, and quality measured per domain against a Q8 copy of the
 official BF16 weights. A change is kept only if it moves the speed-quality frontier.
@@ -140,6 +142,10 @@ the workstation (69 ms per step), then a separate network lane for those late pi
 | 8-bit attention, top-7 + mean stand-in | 28.9 | 0.031 | 94.6% | not run | knowledge QA 0.044 |
 | standard 2-bit build (all on the Spark) | 27-28 | 0.239 | 84.9% | – | – |
 | two-GPU server, EXL3 3.5-bit | 151 | 0.042 | 94.0% | – | knowledge QA 0.065 |
+| *Consumer PC:* Qwen3-30B-A3B, stock llama.cpp | 30.6 | 0.035 | 94.8% | – | – |
+| *Consumer PC:* Qwen3-30B-A3B, per-expert GPU cache + top-4, not renormalised | 70.6 | 0.147 | 89.0% | – | – |
+| *Consumer PC:* gpt-oss-120b, stock llama.cpp | 1.78 | 0 (reference) | 100% | – | – |
+| *Consumer PC:* gpt-oss-120b, top-2, not renormalised | 3.73 | 0.947 | 45.2% | – | – |
 
 - Speed: median of interleaved rounds on the same server boot; single user, batch 1, speculative decoding.
 - Quality: 42K tokens across 7 domains, KL against a Q8 copy of the official BF16 weights. The all-experts baseline
@@ -151,6 +157,10 @@ the workstation (69 ms per step), then a separate network lane for those late pi
   on the same tokens). The accurate setting is the fastest point we measured inside all three; the next faster one,
   top-5 + 3 late (31.3 tok/s), misses (KL 0.043, top-1 93.5%).
 - Boot-by-boot numbers and per-step timings are in the [technical report](paper/heteroflash.pdf) (sections 5-6).
+- Consumer PC rows: a consumer gaming PC (8 GB GPU, ~12 GB free RAM, NVMe SSD), stock llama.cpp plus a small switchable
+  patch (top-K without renormalising, union-aware routing, mean stand-in); 8,192 tokens of the same evaluation text.
+  Qwen KL is against its BF16 weights (the 4-bit build alone costs 0.035); gpt-oss KL is against its own unmodified
+  output and is inflated on raw text, so compare its rows only with each other. Result files are not yet in this repository.
 
 ## What worked and what didn't
 
@@ -164,14 +174,14 @@ Quality is KL divergence to a Q8 copy of the official BF16 weights (lower is bet
 | method | what it does | result | impact |
 |---|---|---|---|
 | **1. Where each expert runs** | | | |
-| Split by memory ([Fiddler](https://arxiv.org/abs/2402.07033), Kamahori et al., 2024; [KTransformers](https://github.com/kvcache-ai/ktransformers); two-machine design: this project) | The Spark GPU computes the frequently used experts; every other expert is computed by the workstation's CPU right next to its own RAM, so only small activations cross the network, never weights | ✅ worked | 15-18 → 22-23 tok/s, lossless (KL 0.027) |
+| Split by memory ([Fiddler](https://arxiv.org/abs/2402.07033), Kamahori et al., 2024; [KTransformers](https://github.com/kvcache-ai/ktransformers); two-machine design: this project) | The Spark GPU computes the frequently used experts; every other expert is computed by the workstation's CPU right next to its own RAM, so only small activations cross the network, never weights | ✅ worked | 15-18 → 22-23 tok/s, lossless (KL 0.027). Consumer PC (Qwen3-30B): choosing GPU experts by frequency puts 50.7% of picks on the GPU vs 30.5% for llama.cpp's whole-layer split (computed); llama.cpp's per-expert GPU cache +20% |
 | Low-latency link (standard practice) | Turns off power-saving and interrupt batching on the 10G link, and stops splitting attention across machines, so each round trip takes under 1 ms | ✅ worked | → 24.7 tok/s, lossless |
 | Balance rule (this project) | Decides per step how many experts the GPU takes vs the CPU, so neither machine sits idle waiting for the other | ✅ worked | 26.4 → 27.3 tok/s, same quality |
 | Grouping co-selected experts on one GPU (this project; the inverse of Insight 5 in [Patterns behind Chaos](https://arxiv.org/abs/2510.05497), ISCA 2026, which advises spreading them) | On multi-GPU servers, puts experts that are often picked together on the same GPU to cut traffic | ❌ failed (simulated), as that paper's Insight 5 predicts | 9-21% fewer cross-GPU sends on 5 models, but GPU load becomes less even |
 | Per-batch copies of hot experts ([MegaFlux](https://arxiv.org/abs/2610.00671), 2026) | Duplicates busy experts on several GPUs to restore balance | ⚠️ works only with current-batch routing (simulated) | with the current batch's routing it restores balance, as MegaFlux does; planners that only see past batches missed the balance limit in every cell |
 | Per-request hot set ([Patterns behind Chaos](https://arxiv.org/abs/2510.05497)) | Uses the prompt's routing to choose which experts the GPU holds for that request | ⚠️ marginal here | GPU coverage 54.6% → 67-69%, modeled speed +0-2% (the GPU already holds more needed experts than it has time to compute) |
 | Moving more experts to the workstation (balance-rule sweep, this project) | Shifts the balance rule so the half-idle workstation CPU takes a larger share of each step's experts | ❌ slower | GPU share 50%: 77 ms per step; 40%: 81; 30%: 84; 20%: 89. Today's split is best. A smaller KV reserve with a larger 132-expert GPU pool: no gain either |
-| Next-layer weight prefetch (MoE-Infinity style; simulated on 5 models) | Predicts the next layer's experts and streams their weights to the GPU ahead of time, instead of computing misses on the CPU | ❌ failed (simulated) | Cuts misses only 3-34%; for one user over a PCIe-class link the stall gets worse, because wrong guesses also cost transfer time |
+| Next-layer weight prefetch (MoE-Infinity style; simulated on 5 models) | Predicts the next layer's experts and streams their weights to the GPU ahead of time, instead of computing misses on the CPU | ❌ failed (simulated) | Cuts misses only 3-34%; for one user over a PCIe-class link the stall gets worse, because wrong guesses also cost transfer time. Consumer PC: prefetching picked experts from the SSD, no gain (1.52 vs 1.48 tok/s) |
 | Split retuned for several users (this project) | With more than one stream, sends a larger share of experts to the workstation, which handles big batches better than the Spark's expert kernel | ✅ worked | 4 users, top-4: 28.2 → 50.5 tok/s total; 2 users: 39.6 → 47.6 |
 | **2. How many bits each weight needs** | | | |
 | 4-bit attention ([NVFP4](https://github.com/NVIDIA/TensorRT-Model-Optimizer), NVIDIA; converter: this project) | Stores the attention weights in 4 bits instead of 8, so each step reads fewer bytes | ✅ worked | 27.3 → 29.6 tok/s, KL +0.014 |
@@ -181,10 +191,10 @@ Quality is KL divergence to a Q8 copy of the official BF16 weights (lower is bet
 | FP8 weights + custom GEMV for the DSA attention absorb step (this project) | Stores the kv_b weights of the 11 DSA attention layers in 8 bits (MXFP8) instead of BF16 and runs them with a kernel written for 1-4 tokens | ✅ worked | ~2.1 ms per step faster, KL +0.0006 |
 | EXL3 3.5-bit GPU experts, Q4_K kept on the workstation ("two weight sets"; [exllamav3](https://github.com/turboderp-org/exllamav3) kernels ported to the Spark) | Smaller, faster copies of the GPU-resident experts | ⚠️ works, too small a gain | GPU expert time −40%, but only +3.8% overall because each step waits on the workstation; KL +0.006 |
 | **3. Which expert work is worth doing** | | | |
-| Rank rule, top-7 of 8 ([K3.1 sensitivity study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)) | Each token picks 8 experts; the weakest one contributes least, so it is skipped | ✅ worked | 24.7 → 26.4 tok/s, KL 0.027 → 0.038 |
+| Rank rule, top-7 of 8 ([K3.1 sensitivity study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)) | Each token picks 8 experts; the weakest one contributes least, so it is skipped | ✅ worked | 24.7 → 26.4 tok/s, KL 0.027 → 0.038. Consumer PC: the biggest lever there (Qwen3-30B top-4 +60-92% on the same split, gpt-oss-120b top-2 +109%); not renormalising gives 1.2-3.3x lower KL on Qwen, a tie on gpt-oss |
 | Window-level expert reuse ([Lynx](https://arxiv.org/abs/2411.08982), Gupta et al., 2024) + mean-output stand-in ([K3.1 study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)), top-5 | Speculative decoding checks 4 tokens at once; a skipped pick is kept anyway if its expert is already being read for another token in the window (free). Picks that are still skipped are replaced by that expert's average output instead of nothing | ✅ worked | 31.3 → **36.2 tok/s at KL 0.065** (reuse alone: 33.2 tok/s at 0.083) |
-| Window-level expert reuse on 6 models ([Lynx](https://arxiv.org/abs/2411.08982), applied to single-user speculative windows) | The same reuse rule, tested on Qwen, GLM and gpt-oss models | ✅ worked | 13-39% less quality loss at the same expert reads; GSM8K at top-2 (Qwen3.6-35B): 91.1% → 93.9%. Plain top-3 matches reuse at top-2, so the gain is fewer expert reads, not accuracy per expert computed |
-| Mean-output stand-in on Qwen3-30B ([K3.1 study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)) | The average-output replacement on a different model | ❌ did not transfer | neutral to worse; [why](#why-the-mean-output-stand-in-does-not-transfer-to-qwen) |
+| Window-level expert reuse on 6 models ([Lynx](https://arxiv.org/abs/2411.08982), applied to single-user speculative windows) | The same reuse rule, tested on Qwen, GLM and gpt-oss models | ✅ worked | 13-39% less quality loss at the same expert reads; GSM8K at top-2 (Qwen3.6-35B): 91.1% → 93.9%. Plain top-3 matches reuse at top-2, so the gain is fewer expert reads, not accuracy per expert computed. Consumer PC (llama.cpp): 35-40% less loss on Qwen3-30B (union / plain 0.60-0.65, vs the 4-bit model), 22% on gpt-oss-120b, same reads |
+| Mean-output stand-in on Qwen3-30B ([K3.1 study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)) | The average-output replacement on a different model | ❌ did not transfer | neutral to worse, also in llama.cpp; [why](#why-the-mean-output-stand-in-does-not-transfer-to-qwen). gpt-oss-120b (consumer PC): mixed, KL 0.947 → 0.875 but top-1 45.2% → 38.3% at top-2 |
 | Co-selection-guided substitution (this project) | Replaces a skipped expert with its usual partner expert | ❌ failed | worse than reuse alone and than random controls |
 | 2-bit fallback tier (this project) | Computes weak picks from 2-bit copies on the Spark GPU instead of the average output | ⚠️ quality yes, speed no | Full-eval KL 0.066 → 0.053 (every domain better), but 11-17% slower: the Spark GPU has no spare time once the workstation wait is gone |
 | Truncated-expert fallback (this project) | For skipped weak picks, computes a cut-down copy of the expert (its top 256 or 512 of 2,048 neurons, output layer refitted) instead of the average output | ⚠️ quality yes, speed no | Full-eval KL 0.0856 → 0.0783 (−0.0073) at −2.6% speed; top-3 + truncated is not faster than top-4. Below the bar we set (−0.01 KL) |
@@ -199,6 +209,8 @@ Quality is KL divergence to a Q8 copy of the official BF16 weights (lower is bet
 | Separate CPU cores for late work (this project) | Gives late picks their own share of the workstation's cores instead of pausing them | ❌ slower (benchmark) | Main requests 26% slower on 24 of 32 cores, and late requests too slow to finish within one layer; sharing hyper-threads slows main requests 50% |
 | Longer drafts, MTP-4 ([speculative decoding](https://arxiv.org/abs/2211.17192), Leviathan et al., 2023) | Guesses 4 tokens ahead per step instead of 3 | ❌ no gain | 2.98 vs 2.92 tokens committed per step, but 95 vs 73 ms per step: ~31 vs 40.3 tok/s. Shorter MTP-2 vs MTP-3: 41.0 vs 40.3 tok/s, a tie (within 2%) |
 | Smaller draft vocabulary ([FR-Spec](https://arxiv.org/abs/2502.14856)) | The draft head scores only the ~20K most frequent tokens instead of the full vocabulary | ❌ slower | −4 ms per step, but accepted tokens drop from 2.84 to 2.40 per step: about −10% tok/s |
+| Speculative decoding on the consumer PC (0.6B draft for Qwen3-30B, EAGLE3 for gpt-oss-120b) | The same guess-and-check as MTP on the Spark | ❌ slower there | −15 to −28%: checking several tokens reads the union of their experts over a slow bus |
+| Larger prefill batches when experts stream from the SSD (consumer PC, gpt-oss-120b) | 2,048-token instead of 512-token prefill batches, so the experts are read fewer times | ✅ worked | 2K-prompt time to first token 182 → 58 s (3.2x) |
 
 **Net:** 6.5 tok/s (first deployment) → 44.1 tok/s at KL 0.0996 (fast), 38.9 tok/s at KL 0.073 (top-4 + 2 late), or
 29.4 tok/s at KL 0.036 (accurate, better than the two-GPU server's 0.042). The usual 2-bit single-Spark build runs
@@ -293,7 +305,8 @@ accumulation order makes the fits vary slightly, so KL differences of 1-2% are t
 - **On constrained hardware, co-design beats any single trick.** Past the first working system, each change gave roughly 5-25%.
   Together they took it from 6.5 to 44.1 tok/s.
 - **Not all expert computation is equal.** Ranking expert work by contribution, and approximating instead of
-  dropping, buys speed at a fraction of the usual quality cost.
+  dropping, buys speed at a fraction of the usual quality cost. Top-K without renormalising and union-aware routing also
+  hold on a consumer gaming PC with two other models; the average-output stand-in helps clearly only on GLM-5.3-Flash.
 - **Quality is a dial, not a cliff.** The frontier runs from better than the two-GPU server (KL 0.036 at 29.4 tok/s)
   to 44.1 tok/s at KL 0.0996, just inside the 0.1 bar, and every point is measured, not assumed.
 - **Once the workstation wait is mostly hidden, the Spark GPU sets the pace.** Small kernels on the critical path (a

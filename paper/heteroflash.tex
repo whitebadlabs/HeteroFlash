@@ -134,7 +134,8 @@ This runtime, all experts on the workstation CPU, no techniques & 15--18 & -- & 
     weak picks inside the speculative verify window, a mean-output stand-in for skipped picks, and weak picks computed
     one layer late on otherwise idle workstation time over a second, preemptible network lane
     (Section~\ref{sec:methods}). Union-aware routing is measured on six
-    MoE models from three families (Section~\ref{sec:res-union}).
+    MoE models from three families (Section~\ref{sec:res-union}); top-$k$ truncation and union-aware routing are
+    repeated on a consumer PC (Section~\ref{sec:res-frontier}).
   \item A measured path from 6.5 to 44.1\tps{} (Figure~\ref{fig:steps}) and twelve labelled findings, including
     negative results (Section~\ref{sec:findings}).
 \end{itemize}
@@ -436,6 +437,15 @@ control bar only if all three metrics are at least as good:
 The looser \emph{go/no-go bar}~\eqref{eq:gonogo} (KL at most 0.1, no domain above 0.15, tool calling at least 87/100) is
 the one the fastest settings are held to.
 
+\paragraph{Consumer PC.} To test whether the expert-budget levers depend on this hardware, we repeat them on a consumer
+gaming PC (8\,GB RTX 2080 on PCIe 3.0, 6-core i7-8700, runs capped at 12\,GB of RAM, NVMe SSD) with stock
+llama.cpp~\citep{llamacpp} (commit 9fcc40d, CUDA 12.9) plus a small patch, off unless switched on, for top-$K$ without
+renormalisation, union-aware routing and the mean stand-in. Models: Qwen3-30B-A3B (Q4\_K\_M, 18.6\,GB) and gpt-oss-120b
+(MXFP4, 63\,GB; most experts stream from the SSD). Quality: 8,192 teacher-forced tokens of the same evaluation text;
+Qwen against its BF16 weights, gpt-oss against its own unmodified output (no higher-precision copy exists; on raw text
+its perplexity is 463, so its KLs are inflated and comparable only with each other). Speed: one user, median of 8
+answers of 192 tokens (Qwen) or 4 of 64 tokens (gpt-oss, about 10\% noise).
+
 \paragraph{Task scores.} Tool calling uses tool-eval-bench~\citep{tooleval} with leaderboard settings. Differences of 2--3
 points are within run-to-run noise.
 
@@ -592,6 +602,38 @@ top-4, weights renormalised & not timed & +0.1234 (0.0034) & 0.174 & 86.6\% & fa
 Timed but not quality-scored (past the bar by construction, since each drops more than a scored point that is already
 outside): top-5 27.1, top-6 + $\tau$ 0.08 27.6, top-4 with 3-bit experts on 15 CPU layers 28.0, top-4 + coalescing off
 30.4\tps{} (all f1).
+
+\paragraph{On a consumer PC} (Table~\ref{tab:pc}), dropping experts is the largest speed lever on both models, and
+not renormalising again beats renormalising on Qwen3-30B (1.2--3.3$\times$ lower KL, top-6 to top-2), but not on
+gpt-oss-120b (a tie). Speculative decoding, which union-aware routing needs, is a net loss there.
+
+\begin{table}[h]
+\centering\small
+\caption{Expert budgets on a consumer PC (llama.cpp, one user). Speeds in parentheses: same setup without the draft model.}
+\label{tab:pc}
+\begin{tabularx}{\linewidth}{L ccc}
+\toprule
+setup & tok/s & KL & top-1 \\
+\midrule
+\emph{Qwen3-30B-A3B} stock (experts of 35 of 48 layers in RAM) & 30.6 & 0.035 & 94.8\% \\
+\quad per-expert GPU cache (5.5\,GB), misses on the CPU & 36.7 & 0.035 & 94.8\% \\
+\quad + top-4, not renormalised & 70.6 & 0.147 & 89.0\% \\
+\quad top-4, renormalised & -- & 0.256 & 84.2\% \\
+\quad top-4 union-aware, 0.6B draft, window 4 & 37.4 & 0.098 & 91.1\% \\
+\quad 0.6B draft, all 8 experts (another split) & 20.7 (24.4) & 0.035 & -- \\
+\emph{gpt-oss-120b} stock & 1.78 & 0 (ref.) & 100\% \\
+\quad top-2, not renormalised / renormalised & 3.73 / -- & 0.947 / 0.938 & 45.2 / 46.4\% \\
+\quad top-2 + mean stand-in & -- & 0.875 & 38.3\% \\
+\quad experts off the GPU, EAGLE3 draft, all 4 experts & 1.06 (1.48) & 0 & 100\% \\
+\quad same, top-2 union-aware & 1.94 & 0.738 & 50.6\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Further consumer-PC points: frequency-chosen GPU experts would hold 50.7\% of held-out Qwen picks at 5.5\,GB against
+30.5\% for llama.cpp's whole-layer split (computed; per-expert pinning is not runnable in stock llama.cpp);
+2,048-token prefill batches cut gpt-oss's 2K-prompt time to first token from 182 to 58\,s with experts off the GPU;
+prefetching picked experts from the SSD (madvise) gave no gain (1.52 vs 1.48\tps).
 
 \paragraph{Earlier operating point: top-7 with the KDA split off, 25.7\tps{} on warm rounds} (25.62 pooled, including
 the cold first round; superseded by Sections~\ref{sec:res-nvfp4} and~\ref{sec:res-stack}). Boot f3 missed the 0.3\tps{}
@@ -965,6 +1007,8 @@ dropped mass out instead (Eq.~\eqref{eq:core}) was better at every level we meas
   \item Layer level, real inputs: renormalised top-4 output error 0.23--0.69 per layer, against 0.05--0.47 with the
     original top-8 normalisation. The latter is within 0.011 of the least-squares-optimal weights for the same 4 experts.
   \item An earlier model-level run on a different evaluation set agrees: 0.257 vs 0.205 nats.
+  \item On a consumer PC in llama.cpp (Table~\ref{tab:pc}) it reproduces on Qwen3-30B (top-4 KL 0.256 vs 0.147) but
+    not on gpt-oss-120b, where the two tie (top-2 0.938 vs 0.947; top-3 0.351 vs 0.389).
 \end{itemize}
 Related work on dynamic expert skipping exists; we found no direct renormalised-vs-not ablation in it.
 
@@ -1056,7 +1100,9 @@ In a 4-token verify window each token's top-$k$ core picks define the experts re
 expert is already in that set (Eq.~\eqref{eq:union}), so the experts read are exactly those of plain top-$k$. Subset KL
 (core picks / with union): top-6 0.042 / 0.032; top-5 0.079 / 0.060; top-4 0.144 / 0.099. Speed is unchanged: top-5
 33.36 vs top-5 + union 33.18\tps{} (same boot). Only about 21--29\% of weak picks fall inside the union (GLM decode
-traces), which bounds the gain. Section~\ref{sec:res-union} extends the measurement to five more models.
+traces), which bounds the gain. Section~\ref{sec:res-union} extends the measurement to five more models. In llama.cpp on
+a consumer PC it removes 35--40\% of the expert-dropping loss on Qwen3-30B (union / plain 0.60--0.65 against the
+Q4\_K\_M model at top-8) and 22\% on gpt-oss-120b, but there speculative decoding itself costs 15--28\%.
 
 \finding{F12. Negative results worth stating.}{Measured.}
 \begin{itemize}
@@ -1099,7 +1145,7 @@ Smarter fills for skipped picks (offline) & router-score predictor, co-active pr
 Per-expert fallback budget (offline) & a finding: experts within a layer differ 8--9$\times$ more than layers do; at the same memory a per-expert budget over the 12,096 (layer, expert) pairs leaves 13--18\% less error \\
 Longer drafts, MTP-4 & 2.98 vs 2.92 tokens committed per step, but 95 vs 73\ms{} per step: about 31 vs 40.3\tps. MTP-2 vs MTP-3: 41.0 vs 40.3\tps, a tie (within 2\%) \\
 Smaller draft vocabulary (FR-Spec~\citep{frspec}, $\sim$20K tokens) & $-$4\ms{} per step, but accepted tokens drop from 2.84 to 2.40 per step: about $-$10\% tok/s \\
-Mean stand-in on Qwen3-30B-A3B & did not transfer: neutral to worse; on Qwen a skipped expert's output is mostly input-dependent, not a steady offset \\
+Mean stand-in on Qwen3-30B-A3B & did not transfer: neutral to worse (also in llama.cpp); on Qwen a skipped expert's output is mostly input-dependent, not a steady offset. On gpt-oss-120b mixed: lower KL, lower top-1 (Table~\ref{tab:pc}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1134,7 +1180,8 @@ Mean stand-in on Qwen3-30B-A3B & did not transfer: neutral to worse; on Qwen a s
     Section~\ref{sec:res-gpuq}) and GSM8K/MMLU-Pro for union routing
     on Qwen3.6-35B; no math or knowledge benchmark on GLM yet. The agent-suite scores of the early audit are for
     config B.
-  \item \textbf{Speed is batch 1, greedy,} on one hardware pair and one link type (TCP over 10GBASE-T). The multi-user
+  \item \textbf{Speed is batch 1, greedy,} on one hardware pair and one link type (TCP over 10GBASE-T); only the
+    expert-budget levers are repeated on a consumer PC, on two models. The multi-user
     split (Section~\ref{sec:res-multi}) is set by hand per user count.
   \item \textbf{Unexplained:} the KV-size difference between boots (F8), and a race between the hook's 30-second
     stats-dump thread and CUDA-graph capture that failed one boot.
@@ -1196,6 +1243,7 @@ Tool calling & \fpath{results/2026-11-19-llmbench/} \\
 GPU kernel work, late weak picks, second lane, control-bar points (Secs.~\ref{sec:res-kernels}--\ref{sec:res-gpuq}) & \fpath{results/2026-11-24-gpuopt/}, \fpath{results/2026-11-25-late/}, \fpath{results/2026-11-26-toolval/}, \fpath{results/2026-11-26-lane/}, \fpath{results/2026-11-26-gpuq/} (not yet in this repository) \\
 Union on other models (Sec.~\ref{sec:res-union}) & \fpath{results/2026-11-19-union-large/} \\
 Multi-stream (Sec.~\ref{sec:res-multi}) & \fpath{results/2026-11-21-multistream/} \\
+Consumer PC (Table~\ref{tab:pc}) & not yet in this repository \\
 F1 & \fpath{results/2026-11-17-frontier/q_fq1_k4rn_vs_q8_bal.json}, \fpath{q_fq1_k4_vs_q8_bal.json}; \fpath{results/2026-11-07-g2-topk-decomposition/README.md}; \fpath{CURRENT_STATUS.md} (M2 round 3) \\
 F2 & \fpath{results/2026-11-17-frontier/gpuonly/r17_drop_tau0.04_drop_stats.json} \\
 F3, F7 & \fpath{results/2026-11-17-frontier/f1_frontier_speed.json} (\texttt{k4\_kdaoff}; \texttt{base} vs \texttt{kdaoff}), \fpath{results/2026-11-17-dualrt/README.md} (section 3) \\
