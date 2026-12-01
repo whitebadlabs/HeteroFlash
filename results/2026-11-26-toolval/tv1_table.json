@@ -1,0 +1,72 @@
+{
+ "ref": {
+  "rounds": 3,
+  "tok_s": [
+   39.73,
+   39.63,
+   39.67
+  ],
+  "ms_cycle": [
+   71.95,
+   72.17,
+   72.06
+  ],
+  "med_tok_s": 39.67,
+  "med_ms_cycle": 72.06,
+  "med_committed": 2.858,
+  "med_moe_blocked_ms_win": 9.93,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 0.629,
+  "med_late_server_ms": 0.0,
+  "med_late_req_win": 0.0,
+  "med_server_ms_per_win": 26.4,
+  "med_late_experts_per_latewin": 0.0,
+  "med_main_rt_ms": 0.773,
+  "med_tok_s_f200": 39.67,
+  "dropped_req": [
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   false,
+   false,
+   false
+  ]
+ },
+ "L32": {
+  "rounds": 3,
+  "tok_s": [
+   42.83,
+   42.68,
+   42.64
+  ],
+  "ms_cycle": [
+   69.42,
+   69.14,
+   69.21
+  ],
+  "med_tok_s": 42.68,
+  "med_ms_cycle": 69.21,
+  "med_committed": 2.951,
+  "med_moe_blocked_ms_win": 12.18,
+  "med_late_blocked_ms_win": 0.03,
+  "med_main_server_ms": 0.511,
+  "med_late_server_ms": 0.464,
+  "med_late_req_win": 41.0,
+  "med_server_ms_per_win": 40.48,
+  "med_late_experts_per_latewin": 5.77,
+  "med_main_rt_ms": 0.656,
+  "med_tok_s_f200": 42.68,
+  "dropped_req": [
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   true,
+   true,
+   true
+  ]
+ }
+}

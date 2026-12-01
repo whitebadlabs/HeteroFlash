@@ -1,0 +1,53 @@
+17:40:32Z gpuq chain start; waiting for LANE_ALL_DONE
+19:49:41Z gpuq chain2 start (relaunch after the 18:48Z outage; resumable)
+19:49:41Z es v6 (restarted after the outage); late port 47202 probe=1 -> NOLANE=0, late points LANE=1
+19:50:41Z speed gps2 (SD, 2 points x 4 rounds)
+20:25:32Z gps2: 20:25:32Z SPEED_DONE gps2 
+| point | rounds | tok/s med (per round) | vs ref | tok/s med, filter 200 | dropped req/round | late live | committed/cycle | ms/cycle | MoE blocked ms/win | late blocked | main server ms | late server ms | late req/win | late experts/late win | server ms/win | lane req/win | main rt ms | late rt ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| k8n | 4 | 31.10 (30.9 / 31.3 / 30.9 / 31.2) | +0.0% | 31.15 | 2/2/2/2 | n | 2.828 | 90.9 | 8.01 | 0.00 | 1.062 | 0.000 | 0.0 | 0.00 | 44.6 | 0.0 | 1.205 | 0.000 |
+| L32n | 4 | 43.42 (43.1 / 43.5 / 43.3 / 43.5) | +39.6% | 43.42 | 0/0/0/0 | y | 2.886 | 66.5 | 10.21 | 0.03 | 0.508 | 0.445 | 41.0 | 5.74 | 39.6 | 41.0 | 0.655 | 1.179 |
+20:25:32Z anchor: L32n 43.42 tok/s 66.5 ms/cycle vs ln1 L32 44.07 / 67.5 -> -1.5%
+20:26:33Z subset quality gpqs (FP8; docker: )
+21:29:34Z gpqs: 21:29:34Z DONE gpqs 
+| pass | overall KL | worst domain | writing_chat | knowledge_qa | math | code | multilingual | instruction_following | long_context | dNLL | same_top | paired KL vs first | late layer-windows / picks / experts |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| k8 | 0.0184 | knowledge_qa 0.029 | 0.013 | 0.029 | 0.021 | 0.019 | 0.015 | 0.015 | 0.016 | +0.0040 | 0.957 | None | 0 / 0 / 0 |
+| k7L1 | 0.0208 | knowledge_qa 0.033 | 0.016 | 0.033 | 0.025 | 0.021 | 0.014 | 0.018 | 0.018 | +0.0066 | 0.955 | 0.0107 | 144554 / 414788 / 394754 |
+| k6L2 | 0.0246 | knowledge_qa 0.037 | 0.019 | 0.037 | 0.031 | 0.025 | 0.018 | 0.021 | 0.022 | +0.0032 | 0.951 | 0.0158 | 147066 / 868550 / 796799 |
+| k5L3 | 0.0310 | knowledge_qa 0.050 | 0.024 | 0.050 | 0.042 | 0.027 | 0.019 | 0.028 | 0.027 | +0.0050 | 0.945 | 0.0238 | 147147 / 1355387 / 1201523 |
+| k7m | 0.0218 | knowledge_qa 0.031 | 0.016 | 0.031 | 0.024 | 0.022 | 0.016 | 0.020 | 0.024 | +0.0068 | 0.956 | 0.0118 | 0 / 0 / 0 |
+| k8kvb0 | 0.0190 | knowledge_qa 0.029 | 0.013 | 0.029 | 0.022 | 0.020 | 0.014 | 0.014 | 0.021 | +0.0037 | 0.959 | 0.0076 | 0 / 0 / 0 |
+21:29:34Z sanity: k8 subset vs 11-18 ref_k8 (0.018/+0.0056/0.958; gate KL <= 0.024 and top-1 >= 0.950): ok 0.0184 0.004 0.9568
+21:30:34Z speed gps1 (FP8, 6 points x 4 rounds)
+22:46:51Z gps1: 22:46:51Z SPEED_DONE gps1 
+| point | rounds | tok/s med (per round) | vs ref | tok/s med, filter 200 | dropped req/round | late live | committed/cycle | ms/cycle | MoE blocked ms/win | late blocked | main server ms | late server ms | late req/win | late experts/late win | server ms/win | lane req/win | main rt ms | late rt ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| k8 | 4 | 26.83 (26.9 / 26.9 / 26.8 / 26.7) | +0.0% | 26.83 | 0/0/0/0 | n | 2.873 | 107.2 | 7.77 | 0.00 | 1.063 | 0.000 | 0.0 | 0.00 | 44.7 | 0.0 | 1.206 | 0.000 |
+| k7m | 4 | 28.88 (28.6 / 28.9 / 28.9 / 28.9) | +7.6% | 28.88 | 0/0/0/0 | n | 2.943 | 102.1 | 7.88 | 0.00 | 0.956 | 0.000 | 0.0 | 0.00 | 40.1 | 0.0 | 1.098 | 0.000 |
+| k7L1 | 4 | 28.18 (28.3 / 28.2 / 28.2 / 28.1) | +5.0% | 28.18 | 0/0/0/0 | y | 2.901 | 102.9 | 8.11 | 0.03 | 0.942 | 0.244 | 40.5 | 2.85 | 50.0 | 41.0 | 1.090 | 1.653 |
+| k6L2 | 4 | 29.43 (29.4 / 29.4 / 29.4 / 29.4) | +9.7% | 29.43 | 0/0/0/0 | y | 2.877 | 97.8 | 8.76 | 0.03 | 0.847 | 0.440 | 41.0 | 5.70 | 53.6 | 41.0 | 0.997 | 1.618 |
+| k5L3 | 4 | 31.30 (31.3 / 31.4 / 31.1 / 31.3) | +16.7% | 31.30 | 0/0/0/0 | y | 2.896 | 92.6 | 9.45 | 0.03 | 0.736 | 0.633 | 41.0 | 8.57 | 56.8 | 41.0 | 0.887 | 1.688 |
+| L32f | 4 | 35.20 (35.0 / 35.3 / 35.1 / 35.4) | +31.2% | 35.20 | 0/0/0/0 | y | 2.921 | 83.0 | 10.55 | 0.03 | 0.512 | 0.447 | 41.0 | 5.77 | 39.8 | 41.0 | 0.671 | 1.301 |
+22:46:51Z full passes: k7m|7 0 0 1 1 0 0 0|tcov none|0 1 3 3|0|1 k7L1|7 0 0 1 1 0 0 0|tcov none|0 1 3 3|1|1 k5L3|5 0 0 1 1 0 0 0|tcov none|0 1 3 3|3|1 k6L2|6 0 0 1 1 0 0 0|tcov none|0 1 3 3|2|1
+22:47:51Z full boot gpqf: k7m|7 0 0 1 1 0 0 0|tcov none|0 1 3 3|0|1 k7L1|7 0 0 1 1 0 0 0|tcov none|0 1 3 3|1|1 k5L3|5 0 0 1 1 0 0 0|tcov none|0 1 3 3|3|1 k6L2|6 0 0 1 1 0 0 0|tcov none|0 1 3 3|2|1
+02:02:05Z gpqf: 02:02:05Z DONE gpqf 
+| pass | overall KL | worst domain | writing_chat | knowledge_qa | math | code | multilingual | instruction_following | long_context | dNLL | same_top | paired KL vs first | late layer-windows / picks / experts |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| k7m | 0.0313 | knowledge_qa 0.044 | 0.014 | 0.044 | 0.025 | 0.030 | 0.032 | 0.043 | 0.030 | +0.0068 | 0.946 | None | 0 / 0 / 0 |
+| k7L1 | 0.0299 | knowledge_qa 0.043 | 0.014 | 0.043 | 0.025 | 0.028 | 0.033 | 0.038 | 0.028 | +0.0075 | 0.946 | 0.0177 | 845776 / 2430285 / 2310653 |
+| k5L3 | 0.0427 | knowledge_qa 0.055 | 0.021 | 0.055 | 0.039 | 0.038 | 0.049 | 0.054 | 0.041 | +0.0114 | 0.935 | 0.0332 | 860861 / 7945975 / 7036820 |
+| k6L2 | 0.0356 | knowledge_qa 0.047 | 0.018 | 0.047 | 0.032 | 0.032 | 0.040 | 0.045 | 0.035 | +0.0087 | 0.941 | 0.0236 | 860403 / 5087918 / 4664403 |
+| checkpoint | point | tok/s med | ms/cycle | committed/cycle | subset KL | full KL | full dNLL | full top-1 | worst domain (full) | inside bar |
+|---|---|---|---|---|---|---|---|---|---|---|
+| NVFP4 attn (SD) | L32n | 43.42 | 66.5 | 2.886 | - | - | - | - | - | - |
+| FP8 attn | L32f | 35.20 | 83.0 | 2.921 | - | - | - | - | - | - |
+| FP8 attn | k5L3 | 31.30 | 92.6 | 2.896 | 0.0310 | 0.0427 | +0.0114 | 93.46% | knowledge_qa 0.055 | no |
+| NVFP4 attn (SD) | k8n | 31.15 | 91.1 | 2.838 | - | - | - | - | - | - |
+| FP8 attn | k6L2 | 29.43 | 97.8 | 2.877 | 0.0246 | 0.0356 | +0.0087 | 94.10% | knowledge_qa 0.047 | yes |
+| FP8 attn | k7m | 28.88 | 102.1 | 2.943 | 0.0218 | 0.0313 | +0.0068 | 94.59% | knowledge_qa 0.044 | yes |
+| FP8 attn | k7L1 | 28.18 | 102.9 | 2.901 | 0.0208 | 0.0299 | +0.0075 | 94.64% | knowledge_qa 0.043 | yes |
+| FP8 attn | k8 | 26.83 | 107.2 | 2.873 | 0.0184 | - | - | - | - | - |
+
+best inside the bar: k6L2 at 29.43 tok/s (full KL 0.0356, dNLL +0.0087, top-1 94.10%)
+02:02:06Z GQ_ALL_DONE (hf-drt removed, Spark free)

@@ -1,0 +1,1 @@
+{"mode": "fixed 3", "ncalls": 1418, "ring_n": 1447, "modes": {"fixed 3": 1}, "st": {"fixed 3": {"steps": 1418, "k2": 0, "k3": 1418, "other": 0, "sync_ms": 0.0, "prod_sum": 0.0, "prod_n": 0, "draft3_skipped": 0}}}

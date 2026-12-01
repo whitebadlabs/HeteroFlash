@@ -1,0 +1,181 @@
+(APIServer pid=1) [hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+(APIServer pid=1) INFO 11-25 15:41:40 [model.py:693] Resolved architecture: Glm5NextMTPModel
+(APIServer pid=1) WARNING 11-25 15:41:40 [speculative.py:1506] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+[hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+(EngineCore pid=364) [hf-drt] gpuopt post-load (Glm5NextForConditionalGeneration): kvb 11 MLA layers, eh 0, nvg 68 KDA projections; cuda free 3.7 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=364) [hf-drt] after resident load: cuda free 2.7 / 130.7 GB
+(EngineCore pid=364) [hf-drt] MTP BF16 projections installed: 5 of 5 (switch opt[5])
+(EngineCore pid=364) [hf-drt] gpuopt post-load (Glm5NextMTP): kvb 1 MLA layers, eh 0, nvg 0 KDA projections; cuda free 8.9 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=364) WARNING 11-25 15:50:37 [speculator.py:240] Draft model Glm5NextMTP does not support external multimodal embeddings. Embeddings from the target model will not be passed to the drafter; using text-only draft inputs instead.
+(EngineCore pid=364) [hf-drt] MTP BF16 self_attn.fused_qkv_a_proj: active (T 8192, N 2048), |bf16 - nvfp4| / |nvfp4| = 0.068
+(EngineCore pid=364) [hf-drt] MTP BF16 self_attn.q_b_proj: active (T 8192, N 16384), |bf16 - nvfp4| / |nvfp4| = 0.070
+(EngineCore pid=364) [hf-drt] MTP BF16 self_attn.o_proj: active (T 8192, N 4096), |bf16 - nvfp4| / |nvfp4| = 0.000
+(EngineCore pid=364) [hf-drt] MTP MoE hook active (layer 45, T 1, K 8, ids torch.int32, out torch.bfloat16, out is x: False)
+(EngineCore pid=364) [hf-drt] MTP BF16 mlp.shared_experts.gate_up_proj: active (T 1, N 4096), |bf16 - nvfp4| / |nvfp4| = 0.073
+(EngineCore pid=364) [hf-drt] MTP BF16 mlp.shared_experts.down_proj: active (T 1, N 4096), |bf16 - nvfp4| / |nvfp4| = 0.096
+(EngineCore pid=364) [hf-drt] nvg rgemv path active: nvq (T 4, N 24576, K 4096)
+(EngineCore pid=364) [hf-drt] nvg rgemv path active: nvo (T 4, N 4096, K 8192)
+(EngineCore pid=364) [hf-drt] released 78.5 GB of IQ2 storage; cuda free 87.7 / 130.7 GB
+(EngineCore pid=364) [hf-drt] MTP Q4_K experts live: layer 45, 4.08 GB in 3.9 s (switch opt[4])
+(EngineCore pid=364) [hf-drt] resident pool live; cuda free 15.7 / 130.7 GB
+15:57:16Z warmup (ref)
+{"run": "mtpp2_warmup", "essay_completions": {"tok_s": 39.16, "per_rep_tok_s": [39.16], "committed_per_step": 3.012, "ms_per_cycle": 76.9, "requests": 1}, "chat4": {"tok_s": 32.69, "per_rep_tok_s": [32.69], "committed_per_step": 2.632, "ms_per_cycle": 80.5, "requests": 4}, "hermes": {"tok_s": 32.2, "per_rep_tok_s": [32.2], "committed_per_step": 3.197, "ms_per_cycle": 99.3, "requests": 10}}
+{"point": "warmup", "opt": [1, 1, 3, 0, 0, 0, 1, 0], "ostat": [0, 0], "tok_s": 32.77, "committed_per_cycle": 2.933, "ms_per_cycle_incl_prefill": 89.5, "moe_blocked_ms_per_window": 11.42, "dense_blocked_ms_per_window": 0.45}
+15:59:28Z round 1 ref
+{"run": "mtpp2_ref_r1", "essay_completions": {"tok_s": 38.4, "per_rep_tok_s": [38.4], "committed_per_step": 3.012, "ms_per_cycle": 78.4, "requests": 1}, "chat4": {"tok_s": 33.45, "per_rep_tok_s": [33.45], "committed_per_step": 2.593, "ms_per_cycle": 77.5, "requests": 4}, "hermes": {"tok_s": 36.91, "per_rep_tok_s": [36.91], "committed_per_step": 3.192, "ms_per_cycle": 86.5, "requests": 10}}
+{"point": "ref_r1", "opt": [1, 1, 3, 0, 0, 0, 1, 0], "ostat": [0, 0], "tok_s": 35.52, "committed_per_cycle": 2.912, "ms_per_cycle_incl_prefill": 82.0, "moe_blocked_ms_per_window": 11.06, "dense_blocked_ms_per_window": 0.43}
+16:01:29Z round 1 q4k
+{"run": "mtpp2_q4k_r1", "essay_completions": {"tok_s": 12.74, "per_rep_tok_s": [12.74], "committed_per_step": 1.0, "ms_per_cycle": 78.5, "requests": 1}, "chat4": {"tok_s": 12.99, "per_rep_tok_s": [12.99], "committed_per_step": 1.003, "ms_per_cycle": 77.2, "requests": 4}, "hermes": {"tok_s": 12.97, "per_rep_tok_s": [12.97], "committed_per_step": 1.005, "ms_per_cycle": 77.5, "requests": 10}}
+{"point": "q4k_r1", "opt": [1, 1, 3, 0, 1, 0, 1, 0], "ostat": [0, 0], "tok_s": 12.96, "committed_per_cycle": 1.003, "ms_per_cycle_incl_prefill": 77.4, "moe_blocked_ms_per_window": 11.31, "dense_blocked_ms_per_window": 0.43}
+16:06:49Z round 1 q4ks
+{"run": "mtpp2_q4ks_r1", "essay_completions": {"tok_s": 32.96, "per_rep_tok_s": [32.96], "committed_per_step": 2.612, "ms_per_cycle": 79.3, "requests": 1}, "chat4": {"tok_s": 32.36, "per_rep_tok_s": [32.36], "committed_per_step": 2.528, "ms_per_cycle": 78.1, "requests": 4}, "hermes": {"tok_s": 39.95, "per_rep_tok_s": [39.95], "committed_per_step": 3.169, "ms_per_cycle": 79.3, "requests": 10}}
+{"point": "q4ks_r1", "opt": [1, 1, 3, 0, 2, 0, 1, 0], "ostat": [0, 0], "tok_s": 36.11, "committed_per_cycle": 2.844, "ms_per_cycle_incl_prefill": 78.8, "moe_blocked_ms_per_window": 10.08, "dense_blocked_ms_per_window": 0.46}
+16:08:48Z round 1 bf
+{"run": "mtpp2_bf_r1", "essay_completions": {"tok_s": 38.72, "per_rep_tok_s": [38.72], "committed_per_step": 2.977, "ms_per_cycle": 76.9, "requests": 1}, "chat4": {"tok_s": 35.4, "per_rep_tok_s": [35.4], "committed_per_step": 2.685, "ms_per_cycle": 75.8, "requests": 4}, "hermes": {"tok_s": 40.68, "per_rep_tok_s": [40.68], "committed_per_step": 3.153, "ms_per_cycle": 77.5, "requests": 10}}
+{"point": "bf_r1", "opt": [1, 1, 3, 0, 0, 1, 1, 0], "ostat": [0, 0], "tok_s": 38.26, "committed_per_cycle": 2.936, "ms_per_cycle_incl_prefill": 76.7, "moe_blocked_ms_per_window": 10.42, "dense_blocked_ms_per_window": 0.43}
+16:10:40Z round 1 all
+{"run": "mtpp2_all_r1", "essay_completions": {"tok_s": 12.69, "per_rep_tok_s": [12.69], "committed_per_step": 1.0, "ms_per_cycle": 78.8, "requests": 1}, "chat4": {"tok_s": 12.98, "per_rep_tok_s": [12.98], "committed_per_step": 1.003, "ms_per_cycle": 77.2, "requests": 4}, "hermes": {"tok_s": 13.01, "per_rep_tok_s": [13.01], "committed_per_step": 1.005, "ms_per_cycle": 77.2, "requests": 10}}
+{"point": "all_r1", "opt": [1, 1, 3, 0, 1, 1, 0, 0], "ostat": [0, 0], "tok_s": 12.98, "committed_per_cycle": 1.003, "ms_per_cycle_incl_prefill": 77.3, "moe_blocked_ms_per_window": 11.13, "dense_blocked_ms_per_window": 0.44}
+16:15:59Z round 2 ref
+{"run": "mtpp2_ref_r2", "essay_completions": {"tok_s": 38.31, "per_rep_tok_s": [38.31], "committed_per_step": 3.012, "ms_per_cycle": 78.6, "requests": 1}, "chat4": {"tok_s": 34.54, "per_rep_tok_s": [34.54], "committed_per_step": 2.593, "ms_per_cycle": 75.1, "requests": 4}, "hermes": {"tok_s": 41.56, "per_rep_tok_s": [41.56], "committed_per_step": 3.21, "ms_per_cycle": 77.2, "requests": 10}}
+{"point": "ref_r2", "opt": [1, 1, 3, 0, 0, 0, 1, 0], "ostat": [0, 0], "tok_s": 38.25, "committed_per_cycle": 2.921, "ms_per_cycle_incl_prefill": 76.4, "moe_blocked_ms_per_window": 9.92, "dense_blocked_ms_per_window": 0.4}
+16:17:52Z round 2 q4k
+{"run": "mtpp2_q4k_r2", "essay_completions": {"tok_s": 12.74, "per_rep_tok_s": [12.74], "committed_per_step": 1.0, "ms_per_cycle": 78.5, "requests": 1}, "chat4": {"tok_s": 12.81, "per_rep_tok_s": [12.81], "committed_per_step": 1.003, "ms_per_cycle": 78.2, "requests": 4}, "hermes": {"tok_s": 12.02, "per_rep_tok_s": [12.02], "committed_per_step": 1.005, "ms_per_cycle": 83.6, "requests": 10}}
+{"point": "q4k_r2", "opt": [1, 1, 3, 0, 1, 0, 1, 0], "ostat": [0, 0], "tok_s": 12.37, "committed_per_cycle": 1.003, "ms_per_cycle_incl_prefill": 81.2, "moe_blocked_ms_per_window": 11.01, "dense_blocked_ms_per_window": 0.43}
+16:23:28Z round 2 q4ks
+{"run": "mtpp2_q4ks_r2", "essay_completions": {"tok_s": 33.29, "per_rep_tok_s": [33.29], "committed_per_step": 2.612, "ms_per_cycle": 78.5, "requests": 1}, "chat4": {"tok_s": 32.88, "per_rep_tok_s": [32.88], "committed_per_step": 2.564, "ms_per_cycle": 78.0, "requests": 4}, "hermes": {"tok_s": 39.83, "per_rep_tok_s": [39.83], "committed_per_step": 3.158, "ms_per_cycle": 79.3, "requests": 10}}
+{"point": "q4ks_r2", "opt": [1, 1, 3, 0, 2, 0, 1, 0], "ostat": [0, 0], "tok_s": 36.33, "committed_per_cycle": 2.858, "ms_per_cycle_incl_prefill": 78.6, "moe_blocked_ms_per_window": 9.92, "dense_blocked_ms_per_window": 0.44}
+16:25:27Z round 2 bf
+{"run": "mtpp2_bf_r2", "essay_completions": {"tok_s": 38.55, "per_rep_tok_s": [38.55], "committed_per_step": 2.977, "ms_per_cycle": 77.2, "requests": 1}, "chat4": {"tok_s": 35.07, "per_rep_tok_s": [35.07], "committed_per_step": 2.662, "ms_per_cycle": 75.9, "requests": 4}, "hermes": {"tok_s": 40.8, "per_rep_tok_s": [40.8], "committed_per_step": 3.153, "ms_per_cycle": 77.3, "requests": 10}}
+{"point": "bf_r2", "opt": [1, 1, 3, 0, 0, 1, 1, 0], "ostat": [0, 0], "tok_s": 38.15, "committed_per_cycle": 2.925, "ms_per_cycle_incl_prefill": 76.7, "moe_blocked_ms_per_window": 10.25, "dense_blocked_ms_per_window": 0.46}
+16:27:19Z round 2 all
+{"run": "mtpp2_all_r2", "essay_completions": {"tok_s": 12.78, "per_rep_tok_s": [12.78], "committed_per_step": 1.0, "ms_per_cycle": 78.3, "requests": 1}, "chat4": {"tok_s": 12.78, "per_rep_tok_s": [12.78], "committed_per_step": 1.003, "ms_per_cycle": 78.4, "requests": 4}, "hermes": {"tok_s": 12.0, "per_rep_tok_s": [12.0], "committed_per_step": 1.005, "ms_per_cycle": 83.7, "requests": 10}}
+{"point": "all_r2", "opt": [1, 1, 3, 0, 1, 1, 0, 0], "ostat": [0, 0], "tok_s": 12.35, "committed_per_cycle": 1.003, "ms_per_cycle_incl_prefill": 81.3, "moe_blocked_ms_per_window": 11.32, "dense_blocked_ms_per_window": 0.45}
+16:32:56Z round 3 ref
+{"run": "mtpp2_ref_r3", "essay_completions": {"tok_s": 32.99, "per_rep_tok_s": [32.99], "committed_per_step": 2.485, "ms_per_cycle": 75.3, "requests": 1}, "chat4": {"tok_s": 34.23, "per_rep_tok_s": [34.23], "committed_per_step": 2.585, "ms_per_cycle": 75.5, "requests": 4}, "hermes": {"tok_s": 41.73, "per_rep_tok_s": [41.73], "committed_per_step": 3.208, "ms_per_cycle": 76.9, "requests": 10}}
+{"point": "ref_r3", "opt": [1, 1, 3, 0, 0, 0, 1, 0], "ostat": [0, 0], "tok_s": 37.82, "committed_per_cycle": 2.881, "ms_per_cycle_incl_prefill": 76.2, "moe_blocked_ms_per_window": 10.06, "dense_blocked_ms_per_window": 0.41}
+16:34:51Z round 3 q4k
+{"run": "mtpp2_q4k_r3", "essay_completions": {"tok_s": 12.87, "per_rep_tok_s": [12.87], "committed_per_step": 1.0, "ms_per_cycle": 77.7, "requests": 1}, "chat4": {"tok_s": 13.04, "per_rep_tok_s": [13.04], "committed_per_step": 1.003, "ms_per_cycle": 76.9, "requests": 4}, "hermes": {"tok_s": 13.03, "per_rep_tok_s": [13.03], "committed_per_step": 1.005, "ms_per_cycle": 77.1, "requests": 10}}
+{"point": "q4k_r3", "opt": [1, 1, 3, 0, 1, 0, 1, 0], "ostat": [0, 0], "tok_s": 13.03, "committed_per_cycle": 1.003, "ms_per_cycle_incl_prefill": 77.0, "moe_blocked_ms_per_window": 11.1, "dense_blocked_ms_per_window": 0.44}
+16:40:09Z round 3 q4ks
+{"run": "mtpp2_q4ks_r3", "essay_completions": {"tok_s": 32.41, "per_rep_tok_s": [32.41], "committed_per_step": 2.535, "ms_per_cycle": 78.2, "requests": 1}, "chat4": {"tok_s": 32.76, "per_rep_tok_s": [32.76], "committed_per_step": 2.54, "ms_per_cycle": 77.5, "requests": 4}, "hermes": {"tok_s": 39.63, "per_rep_tok_s": [39.63], "committed_per_step": 3.167, "ms_per_cycle": 79.9, "requests": 10}}
+{"point": "q4ks_r3", "opt": [1, 1, 3, 0, 2, 0, 1, 0], "ostat": [0, 0], "tok_s": 36.12, "committed_per_cycle": 2.844, "ms_per_cycle_incl_prefill": 78.7, "moe_blocked_ms_per_window": 9.59, "dense_blocked_ms_per_window": 0.45}
+16:42:09Z round 3 bf
+{"run": "mtpp2_bf_r3", "essay_completions": {"tok_s": 37.22, "per_rep_tok_s": [37.22], "committed_per_step": 2.876, "ms_per_cycle": 77.3, "requests": 1}, "chat4": {"tok_s": 34.02, "per_rep_tok_s": [34.02], "committed_per_step": 2.585, "ms_per_cycle": 76.0, "requests": 4}, "hermes": {"tok_s": 41.55, "per_rep_tok_s": [41.55], "committed_per_step": 3.207, "ms_per_cycle": 77.2, "requests": 10}}
+{"point": "bf_r3", "opt": [1, 1, 3, 0, 0, 1, 1, 0], "ostat": [0, 0], "tok_s": 37.91, "committed_per_cycle": 2.905, "ms_per_cycle_incl_prefill": 76.6, "moe_blocked_ms_per_window": 10.23, "dense_blocked_ms_per_window": 0.44}
+16:44:02Z round 3 all
+{"run": "mtpp2_all_r3", "essay_completions": {"tok_s": 12.78, "per_rep_tok_s": [12.78], "committed_per_step": 1.0, "ms_per_cycle": 78.3, "requests": 1}, "chat4": {"tok_s": 12.94, "per_rep_tok_s": [12.94], "committed_per_step": 1.003, "ms_per_cycle": 77.5, "requests": 4}, "hermes": {"tok_s": 12.95, "per_rep_tok_s": [12.95], "committed_per_step": 1.005, "ms_per_cycle": 77.5, "requests": 10}}
+{"point": "all_r3", "opt": [1, 1, 3, 0, 1, 1, 0, 0], "ostat": [0, 0], "tok_s": 12.94, "committed_per_cycle": 1.003, "ms_per_cycle_incl_prefill": 77.6, "moe_blocked_ms_per_window": 11.43, "dense_blocked_ms_per_window": 0.45}
+{
+ "ref": {
+  "opt": "1 1 3 0 0 0 1",
+  "rounds": 3,
+  "ms_per_cycle": [
+   82.0,
+   76.4,
+   76.2
+  ],
+  "committed": [
+   2.912,
+   2.921,
+   2.881
+  ],
+  "tok_s": [
+   35.52,
+   38.25,
+   37.82
+  ],
+  "mean_ms": 78.2,
+  "mean_committed": 2.905,
+  "mean_tok_s": 37.2
+ },
+ "q4k": {
+  "opt": "1 1 3 0 1 0 1",
+  "rounds": 3,
+  "ms_per_cycle": [
+   77.4,
+   81.2,
+   77.0
+  ],
+  "committed": [
+   1.003,
+   1.003,
+   1.003
+  ],
+  "tok_s": [
+   12.96,
+   12.37,
+   13.03
+  ],
+  "mean_ms": 78.53,
+  "mean_committed": 1.003,
+  "mean_tok_s": 12.79
+ },
+ "q4ks": {
+  "opt": "1 1 3 0 2 0 1",
+  "rounds": 3,
+  "ms_per_cycle": [
+   78.8,
+   78.6,
+   78.7
+  ],
+  "committed": [
+   2.844,
+   2.858,
+   2.844
+  ],
+  "tok_s": [
+   36.11,
+   36.33,
+   36.12
+  ],
+  "mean_ms": 78.7,
+  "mean_committed": 2.849,
+  "mean_tok_s": 36.19
+ },
+ "bf": {
+  "opt": "1 1 3 0 0 1 1",
+  "rounds": 3,
+  "ms_per_cycle": [
+   76.7,
+   76.7,
+   76.6
+  ],
+  "committed": [
+   2.936,
+   2.925,
+   2.905
+  ],
+  "tok_s": [
+   38.26,
+   38.15,
+   37.91
+  ],
+  "mean_ms": 76.67,
+  "mean_committed": 2.922,
+  "mean_tok_s": 38.11
+ },
+ "all": {
+  "opt": "1 1 3 0 1 1 0",
+  "rounds": 3,
+  "ms_per_cycle": [
+   77.3,
+   81.3,
+   77.6
+  ],
+  "committed": [
+   1.003,
+   1.003,
+   1.003
+  ],
+  "tok_s": [
+   12.98,
+   12.35,
+   12.94
+  ],
+  "mean_ms": 78.73,
+  "mean_committed": 1.003,
+  "mean_tok_s": 12.76
+ }
+}
+16:49:34Z SPEED_DONE mtpp2

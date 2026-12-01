@@ -1,0 +1,31 @@
+(APIServer pid=1) [hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+[hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+(EngineCore pid=364) INFO 11-25 17:31:39 [core.py:124] Initializing a V1 LLM engine (v0.1.dev21830+g8244d1c44.d20261015) with config: model='/m', speculative_config=SpeculativeConfig(method='mtp', model='/m', num_spec_tokens=4), tokenizer='/m', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=65536, do
+(EngineCore pid=364) [hf-drt] gpuopt post-load (Glm5NextForConditionalGeneration): kvb 11 MLA layers, eh 0, nvg 68 KDA projections; cuda free 3.6 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=364) [hf-drt] after resident load: cuda free 4.2 / 130.7 GB
+(EngineCore pid=364) [hf-drt] gpuopt post-load (Glm5NextMTP): kvb 1 MLA layers, eh 0, nvg 0 KDA projections; cuda free 11.1 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=364) [hf-drt] nvg rgemv path active (T 5, N 24576)
+(EngineCore pid=364) [hf-drt] released 78.5 GB of IQ2 storage; cuda free 88.8 / 130.7 GB
+(EngineCore pid=364) [hf-drt] resident pool live; cuda free 19.1 / 130.7 GB
+'cudagraph_capture_sizes': [1, 2, 4, 5, 8]
+num_spec_tokens=4
+17:47:49Z warmup (fin)
+{"run": "m4_warmup", "essay_completions": {"tok_s": 26.2, "per_rep_tok_s": [26.2], "committed_per_step": 2.415, "ms_per_cycle": 92.2, "requests": 1}, "chat4": {"tok_s": 27.49, "per_rep_tok_s": [27.49], "committed_per_step": 2.689, "ms_per_cycle": 97.8, "requests": 4}, "hermes": {"tok_s": 28.51, "per_rep_tok_s": [28.51], "committed_per_step": 3.451, "ms_per_cycle": 121.1, "requests": 10}}
+{"point": "warmup", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 27.93, "committed_per_cycle": 3.024, "ms_per_cycle_incl_prefill": 108.3, "moe_blocked_ms_per_window": 2.08, "dense_blocked_ms_per_window": 1.7}
+{"split_by_T": [0, 0, 0, 0, 0, 56196, 0, 0, 42, 0, 0, 0, 0, 42, 0, 0, 0], "chunk_by_T": [0, 84, 42, 42, 42, 0, 42, 0, 42, 0, 84, 0, 0, 42, 42, 0, 3150], "verify_T": 5, "share_of_T>=2_at_verify_T": 0.9985, "ok": true}
+17:50:22Z round 1 fin
+{"run": "m4_fin_r1", "essay_completions": {"tok_s": 25.7, "per_rep_tok_s": [25.7], "committed_per_step": 2.415, "ms_per_cycle": 94.0, "requests": 1}, "chat4": {"tok_s": 28.48, "per_rep_tok_s": [28.48], "committed_per_step": 2.662, "ms_per_cycle": 93.5, "requests": 4}, "hermes": {"tok_s": 34.39, "per_rep_tok_s": [34.39], "committed_per_step": 3.377, "ms_per_cycle": 98.2, "requests": 10}}
+{"point": "fin_r1", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 31.12, "committed_per_cycle": 2.98, "ms_per_cycle_incl_prefill": 95.8, "moe_blocked_ms_per_window": 1.79, "dense_blocked_ms_per_window": 1.67}
+17:52:38Z round 2 fin
+{"run": "m4_fin_r2", "essay_completions": {"tok_s": 25.68, "per_rep_tok_s": [25.68], "committed_per_step": 2.415, "ms_per_cycle": 94.0, "requests": 1}, "chat4": {"tok_s": 28.41, "per_rep_tok_s": [28.41], "committed_per_step": 2.671, "ms_per_cycle": 94.0, "requests": 4}, "hermes": {"tok_s": 34.53, "per_rep_tok_s": [34.53], "committed_per_step": 3.372, "ms_per_cycle": 97.6, "requests": 10}}
+{"point": "fin_r2", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 31.15, "committed_per_cycle": 2.982, "ms_per_cycle_incl_prefill": 95.7, "moe_blocked_ms_per_window": 1.8, "dense_blocked_ms_per_window": 1.69}
+17:54:54Z round 3 fin
+{"run": "m4_fin_r3", "essay_completions": {"tok_s": 25.74, "per_rep_tok_s": [25.74], "committed_per_step": 2.415, "ms_per_cycle": 93.8, "requests": 1}, "chat4": {"tok_s": 28.09, "per_rep_tok_s": [28.09], "committed_per_step": 2.636, "ms_per_cycle": 93.8, "requests": 4}, "hermes": {"tok_s": 34.55, "per_rep_tok_s": [34.55], "committed_per_step": 3.392, "ms_per_cycle": 98.2, "requests": 10}}
+{"point": "fin_r3", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 31.01, "committed_per_cycle": 2.973, "ms_per_cycle_incl_prefill": 95.9, "moe_blocked_ms_per_window": 1.88, "dense_blocked_ms_per_window": 1.69}
+17:57:11Z round 4 fin
+{"run": "m4_fin_r4", "essay_completions": {"tok_s": 26.07, "per_rep_tok_s": [26.07], "committed_per_step": 2.415, "ms_per_cycle": 92.6, "requests": 1}, "chat4": {"tok_s": 27.49, "per_rep_tok_s": [27.49], "committed_per_step": 2.662, "ms_per_cycle": 96.9, "requests": 4}, "hermes": {"tok_s": 28.77, "per_rep_tok_s": [28.77], "committed_per_step": 3.435, "ms_per_cycle": 119.4, "requests": 10}}
+{"point": "fin_r4", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 28.06, "committed_per_cycle": 3.004, "ms_per_cycle_incl_prefill": 107.0, "moe_blocked_ms_per_window": 1.9, "dense_blocked_ms_per_window": 1.72}
+17:59:43Z round 5 fin
+{"run": "m4_fin_r5", "essay_completions": {"tok_s": 26.06, "per_rep_tok_s": [26.06], "committed_per_step": 2.415, "ms_per_cycle": 92.7, "requests": 1}, "chat4": {"tok_s": 28.12, "per_rep_tok_s": [28.12], "committed_per_step": 2.726, "ms_per_cycle": 96.9, "requests": 4}, "hermes": {"tok_s": 28.79, "per_rep_tok_s": [28.79], "committed_per_step": 3.439, "ms_per_cycle": 119.4, "requests": 10}}
+{"point": "fin_r5", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 28.33, "committed_per_cycle": 3.038, "ms_per_cycle_incl_prefill": 107.2, "moe_blocked_ms_per_window": 1.95, "dense_blocked_ms_per_window": 1.71}
+18:02:22Z SPEED_DONE m4

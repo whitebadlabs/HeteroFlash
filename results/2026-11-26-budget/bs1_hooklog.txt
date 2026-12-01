@@ -1,0 +1,11 @@
+     36 (EngineCore pid=364) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True)
+     26 (EngineCore pid=364) [hf-drt] per-expert K table set: None (entries != -1: 0)
+     21 (EngineCore pid=364) [hf-drt] expert drop set: kmax 4 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+     10 (EngineCore pid=364) [hf-drt] expert drop set: kmax [5, 3, 3, 3, 3, 3, 3, 3, 3, 5, 5, 3, 3, 5, 4, 4, 4, 4, 5, 5, 5, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 3] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+      5 (EngineCore pid=364) [hf-drt] per-expert K table set: ['/out/budget_kx/b40_kx.csv', 12096] (entries != -1: 12096)
+      5 (EngineCore pid=364) [hf-drt] per-expert K table set: ['/out/budget_kx/b35_kx.csv', 12096] (entries != -1: 12096)
+      5 (EngineCore pid=364) [hf-drt] per-expert K table set: ['/out/budget_kx/b325_kx.csv', 12096] (entries != -1: 12096)
+      5 (EngineCore pid=364) [hf-drt] expert drop set: kmax [6, 3, 3, 3, 3, 3, 5, 3, 3, 5, 6, 5, 5, 6, 5, 5, 5, 5, 6, 6, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 5, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+      5 (EngineCore pid=364) [hf-drt] expert drop set: kmax [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+      5 (EngineCore pid=364) [hf-drt] deferral set: layers [] (0) late 1 depth 2 (compiled in: defer True late True)
+      1 (EngineCore pid=364) /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/attention/_shared/mla/kv_cache.py:919: UserWarning: Accessing the data pointer of FakeTensor is deprecated and will error in PyTorch 2.5. This is almost definitely a bug in your code and will cause undefined be

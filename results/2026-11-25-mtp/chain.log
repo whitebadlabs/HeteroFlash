@@ -1,0 +1,10 @@
+15:04:24Z probe boot mtpp started
+15:39:45Z probe mtpp stopped by hand after round 1 (Q4_K path broken: committed 1.00)
+15:41:16Z probe boot mtpp2 started
+ref {"rounds": 3, "drafts": 4153.0, "pos": [0.832, 0.627, 0.435], "cond": [0.832, 0.754, 0.693], "accepted_plus1": 2.894, "committed_per_round": [2.912, 2.921, 2.881], "robust_ms_per_round": [78.6, 76.4, 76.2], "tok_s_per_round": [35.52, 38.25, 37.82], "median_committed": 2.912, "median_robust_ms": 76.4, "median_tok_s": 37.82}
+q4k {"rounds": 3, "drafts": 12084.0, "pos": [0.0, 0.0, 0.0], "cond": [0.0, 0.0, 0.0], "accepted_plus1": 1.0, "committed_per_round": [1.003, 1.003, 1.003], "robust_ms_per_round": [77.4, 79.7, 77.0], "tok_s_per_round": [12.96, 12.37, 13.03], "median_committed": 1.003, "median_robust_ms": 77.4, "median_tok_s": 12.96}
+q4ks {"rounds": 3, "drafts": 4251.0, "pos": [0.827, 0.597, 0.415], "cond": [0.827, 0.722, 0.695], "accepted_plus1": 2.839, "committed_per_round": [2.844, 2.858, 2.844], "robust_ms_per_round": [78.8, 78.6, 78.6], "tok_s_per_round": [36.11, 36.33, 36.12], "median_committed": 2.844, "median_robust_ms": 78.6, "median_tok_s": 36.12}
+bf {"rounds": 3, "drafts": 4087.0, "pos": [0.836, 0.633, 0.443], "cond": [0.836, 0.757, 0.7], "accepted_plus1": 2.912, "committed_per_round": [2.936, 2.925, 2.905], "robust_ms_per_round": [76.7, 76.7, 76.6], "tok_s_per_round": [38.26, 38.15, 37.91], "median_committed": 2.925, "median_robust_ms": 76.7, "median_tok_s": 38.15}
+all {"rounds": 3, "drafts": 12075.0, "pos": [0.0, 0.0, 0.0], "cond": [0.0, 0.0, 0.0], "accepted_plus1": 1.0, "committed_per_round": [1.003, 1.003, 1.003], "robust_ms_per_round": [77.3, 79.9, 77.6], "tok_s_per_round": [12.98, 12.35, 12.94], "median_committed": 1.003, "median_robust_ms": 77.6, "median_tok_s": 12.94}
+16:49:34Z PROBE2_DONE
+16:50:31Z MTP_ALL_DONE (no fix adopted; Spark freed by this task, hf-drt removed)

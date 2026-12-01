@@ -1,0 +1,55 @@
+{
+ "c": 1.27815519075414,
+ "speed_med": {
+  "ref": 40.15,
+  "refs": 39.96,
+  "L32s": 42.87,
+  "L32": 44.07,
+  "L46s": 38.09,
+  "L46": 38.88,
+  "L36": 40.1,
+  "L48": 33.54
+ },
+ "vs_L32": {
+  "L36": 0.9099160426594055,
+  "L48": 0.7610619469026548
+ },
+ "subset": {
+  "ref": {
+   "kl": 0.06673680990934372,
+   "worst": 0.09753389656543732,
+   "worst_domain": "instruction_following",
+   "late_live": false
+  },
+  "L46": {
+   "kl": 0.054070569574832916,
+   "worst": 0.08437761664390564,
+   "worst_domain": "knowledge_qa",
+   "late_live": true
+  },
+  "L46s": {
+   "kl": 0.054070569574832916,
+   "worst": 0.08437761664390564,
+   "worst_domain": "knowledge_qa",
+   "late_live": true
+  },
+  "L36": {
+   "kl": 0.0761677697300911,
+   "worst": 0.12101978808641434,
+   "worst_domain": "long_context",
+   "late_live": true
+  },
+  "L48": {
+   "kl": 0.06113376095890999,
+   "worst": 0.092488132417202,
+   "worst_domain": "long_context",
+   "late_live": true
+  }
+ },
+ "candidates": [
+  [
+   33.54,
+   "L48"
+  ]
+ ]
+}

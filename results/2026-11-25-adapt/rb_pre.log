@@ -1,0 +1,11 @@
+20:48:54Z warmup tier:  in 0 s; cuda free 7.2 / 130.7 GB
+20:51:05Z n132_r1 tier:  in 0 s; cuda free 7.5 / 130.7 GB
+20:53:15Z n112_r1 tier: q4k part 2 freed 11.9 GB in 0 s; cuda free 17.0 / 130.7 GB
+20:55:30Z n132_r2 tier: q4k part 2 loaded in 12 s; cuda free 7.6 / 130.7 GB
+20:57:37Z n112_r2 tier: q4k part 2 freed 11.9 GB in 0 s; cuda free 19.7 / 130.7 GB
+20:59:51Z n132_r3 tier: q4k part 2 loaded in 12 s; cuda free 8.1 / 130.7 GB
+21:01:59Z n112_r3 tier: q4k part 2 freed 11.9 GB in 0 s; cuda free 20.2 / 130.7 GB
+21:04:18Z n132_r4 tier: q4k part 2 loaded in 13 s; cuda free 8.4 / 130.7 GB
+21:06:28Z n112_r4 tier: q4k part 2 freed 11.9 GB in 0 s; cuda free 20.6 / 130.7 GB
+21:08:45Z n132_r5 tier: q4k part 2 loaded in 13 s; cuda free 8.0 / 130.7 GB
+21:10:52Z n112_r5 tier: q4k part 2 freed 11.9 GB in 0 s; cuda free 20.7 / 130.7 GB

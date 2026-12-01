@@ -1,0 +1,32 @@
+14:35:07Z lane chain start
+14:35:09Z waiting: foreign heavy: rq_eval(506.25%,3.028GiB)
+15:06:13Z waiting: foreign heavy: rq_eval(518.99%,3.052GiB)
+15:37:17Z waiting: foreign heavy: rq_eval(756.82%,3.672GiB)
+15:59:31Z Spark free (foreign ok: ^$; docker: ); unit test
+{"late_sel_windows": 3000, "late_sel_bad": 0, "late_sel_ok": true, "lane_info_init": [1, 1, 0, 0], "lane_connected_ok": true, "order": [[3, 18, 7], [4, 18, 7]], "order_lane": [[3, 7, 5]], "order_ok": true, "flags_ok": true, "late_picks": 7, "main_ok": true, "next_plus_late_ok": true, "late_counters": [1, 7, 900, 2698], "late_counter_ok": true, "off_order_ok": true, "off_ok": true, "laneoff_order_ok": true, "laneoff_ok": true, "prefill_main_ok": true, "graph0_late1_lane1": true, "graph1_late0_lane1": true, "graph2_late1_lane0": true, "graph3_late1_lane1": true, "lane_info_end": [1, 1, 3, 2700], "lane_count_ok": true, "all_ok": true}
+{"mode": "main", "n": 240, "mismatch": 0, "first_bad": [], "ok": true}
+{"mode": "late", "n": 220, "mismatch": 0, "first_bad": [], "ok": true}
+{"mode": "main", "n": 240, "mismatch": 0, "first_bad": [], "ok": true}
+{"mode": "late", "n": 220, "mismatch": 0, "first_bad": [], "ok": true}
+15:59:42Z speed boot ln1: 8 points x 5 rounds (docker: )
+17:30:00Z ln1: 17:30:00Z SPEED_DONE ln1 
+| point | rounds | tok/s med (per round) | vs ref | tok/s med, filter 200 | dropped req/round | late live | committed/cycle | ms/cycle | MoE blocked ms/win | late blocked | main server ms | late server ms | late req/win | late experts/late win | server ms/win | lane req/win | main rt ms | late rt ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ref | 5 | 40.15 (39.9 / 40.1 / 40.0 / 40.2 / 40.3) | +0.0% | 40.15 | 0/0/0/0/0 | n | 2.877 | 71.7 | 9.69 | 0.00 | 0.625 | 0.000 | 0.0 | 0.00 | 26.2 | 0.0 | 0.767 | 0.000 |
+| refs | 5 | 39.96 (39.8 / 40.0 / 40.2 / 39.8 / 40.2) | -0.5% | 39.96 | 0/0/0/0/0 | n | 2.879 | 72.0 | 10.03 | 0.00 | 0.629 | 0.000 | 0.0 | 0.00 | 26.4 | 0.0 | 0.774 | 0.000 |
+| L32s | 5 | 42.87 (42.8 / 43.0 / 42.9 / 43.1 / 42.6) | +6.8% | 42.87 | 0/0/0/0/0 | y | 2.962 | 69.1 | 12.24 | 0.03 | 0.510 | 0.463 | 41.0 | 5.77 | 40.4 | 0.0 | 0.655 | 0.610 |
+| L32 | 5 | 44.07 (44.2 / 43.5 / 44.2 / 44.1 / 43.9) | +9.8% | 44.07 | 0/0/0/0/0 | y | 2.973 | 67.5 | 10.40 | 0.03 | 0.514 | 0.445 | 41.0 | 5.77 | 39.9 | 41.0 | 0.660 | 1.183 |
+| L46s | 5 | 38.09 (38.1 / 38.8 / 38.1 / 38.0 / 38.6) | -5.1% | 38.09 | 0/0/0/0/0 | y | 2.814 | 73.9 | 11.70 | 0.03 | 0.623 | 0.458 | 41.0 | 5.74 | 44.9 | 0.0 | 0.766 | 0.606 |
+| L46 | 5 | 38.88 (38.7 / 38.9 / 39.2 / 39.0 / 38.8) | -3.2% | 38.88 | 0/0/0/0/0 | y | 2.822 | 72.6 | 10.30 | 0.03 | 0.630 | 0.443 | 41.0 | 5.74 | 44.6 | 41.0 | 0.777 | 1.306 |
+| L36 | 5 | 40.10 (40.1 / 40.4 / 40.3 / 39.8 / 40.0) | -0.1% | 40.10 | 0/0/0/0/0 | y | 2.899 | 72.3 | 12.04 | 3.83 | 0.517 | 0.652 | 41.0 | 8.66 | 48.5 | 41.0 | 0.692 | 1.386 |
+| L48 | 5 | 33.54 (33.1 / 34.0 / 33.8 / 33.5 / 33.5) | -16.5% | 33.57 | 2/1/2/2/2 | y | 2.889 | 86.1 | 12.48 | 12.34 | 0.632 | 0.846 | 41.0 | 11.47 | 61.2 | 41.0 | 0.818 | 1.740 |
+17:31:00Z subset quality boot lnq (docker: )
+18:13:19Z lnq: 18:13:19Z DONE lnq 
+| pass | overall KL | worst domain | writing_chat | knowledge_qa | math | code | multilingual | instruction_following | long_context | dNLL | same_top | paired KL vs first | late layer-windows / picks / experts |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L46s | 0.0541 | knowledge_qa 0.084 | 0.048 | 0.084 | 0.056 | 0.047 | 0.034 | 0.054 | 0.055 | +0.0159 | 0.925 | None | 147061 / 885667 / 811812 |
+| L46 | 0.0541 | knowledge_qa 0.084 | 0.048 | 0.084 | 0.056 | 0.047 | 0.034 | 0.054 | 0.055 | +0.0159 | 0.925 | 0.0 | 147061 / 885667 / 811812 |
+| ref | 0.0667 | instruction_following 0.098 | 0.056 | 0.091 | 0.065 | 0.056 | 0.041 | 0.098 | 0.061 | +0.0202 | 0.918 | 0.0413 | 0 / 0 / 0 |
+| L36 | 0.0762 | long_context 0.121 | 0.063 | 0.108 | 0.070 | 0.060 | 0.041 | 0.070 | 0.121 | +0.0421 | 0.911 | 0.0405 | 147148 / 1395237 / 1218926 |
+| L48 | 0.0611 | long_context 0.092 | 0.048 | 0.090 | 0.057 | 0.049 | 0.036 | 0.055 | 0.092 | +0.0264 | 0.924 | 0.0353 | 147149 / 1880068 / 1611279 |
+18:14:20Z full 41-chunk boot lnf: L48|4 0 0 1 1 0 0 0|tcov none|0 1 3 0|4|1

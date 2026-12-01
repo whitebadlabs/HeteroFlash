@@ -1,0 +1,20 @@
+02:50:39Z tv chain start
+03:06:35Z tv1 ready; speed warm-up + 3 rounds ref / L32
+| point | rounds | tok/s med (per round) | vs ref | tok/s med, filter 200 | dropped req/round | late live | committed/cycle | ms/cycle | MoE blocked ms/win | late blocked | main server ms | late server ms | late req/win | late experts/late win | server ms/win |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ref | 3 | 39.67 (39.7 / 39.6 / 39.7) | +0.0% | 39.67 | 0/0/0 | n | 2.858 | 72.1 | 9.93 | 0.00 | 0.629 | 0.000 | 0.0 | 0.00 | 26.4 |
+| L32 | 3 | 42.68 (42.8 / 42.7 / 42.6) | +7.6% | 42.68 | 0/0/0 | y | 2.951 | 69.2 | 12.18 | 0.03 | 0.511 | 0.464 | 41.0 | 5.77 | 40.5 |
+03:19:03Z set: (EngineCore pid=366) [hf-drt] deferral set: layers [] (0) late 1 depth 2 (compiled in: defer True late True) | (EngineCore pid=366) [hf-drt] expert drop set: kmax 3 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+03:19:07Z tool-eval L32 start
+03:46:18Z tool-eval L32 exit 0: 90/100  ★★★★★ Excellent                                    
+03:46:18Z set: (EngineCore pid=366) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True) | (EngineCore pid=366) [hf-drt] expert drop set: kmax 4 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+03:46:22Z tool-eval ref start
+04:16:00Z tool-eval ref exit 0: 88/100  ★★★★ Good                                          
+04:16:00Z pend misses: 0
+04:16:07Z tv1 done; quality boot tvq (FULL, ref + L46)
+05:37:26Z tvq: 05:37:26Z DONE tvq 
+| pass | overall KL | worst domain | writing_chat | knowledge_qa | math | code | multilingual | instruction_following | long_context | dNLL | same_top | paired KL vs first | late layer-windows / picks / experts |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ref | 0.0853 | instruction_following 0.132 | 0.050 | 0.110 | 0.069 | 0.067 | 0.091 | 0.132 | 0.076 | +0.0343 | 0.908 | None | 0 / 0 / 0 |
+| L46 | 0.0730 | knowledge_qa 0.102 | 0.042 | 0.102 | 0.060 | 0.060 | 0.082 | 0.096 | 0.068 | +0.0300 | 0.915 | 0.0486 | 860459 / 5184117 / 4745781 |
+05:37:28Z TV_ALL_DONE (Spark freed: hf-drt removed)

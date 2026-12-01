@@ -1,0 +1,248 @@
+{
+ "k8": {
+  "rounds": 4,
+  "tok_s": [
+   26.9,
+   26.91,
+   26.76,
+   26.68
+  ],
+  "ms_cycle": [
+   107.56,
+   107.09,
+   106.98,
+   107.27
+  ],
+  "med_tok_s": 26.83,
+  "med_ms_cycle": 107.18,
+  "med_committed": 2.873,
+  "med_moe_blocked_ms_win": 7.77,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 1.063,
+  "med_late_server_ms": 0.0,
+  "med_late_req_win": 0.0,
+  "med_server_ms_per_win": 44.685,
+  "med_late_experts_per_latewin": 0.0,
+  "med_main_rt_ms": 1.206,
+  "med_tok_s_f200": 26.83,
+  "med_lane_req_win": 0.0,
+  "med_late_rt_ms": 0.0,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ "k7m": {
+  "rounds": 4,
+  "tok_s": [
+   28.59,
+   28.94,
+   28.86,
+   28.9
+  ],
+  "ms_cycle": [
+   102.28,
+   102.11,
+   102.06,
+   101.75
+  ],
+  "med_tok_s": 28.88,
+  "med_ms_cycle": 102.085,
+  "med_committed": 2.943,
+  "med_moe_blocked_ms_win": 7.885,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 0.956,
+  "med_late_server_ms": 0.0,
+  "med_late_req_win": 0.0,
+  "med_server_ms_per_win": 40.14,
+  "med_late_experts_per_latewin": 0.0,
+  "med_main_rt_ms": 1.098,
+  "med_tok_s_f200": 28.88,
+  "med_lane_req_win": 0.0,
+  "med_late_rt_ms": 0.0,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ "k7L1": {
+  "rounds": 4,
+  "tok_s": [
+   28.29,
+   28.17,
+   28.19,
+   28.06
+  ],
+  "ms_cycle": [
+   103.1,
+   102.9,
+   102.98,
+   102.87
+  ],
+  "med_tok_s": 28.18,
+  "med_ms_cycle": 102.94,
+  "med_committed": 2.901,
+  "med_moe_blocked_ms_win": 8.105,
+  "med_late_blocked_ms_win": 0.03,
+  "med_main_server_ms": 0.942,
+  "med_late_server_ms": 0.244,
+  "med_late_req_win": 40.5,
+  "med_server_ms_per_win": 49.965,
+  "med_late_experts_per_latewin": 2.855,
+  "med_main_rt_ms": 1.09,
+  "med_tok_s_f200": 28.18,
+  "med_lane_req_win": 41.0,
+  "med_late_rt_ms": 1.653,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "k6L2": {
+  "rounds": 4,
+  "tok_s": [
+   29.45,
+   29.43,
+   29.38,
+   29.44
+  ],
+  "ms_cycle": [
+   97.81,
+   97.74,
+   97.93,
+   97.65
+  ],
+  "med_tok_s": 29.435,
+  "med_ms_cycle": 97.775,
+  "med_committed": 2.877,
+  "med_moe_blocked_ms_win": 8.755,
+  "med_late_blocked_ms_win": 0.03,
+  "med_main_server_ms": 0.847,
+  "med_late_server_ms": 0.44,
+  "med_late_req_win": 41.0,
+  "med_server_ms_per_win": 53.6,
+  "med_late_experts_per_latewin": 5.695,
+  "med_main_rt_ms": 0.997,
+  "med_tok_s_f200": 29.435,
+  "med_lane_req_win": 41.0,
+  "med_late_rt_ms": 1.618,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "k5L3": {
+  "rounds": 4,
+  "tok_s": [
+   31.27,
+   31.39,
+   31.15,
+   31.33
+  ],
+  "ms_cycle": [
+   92.47,
+   92.51,
+   92.66,
+   92.6
+  ],
+  "med_tok_s": 31.3,
+  "med_ms_cycle": 92.555,
+  "med_committed": 2.896,
+  "med_moe_blocked_ms_win": 9.45,
+  "med_late_blocked_ms_win": 0.03,
+  "med_main_server_ms": 0.736,
+  "med_late_server_ms": 0.633,
+  "med_late_req_win": 41.0,
+  "med_server_ms_per_win": 56.84,
+  "med_late_experts_per_latewin": 8.57,
+  "med_main_rt_ms": 0.887,
+  "med_tok_s_f200": 31.3,
+  "med_lane_req_win": 41.0,
+  "med_late_rt_ms": 1.688,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "L32f": {
+  "rounds": 4,
+  "tok_s": [
+   35.03,
+   35.29,
+   35.11,
+   35.44
+  ],
+  "ms_cycle": [
+   83.26,
+   82.94,
+   82.93,
+   83.09
+  ],
+  "med_tok_s": 35.2,
+  "med_ms_cycle": 83.015,
+  "med_committed": 2.921,
+  "med_moe_blocked_ms_win": 10.555,
+  "med_late_blocked_ms_win": 0.03,
+  "med_main_server_ms": 0.512,
+  "med_late_server_ms": 0.447,
+  "med_late_req_win": 41.0,
+  "med_server_ms_per_win": 39.845,
+  "med_late_experts_per_latewin": 5.77,
+  "med_main_rt_ms": 0.671,
+  "med_tok_s_f200": 35.2,
+  "med_lane_req_win": 41.0,
+  "med_late_rt_ms": 1.301,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}

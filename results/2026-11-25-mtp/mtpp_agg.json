@@ -1,0 +1,113 @@
+{
+ "ref": {
+  "rounds": 2,
+  "drafts": 2744.0,
+  "pos": [
+   0.842,
+   0.628,
+   0.439
+  ],
+  "cond": [
+   0.842,
+   0.746,
+   0.699
+  ],
+  "accepted_plus1": 2.909,
+  "committed_per_round": [
+   2.931,
+   2.908
+  ],
+  "robust_ms_per_round": [
+   80.7,
+   76.6
+  ],
+  "tok_s_per_round": [
+   33.31,
+   37.96
+  ],
+  "median_committed": 2.931,
+  "median_robust_ms": 80.7,
+  "median_tok_s": 37.96
+ },
+ "bf": {
+  "rounds": 1,
+  "drafts": 1370.0,
+  "pos": [
+   0.824,
+   0.629,
+   0.44
+  ],
+  "cond": [
+   0.824,
+   0.763,
+   0.7
+  ],
+  "accepted_plus1": 2.893,
+  "committed_per_round": [
+   2.903
+  ],
+  "robust_ms_per_round": [
+   78.0
+  ],
+  "tok_s_per_round": [
+   35.68
+  ],
+  "median_committed": 2.903,
+  "median_robust_ms": 78.0,
+  "median_tok_s": 35.68
+ },
+ "q4k": {
+  "rounds": 1,
+  "drafts": 4036.0,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cond": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "accepted_plus1": 1.0,
+  "committed_per_round": [
+   1.003
+  ],
+  "robust_ms_per_round": [
+   77.2
+  ],
+  "tok_s_per_round": [
+   12.99
+  ],
+  "median_committed": 1.003,
+  "median_robust_ms": 77.2,
+  "median_tok_s": 12.99
+ },
+ "all": {
+  "rounds": 1,
+  "drafts": 4024.0,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cond": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "accepted_plus1": 1.0,
+  "committed_per_round": [
+   1.003
+  ],
+  "robust_ms_per_round": [
+   77.3
+  ],
+  "tok_s_per_round": [
+   12.98
+  ],
+  "median_committed": 1.003,
+  "median_robust_ms": 77.3,
+  "median_tok_s": 12.98
+ }
+}

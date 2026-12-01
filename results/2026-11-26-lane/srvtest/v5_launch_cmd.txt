@@ -1,0 +1,1 @@
+"HF_DENSE_PACK=/data/ws/dualrt/dense_lmh_kda32.pack HF_BIND=$WS_IP OMP_NUM_THREADS=32 OMP_PLACES=cores OMP_PROC_BIND=close OMP_WAIT_POLICY=active /data/ws/dualrt/expert_server_gguf_v5 serve 47201 /data/models/gguf/GLM-5.3-Flash-Q8attn-G0_q4kimexp.gguf q4k_experts.idx 2>&1 | tee /data/ws/dualrt/es_d2.log"

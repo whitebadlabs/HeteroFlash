@@ -1,0 +1,45 @@
+(APIServer pid=1) [hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+[hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+(EngineCore pid=364) INFO 11-25 20:33:42 [core.py:124] Initializing a V1 LLM engine (v0.1.dev21830+g8244d1c44.d20261015) with config: model='/m', speculative_config=SpeculativeConfig(method='mtp', model='/m', num_spec_tokens=3), tokenizer='/m', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=65536, do
+(EngineCore pid=364) [hf-drt] gpuopt post-load (Glm5NextForConditionalGeneration): kvb 11 MLA layers, eh 0, nvg 68 KDA projections; cuda free 12.0 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=364) [hf-drt] after resident load: cuda free 10.1 / 130.7 GB
+(EngineCore pid=364) [hf-drt] gpuopt post-load (Glm5NextMTP): kvb 1 MLA layers, eh 0, nvg 0 KDA projections; cuda free 5.5 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=364) [hf-drt] nvg rgemv path active (T 4, N 24576)
+(EngineCore pid=364) [hf-drt] released 78.5 GB of IQ2 storage; cuda free 88.7 / 130.7 GB
+(EngineCore pid=364) [hf-drt] resident pool live; cuda free 7.3 / 130.7 GB
+'cudagraph_capture_sizes': [1, 2, 4, 8]
+num_spec_tokens=3
+20:48:51Z warmup (n132)
+{"run": "rb_warmup", "essay_completions": {"tok_s": 34.52, "per_rep_tok_s": [34.52], "committed_per_step": 2.415, "ms_per_cycle": 70.0, "requests": 1}, "chat4": {"tok_s": 33.94, "per_rep_tok_s": [33.94], "committed_per_step": 2.564, "ms_per_cycle": 75.5, "requests": 4}, "hermes": {"tok_s": 32.74, "per_rep_tok_s": [32.74], "committed_per_step": 3.057, "ms_per_cycle": 93.4, "requests": 10}}
+{"point": "warmup", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 33.31, "committed_per_cycle": 2.798, "ms_per_cycle_incl_prefill": 84.0, "moe_blocked_ms_per_window": 9.77, "dense_blocked_ms_per_window": 0.51}
+20:51:04Z round 1 n132
+{"run": "rb_n132_r1", "essay_completions": {"tok_s": 34.21, "per_rep_tok_s": [34.21], "committed_per_step": 2.415, "ms_per_cycle": 70.6, "requests": 1}, "chat4": {"tok_s": 34.36, "per_rep_tok_s": [34.36], "committed_per_step": 2.568, "ms_per_cycle": 74.8, "requests": 4}, "hermes": {"tok_s": 33.28, "per_rep_tok_s": [33.28], "committed_per_step": 3.073, "ms_per_cycle": 92.3, "requests": 10}}
+{"point": "n132_r1", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 33.76, "committed_per_cycle": 2.807, "ms_per_cycle_incl_prefill": 83.1, "moe_blocked_ms_per_window": 9.62, "dense_blocked_ms_per_window": 0.52}
+20:53:13Z round 1 n112
+{"run": "rb_n112_r1", "essay_completions": {"tok_s": 40.92, "per_rep_tok_s": [40.92], "committed_per_step": 3.012, "ms_per_cycle": 73.6, "requests": 1}, "chat4": {"tok_s": 35.43, "per_rep_tok_s": [35.43], "committed_per_step": 2.662, "ms_per_cycle": 75.1, "requests": 4}, "hermes": {"tok_s": 34.5, "per_rep_tok_s": [34.5], "committed_per_step": 3.188, "ms_per_cycle": 92.4, "requests": 10}}
+{"point": "n112_r1", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 35.22, "committed_per_cycle": 2.944, "ms_per_cycle_incl_prefill": 83.6, "moe_blocked_ms_per_window": 10.64, "dense_blocked_ms_per_window": 0.48}
+20:55:17Z round 2 n132
+{"run": "rb_n132_r2", "essay_completions": {"tok_s": 35.12, "per_rep_tok_s": [35.12], "committed_per_step": 2.415, "ms_per_cycle": 68.8, "requests": 1}, "chat4": {"tok_s": 35.15, "per_rep_tok_s": [35.15], "committed_per_step": 2.581, "ms_per_cycle": 73.4, "requests": 4}, "hermes": {"tok_s": 34.03, "per_rep_tok_s": [34.03], "committed_per_step": 3.074, "ms_per_cycle": 90.4, "requests": 10}}
+{"point": "n132_r2", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 34.53, "committed_per_cycle": 2.813, "ms_per_cycle_incl_prefill": 81.5, "moe_blocked_ms_per_window": 8.49, "dense_blocked_ms_per_window": 0.44}
+20:57:36Z round 2 n112
+{"run": "rb_n112_r2", "essay_completions": {"tok_s": 41.34, "per_rep_tok_s": [41.34], "committed_per_step": 3.012, "ms_per_cycle": 72.9, "requests": 1}, "chat4": {"tok_s": 36.0, "per_rep_tok_s": [36.0], "committed_per_step": 2.68, "ms_per_cycle": 74.4, "requests": 4}, "hermes": {"tok_s": 34.32, "per_rep_tok_s": [34.32], "committed_per_step": 3.183, "ms_per_cycle": 92.7, "requests": 10}}
+{"point": "n112_r2", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 35.37, "committed_per_cycle": 2.951, "ms_per_cycle_incl_prefill": 83.4, "moe_blocked_ms_per_window": 10.47, "dense_blocked_ms_per_window": 0.49}
+20:59:39Z round 3 n132
+{"run": "rb_n132_r3", "essay_completions": {"tok_s": 34.92, "per_rep_tok_s": [34.92], "committed_per_step": 2.415, "ms_per_cycle": 69.2, "requests": 1}, "chat4": {"tok_s": 35.01, "per_rep_tok_s": [35.01], "committed_per_step": 2.568, "ms_per_cycle": 73.4, "requests": 4}, "hermes": {"tok_s": 33.65, "per_rep_tok_s": [33.65], "committed_per_step": 3.066, "ms_per_cycle": 91.1, "requests": 10}}
+{"point": "n132_r3", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 34.26, "committed_per_cycle": 2.803, "ms_per_cycle_incl_prefill": 81.8, "moe_blocked_ms_per_window": 8.87, "dense_blocked_ms_per_window": 0.47}
+21:01:58Z round 3 n112
+{"run": "rb_n112_r3", "essay_completions": {"tok_s": 41.52, "per_rep_tok_s": [41.52], "committed_per_step": 3.012, "ms_per_cycle": 72.5, "requests": 1}, "chat4": {"tok_s": 34.38, "per_rep_tok_s": [34.38], "committed_per_step": 2.61, "ms_per_cycle": 75.9, "requests": 4}, "hermes": {"tok_s": 33.75, "per_rep_tok_s": [33.75], "committed_per_step": 3.192, "ms_per_cycle": 94.6, "requests": 10}}
+{"point": "n112_r3", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 34.42, "committed_per_cycle": 2.92, "ms_per_cycle_incl_prefill": 84.9, "moe_blocked_ms_per_window": 11.73, "dense_blocked_ms_per_window": 0.51}
+21:04:04Z round 4 n132
+{"run": "rb_n132_r4", "essay_completions": {"tok_s": 34.06, "per_rep_tok_s": [34.06], "committed_per_step": 2.415, "ms_per_cycle": 70.9, "requests": 1}, "chat4": {"tok_s": 34.35, "per_rep_tok_s": [34.35], "committed_per_step": 2.568, "ms_per_cycle": 74.8, "requests": 4}, "hermes": {"tok_s": 33.18, "per_rep_tok_s": [33.18], "committed_per_step": 3.066, "ms_per_cycle": 92.4, "requests": 10}}
+{"point": "n132_r4", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 33.69, "committed_per_cycle": 2.803, "ms_per_cycle_incl_prefill": 83.2, "moe_blocked_ms_per_window": 9.96, "dense_blocked_ms_per_window": 0.53}
+21:06:27Z round 4 n112
+{"run": "rb_n112_r4", "essay_completions": {"tok_s": 41.47, "per_rep_tok_s": [41.47], "committed_per_step": 3.012, "ms_per_cycle": 72.6, "requests": 1}, "chat4": {"tok_s": 35.13, "per_rep_tok_s": [35.13], "committed_per_step": 2.649, "ms_per_cycle": 75.4, "requests": 4}, "hermes": {"tok_s": 34.11, "per_rep_tok_s": [34.11], "committed_per_step": 3.192, "ms_per_cycle": 93.6, "requests": 10}}
+{"point": "n112_r4", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 34.92, "committed_per_cycle": 2.94, "ms_per_cycle_incl_prefill": 84.2, "moe_blocked_ms_per_window": 11.1, "dense_blocked_ms_per_window": 0.52}
+21:08:31Z round 5 n132
+{"run": "rb_n132_r5", "essay_completions": {"tok_s": 34.83, "per_rep_tok_s": [34.83], "committed_per_step": 2.415, "ms_per_cycle": 69.3, "requests": 1}, "chat4": {"tok_s": 35.29, "per_rep_tok_s": [35.29], "committed_per_step": 2.602, "ms_per_cycle": 73.7, "requests": 4}, "hermes": {"tok_s": 33.97, "per_rep_tok_s": [33.97], "committed_per_step": 3.073, "ms_per_cycle": 90.5, "requests": 10}}
+{"point": "n132_r5", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 34.53, "committed_per_cycle": 2.822, "ms_per_cycle_incl_prefill": 81.7, "moe_blocked_ms_per_window": 8.75, "dense_blocked_ms_per_window": 0.47}
+21:10:51Z round 5 n112
+{"run": "rb_n112_r5", "essay_completions": {"tok_s": 41.78, "per_rep_tok_s": [41.78], "committed_per_step": 3.012, "ms_per_cycle": 72.1, "requests": 1}, "chat4": {"tok_s": 36.07, "per_rep_tok_s": [36.07], "committed_per_step": 2.662, "ms_per_cycle": 73.8, "requests": 4}, "hermes": {"tok_s": 34.64, "per_rep_tok_s": [34.64], "committed_per_step": 3.197, "ms_per_cycle": 92.3, "requests": 10}}
+{"point": "n112_r5", "opt": [1, 1, 3, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 35.59, "committed_per_cycle": 2.948, "ms_per_cycle_incl_prefill": 82.8, "moe_blocked_ms_per_window": 10.17, "dense_blocked_ms_per_window": 0.43}
+21:13:02Z SPEED_DONE rb

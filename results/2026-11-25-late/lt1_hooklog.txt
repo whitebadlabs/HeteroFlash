@@ -1,0 +1,23 @@
+     25 (EngineCore pid=366) [hf-drt] expert drop set: kmax 4 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+     16 (EngineCore pid=366) [hf-drt] expert drop set: kmax 3 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+     14 (EngineCore pid=366) [hf-drt] deferral set: layers [] (0) late 1 depth 2 (compiled in: defer True late True)
+     14 (EngineCore pid=366) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True)
+     10 (EngineCore pid=366) [hf-drt] deferral set: layers [] (0) late 1 depth 4 (compiled in: defer True late True)
+     10 (EngineCore pid=366) [hf-drt] deferral set: layers [] (0) late 1 depth 3 (compiled in: defer True late True)
+      6 (EngineCore pid=366) [hf-drt] res mask = hot top-112 in 0 s; cuda free 17.6 / 130.7 GB
+      5 (EngineCore pid=366) [hf-drt] expert drop set: kmax 4 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [4.0, 1.0, 0.0] (mean table: True) (compiled in: True)
+      5 (EngineCore pid=366) [hf-drt] expert drop set: kmax 3 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [3.0, 1.0, 0.0] (mean table: True) (compiled in: True)
+      4 (EngineCore pid=366) [hf-drt] res mask = hot top-112 in 0 s; cuda free 18.1 / 130.7 GB
+      3 (EngineCore pid=366) [hf-drt] deferral set: layers [] (0) late 1 depth 1 (compiled in: defer True late True)
+      1 (EngineCore pid=366) WARNING 11-25 23:45:45 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _glm_device_token_metadata_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+      1 (EngineCore pid=366) WARNING 11-25 23:45:41 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _restore_auxiliary_state_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+      1 (EngineCore pid=366) WARNING 11-25 23:45:41 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _post_update_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+      1 (EngineCore pid=366) WARNING 11-25 23:45:35 [stall_diagnostics.py:280]   File "/drt/hook_late/sitecustomize.py", line 949, in _apply_head_split2
+      1 (EngineCore pid=366) WARNING 11-25 23:45:35 [stall_diagnostics.py:280]   File "/drt/hook_late/sitecustomize.py", line 942, in _apply_head_split
+      1 (EngineCore pid=366) WARNING 11-25 23:45:35 [stall_diagnostics.py:280]   File "/drt/hook_late/sitecustomize.py", line 780, in _maybe_lazy_load
+      1 (EngineCore pid=366) WARNING 11-25 23:45:35 [stall_diagnostics.py:280]   File "/drt/hook_late/sitecustomize.py", line 293, in _load_pool
+      1 (EngineCore pid=366) WARNING 11-25 23:45:35 [stall_diagnostics.py:280]   File "/drt/hook_late/sitecustomize.py", line 244, in _load_q4k_part
+      1 (EngineCore pid=366) WARNING 11-25 23:45:35 [stall_diagnostics.py:280]   File "/drt/hook_late/sitecustomize.py", line 1395, in _apply_head
+      1 (EngineCore pid=366) /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/attention/_shared/mla/kv_cache.py:919: UserWarning: Accessing the data pointer of FakeTensor is deprecated and will error in PyTorch 2.5. This is almost definitely a bug in your code and will cause undefined behavior with subsystems like torch.compile. Please wrap calls to tensor.data_ptr() in an opaque custom op; If all else fails, you can guard accesses to tensor.data_ptr() on isinstance(tensor, FakeTensor). (Triggered internally at /__w/pytorch/pytorch/c10/core/StorageImpl.cpp:46.)
+      1 (APIServer pid=1) INFO 11-25 23:44:08 [hf.py:642] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+      1 (APIServer pid=1) INFO 11-25 23:29:55 [api_utils.py:286] non-default args: {'model_tag': '/m', 'chat_template': '/tmpl.jinja', 'default_chat_template_kwargs': {'reasoning_effort': 'high'}, 'enable_auto_tool_choice': True, 'tool_call_parser': 'glm47', 'host': '0.0.0.0', 'port': 8095, 'model': '/m', 'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 65536, 'quantization': 'modelopt_mixed', 'served_model_name': ['GLM-5.3-Flash'], 'attention_backend': 'B12X', 'reasoning_parser': 'glm45', 'block_size': 256, 'gpu_memory_utilization': 0.84, 'kv_cache_memory_bytes': 8181829386, 'kv_cache_dtype': 'fp8', 'mamba_ssm_cache_dtype': 'bfloat16', 'max_num_batched_tokens': 8192, 'max_num_seqs': 1, 'moe_backend': 'b12x', 'linear_backend': 'b12x', 'speculative_config': {'method': 'mtp', 'num_speculative_tokens': 3, 'attention_backend': 'B12X', 'use_local_argmax_reduction': True}}

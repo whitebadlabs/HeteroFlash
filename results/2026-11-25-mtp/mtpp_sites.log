@@ -1,0 +1,36 @@
+(APIServer pid=1) [hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+(APIServer pid=1) INFO 11-25 15:04:47 [model.py:693] Resolved architecture: Glm5NextMTPModel
+(APIServer pid=1) WARNING 11-25 15:04:47 [speculative.py:1506] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+[hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+(EngineCore pid=367) [hf-drt] gpuopt post-load (Glm5NextForConditionalGeneration): kvb 11 MLA layers, eh 0, nvg 68 KDA projections; cuda free 3.2 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=367) [hf-drt] after resident load: cuda free 4.1 / 130.7 GB
+(EngineCore pid=367) [hf-drt] MTP BF16 projections installed: 5 of 5 (switch opt[5])
+(EngineCore pid=367) [hf-drt] gpuopt post-load (Glm5NextMTP): kvb 1 MLA layers, eh 0, nvg 0 KDA projections; cuda free 9.9 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=367) WARNING 11-25 15:14:04 [speculator.py:240] Draft model Glm5NextMTP does not support external multimodal embeddings. Embeddings from the target model will not be passed to the drafter; using text-only draft inputs instead.
+(EngineCore pid=367) [hf-drt] MTP BF16 self_attn.fused_qkv_a_proj: active (T 8192, N 2048), |bf16 - nvfp4| / |nvfp4| = 0.068
+(EngineCore pid=367) [hf-drt] MTP BF16 self_attn.q_b_proj: active (T 8192, N 16384), |bf16 - nvfp4| / |nvfp4| = 0.070
+(EngineCore pid=367) [hf-drt] MTP BF16 self_attn.o_proj: active (T 8192, N 4096), |bf16 - nvfp4| / |nvfp4| = 0.000
+(EngineCore pid=367) [hf-drt] MTP MoE hook active (layer 45, T 1, K 8, ids torch.int32, out torch.bfloat16)
+(EngineCore pid=367) [hf-drt] MTP BF16 mlp.shared_experts.gate_up_proj: active (T 1, N 4096), |bf16 - nvfp4| / |nvfp4| = 0.073
+(EngineCore pid=367) [hf-drt] MTP BF16 mlp.shared_experts.down_proj: active (T 1, N 4096), |bf16 - nvfp4| / |nvfp4| = 0.096
+(EngineCore pid=367) [hf-drt] nvg rgemv path active: nvq (T 4, N 24576, K 4096)
+(EngineCore pid=367) [hf-drt] nvg rgemv path active: nvo (T 4, N 4096, K 8192)
+(EngineCore pid=367) [hf-drt] released 78.5 GB of IQ2 storage; cuda free 87.6 / 130.7 GB
+(EngineCore pid=367) [hf-drt] MTP Q4_K experts live: layer 45, 4.08 GB in 3.6 s (switch opt[4])
+(EngineCore pid=367) [hf-drt] resident pool live; cuda free 14.1 / 130.7 GB
+(APIServer pid=1) INFO 11-25 15:04:47 [model.py:693] Resolved architecture: Glm5NextMTPModel
+(APIServer pid=1) WARNING 11-25 15:04:47 [speculative.py:1506] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+(EngineCore pid=367) [hf-drt] MTP BF16 projections installed: 5 of 5 (switch opt[5])
+(EngineCore pid=367) [hf-drt] gpuopt post-load (Glm5NextMTP): kvb 1 MLA layers, eh 0, nvg 0 KDA projections; cuda free 9.9 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=367) WARNING 11-25 15:14:04 [speculator.py:240] Draft model Glm5NextMTP does not support external multimodal embeddings. Embeddings from the target model will not be passed to the drafter; using text-only draft inputs instead.
+(EngineCore pid=367) [hf-drt] MTP BF16 self_attn.fused_qkv_a_proj: active (T 8192, N 2048), |bf16 - nvfp4| / |nvfp4| = 0.068
+(EngineCore pid=367) [hf-drt] MTP BF16 self_attn.q_b_proj: active (T 8192, N 16384), |bf16 - nvfp4| / |nvfp4| = 0.070
+(EngineCore pid=367) [hf-drt] MTP BF16 self_attn.o_proj: active (T 8192, N 4096), |bf16 - nvfp4| / |nvfp4| = 0.000
+(EngineCore pid=367) [hf-drt] MTP MoE hook active (layer 45, T 1, K 8, ids torch.int32, out torch.bfloat16)
+(EngineCore pid=367) [hf-drt] MTP BF16 mlp.shared_experts.gate_up_proj: active (T 1, N 4096), |bf16 - nvfp4| / |nvfp4| = 0.073
+(EngineCore pid=367) [hf-drt] MTP BF16 mlp.shared_experts.down_proj: active (T 1, N 4096), |bf16 - nvfp4| / |nvfp4| = 0.096
+(EngineCore pid=367) [hf-drt] FR-Spec get_top_tokens path active
+(EngineCore pid=367) [hf-drt] kvb rgemv path active (x strides (256, 16384, 1), out strides (512, 32768, 1))
+(EngineCore pid=367) [hf-drt] nvg rgemv path active: nvq (T 4, N 24576, K 4096)
+(EngineCore pid=367) [hf-drt] nvg rgemv path active: nvo (T 4, N 4096, K 8192)
+(EngineCore pid=367) [hf-drt] MTP Q4_K experts live: layer 45, 4.08 GB in 3.6 s (switch opt[4])

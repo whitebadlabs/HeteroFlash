@@ -1,0 +1,92 @@
+20:15:49Z chain start
+21:30:35Z go2a: 21:30:35Z SPEED_DONE go2a
+21:59:12Z go2b: 21:59:12Z SPEED_DONE go2b
+22:22:53Z gq2: 22:22:53Z DONE gq2; (EngineCore pid=274) [hf-drt] gpuopt post-load (Glm5NextForConditionalGeneration): kvb 11 MLA layers, eh 0, nvg 68 KDA projections; cuda free 5.7 GB; GO=['eh', 'kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4} (EngineCore pid=274) [hf-drt] nvg rgemv path active (T 1, N 24576) 
+22:36:09Z go2c stopped by hand: B12X_AUTOTUNE_EXHAUSTIVE=1 boot-time search too long (norm.mhc unit 1/70: 6,589 candidates, >3,800 measured after 13 min)
+22:36:14Z go2c: BOOT FAILED
+{
+ "go1_tier_ms": 75.4,
+ "go1_tier_committed": 2.839,
+ "items": {
+  "kvb0": {
+   "ms": 74.3,
+   "committed": 2.833,
+   "tok_s": 38.12,
+   "saved_vs_go1": 1.1,
+   "kl_sub": 0.0645,
+   "dkl_sub": 0.0002,
+   "go": true
+  },
+  "kvb1": {
+   "ms": 73.3,
+   "committed": 2.882,
+   "tok_s": 39.47,
+   "saved_vs_go1": 2.1,
+   "kl_sub": 0.065,
+   "dkl_sub": 0.0006,
+   "go": true
+  },
+  "kvb2": {
+   "ms": 73.2,
+   "committed": 2.899,
+   "tok_s": 39.62,
+   "saved_vs_go1": 2.2,
+   "kl_sub": 0.0672,
+   "dkl_sub": 0.0028,
+   "go": true
+  },
+  "eh1": {
+   "ms": 73.7,
+   "committed": 2.819,
+   "tok_s": 38.33,
+   "saved_vs_k0e0": 0.6,
+   "committed_drop": 0.014,
+   "go": false
+  },
+  "eh2": {
+   "ms": 73.4,
+   "committed": 2.873,
+   "tok_s": 39.1,
+   "saved_vs_k0e0": 0.9,
+   "committed_drop": -0.04,
+   "go": false
+  },
+  "nvg": {
+   "ms": 73.1,
+   "committed": 2.895,
+   "tok_s": 39.62,
+   "saved_vs_go2a_k0e0": 1.2,
+   "dkl_sub": -0.0003,
+   "go": true
+  }
+ },
+ "final": {
+  "opt": [
+   1,
+   1,
+   3,
+   0
+  ],
+  "exhaustive": false,
+  "GO": "kvb,nvg"
+ }
+}
+22:36:14Z final: GO=kvb,nvg OPT=1,1,3,0 EXH=0
+23:00:17Z go2f: 23:00:17Z SPEED_DONE go2f
+full 41-chunk KL per domain (ref | final | diff | same_top ref/final)
+| writing_chat | 0.0503 | 0.0504 | +0.0000 | 0.915 / 0.913 |
+| knowledge_qa | 0.1098 | 0.1103 | +0.0004 | 0.916 / 0.913 |
+| math | 0.0684 | 0.0687 | +0.0003 | 0.918 / 0.917 |
+| code | 0.0662 | 0.0669 | +0.0007 | 0.956 / 0.956 |
+| multilingual | 0.0917 | 0.0912 | -0.0005 | 0.900 / 0.901 |
+| instruction_following | 0.1336 | 0.1317 | -0.0020 | 0.858 / 0.855 |
+| long_context | 0.0774 | 0.0763 | -0.0010 | 0.893 / 0.895 |
+| _overall | 0.0856 | 0.0853 | -0.0003 | 0.908 / 0.908 |
+00:19:09Z gqf: 00:19:09Z DONE gqf
+00:19:09Z GO2_ALL_DONE
+00:19:13Z go2g re-measure boot started (final results: wait for the second GO2_ALL_DONE)
+go2g fin               ms [73.51, 72.02, 71.85, 71.69, 75.84] med 72.02 | committed med 2.902 | tok/s [39.24, 40.29, 40.71, 40.92, 37.39] med 40.29 | dropped [2, 0, 0, 0, 4]
+go2g fineh             ms [72.94, 71.0, 70.98, 71.14, 71.05] med 71.05 | committed med 2.859 | tok/s [38.74, 40.27, 40.18, 40.32, 40.31] med 40.27 | dropped [2, 0, 0, 0, 0]
+go2g k0                ms [72.86, 72.63, 72.71, 72.4, 76.68] med 72.71 | committed med 2.887 | tok/s [40.08, 39.7, 39.7, 39.89, 36.47] med 39.70 | dropped [0, 0, 0, 0, 4]
+01:04:43Z GO2G_DONE
+01:04:43Z GO2_ALL_DONE

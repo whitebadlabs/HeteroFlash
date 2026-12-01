@@ -1,0 +1,10 @@
+(APIServer pid=1) [hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+[hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+(EngineCore pid=366) [hf-drt] gpuopt post-load (Glm5NextForConditionalGeneration): kvb 11 MLA layers, eh 0, nvg 68 KDA projections; cuda free 11.2 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=366) [hf-drt] after resident load: cuda free 9.2 / 130.7 GB
+(EngineCore pid=366) [hf-drt] gpuopt post-load (Glm5NextMTP): kvb 1 MLA layers, eh 0, nvg 0 KDA projections; cuda free 4.9 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=366) [hf-drt] released 78.5 GB of IQ2 storage; cuda free 88.4 / 130.7 GB
+(EngineCore pid=366) [hf-drt] resident pool live; cuda free 18.7 / 130.7 GB
+(EngineCore pid=366) [hf-drt] FR-Spec get_top_tokens path active
+(EngineCore pid=366) [hf-drt] kvb rgemv path active (x strides (256, 16384, 1), out strides (512, 32768, 1))
+(EngineCore pid=366) [hf-drt] nvg rgemv path active (T 4, N 24576)

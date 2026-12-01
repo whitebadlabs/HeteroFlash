@@ -1,0 +1,12 @@
+// 2026-11-26 v6 (copy of v5; main lane code path unchanged): optional LATE LANE for HeteroFlash's late weak picks.
+//        env HF_LATE_PORT=<port>: a second listener (same HF_BIND) for HFX1 requests that are served at LOWER PRIORITY
+//        by the same thread team: the main thread runs a late job in small chunks (HF_LATE_CHUNK_KB of expert rows,
+//        default 4608) only while it waits for the next main-lane request (or a main connection), so a main request
+//        waits at most one chunk. Late results are bit-identical to the same request on the main lane (same kernels,
+//        same per-element accumulation order). HF_LATE_IO_CPUS=a-b (default 33-63): affinity of the late-lane I/O thread
+//        (blocking recv, no busy poll, no heartbeat). Late reply "us" = wall time from request received to result ready
+//        (queueing behind main included). Without HF_LATE_PORT the binary behaves exactly as v5.
+// Build: gcc -O3 -march=native -fopenmp expert_server_gguf.c -I<llama.cpp>/ggml/include -L<build>/bin -lggml-cpu -lggml-base -lm -lpthread
+#define _GNU_SOURCE
+#include <sched.h>
+#include <sys/eventfd.h>

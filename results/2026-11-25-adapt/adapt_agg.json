@@ -1,0 +1,821 @@
+{
+ "ra:f3": {
+  "tag": "ra",
+  "point": "f3",
+  "k": 3,
+  "rounds": 5,
+  "drafts": 6841.0,
+  "pos": [
+   0.848,
+   0.632,
+   0.442
+  ],
+  "cond": [
+   0.848,
+   0.746,
+   0.699
+  ],
+  "accepted_plus1": 2.923,
+  "committed_per_round": [
+   2.933,
+   2.914,
+   2.933,
+   2.957,
+   2.927
+  ],
+  "committed_median": 2.933,
+  "ms_raw_per_round": [
+   72.6,
+   72.4,
+   72.4,
+   72.6,
+   72.7
+  ],
+  "ms_raw_median": 72.6,
+  "tok_s_raw_per_round": [
+   40.39,
+   40.27,
+   40.48,
+   40.75,
+   40.26
+  ],
+  "tok_s_raw_median": 40.39,
+  "ms_robust_per_round": [
+   72.626,
+   72.365,
+   72.45,
+   72.567,
+   72.708
+  ],
+  "ms_robust_median": 72.567,
+  "tok_s_robust_per_round": [
+   40.392,
+   40.273,
+   40.48,
+   40.752,
+   40.258
+  ],
+  "tok_s_robust_median": 40.392,
+  "committed_robust_per_round": [
+   2.933,
+   2.914,
+   2.933,
+   2.957,
+   2.927
+  ],
+  "committed_robust_median": 2.933,
+  "moe_blocked_ms_per_round": [
+   9.29,
+   9.19,
+   9.2,
+   9.34,
+   9.55
+  ],
+  "moe_blocked_ms_median": 9.29,
+  "windows_per_cycle_per_round": [
+   1.01,
+   1.011,
+   1.012,
+   1.012,
+   1.011
+  ],
+  "windows_per_cycle_median": 1.011,
+  "dropped_per_round": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "per_layer_window_median": {
+   "U": 11.806,
+   "gpu_q4k": 4.737,
+   "R": 6.355,
+   "forced_res": 0.0,
+   "trunc_experts": 0.0,
+   "mean_picks": 13.205,
+   "cpu_experts": 7.069
+  },
+  "t_hist_split_sum": [
+   0,
+   0,
+   0,
+   0,
+   290514,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "ra:f2": {
+  "tag": "ra",
+  "point": "f2",
+  "k": 3,
+  "rounds": 5,
+  "drafts": 21997.0,
+  "pos": [
+   0.058,
+   0.042,
+   0.0
+  ],
+  "cond": [
+   0.058,
+   0.729,
+   0.0
+  ],
+  "accepted_plus1": 1.101,
+  "committed_per_round": [
+   1.003,
+   1.003,
+   1.003,
+   1.847,
+   1.003
+  ],
+  "committed_median": 1.003,
+  "ms_raw_per_round": [
+   55.5,
+   55.5,
+   55.6,
+   60.8,
+   55.5
+  ],
+  "ms_raw_median": 55.5,
+  "tok_s_raw_per_round": [
+   18.06,
+   18.07,
+   18.05,
+   30.36,
+   18.08
+  ],
+  "tok_s_raw_median": 18.07,
+  "ms_robust_per_round": [
+   55.53,
+   55.49,
+   55.574,
+   60.836,
+   55.476
+  ],
+  "ms_robust_median": 55.53,
+  "tok_s_robust_per_round": [
+   18.06,
+   18.073,
+   18.046,
+   30.362,
+   18.078
+  ],
+  "tok_s_robust_median": 18.073,
+  "committed_robust_per_round": [
+   1.003,
+   1.003,
+   1.003,
+   1.847,
+   1.003
+  ],
+  "committed_robust_median": 1.003,
+  "moe_blocked_ms_per_round": [
+   13.5,
+   13.54,
+   13.48,
+   10.59,
+   13.49
+  ],
+  "moe_blocked_ms_median": 13.49,
+  "windows_per_cycle_per_round": [
+   1.001,
+   1.001,
+   1.001,
+   1.005,
+   1.001
+  ],
+  "windows_per_cycle_median": 1.001,
+  "dropped_per_round": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "per_layer_window_median": {
+   "U": 4.0,
+   "gpu_q4k": 0.905,
+   "R": 1.81,
+   "forced_res": 0.0,
+   "trunc_experts": 0.0,
+   "mean_picks": 12.0,
+   "cpu_experts": 3.095
+  },
+  "t_hist_split_sum": [
+   0,
+   0,
+   0,
+   925596,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "ra:p30": {
+  "tag": "ra",
+  "point": "p30",
+  "k": 3,
+  "rounds": 5,
+  "drafts": 11754.0,
+  "pos": [
+   0.292,
+   0.234,
+   0.186
+  ],
+  "cond": [
+   0.292,
+   0.803,
+   0.793
+  ],
+  "accepted_plus1": 1.712,
+  "committed_per_round": [
+   1.557,
+   1.595,
+   1.782,
+   1.705,
+   2.03
+  ],
+  "committed_median": 1.705,
+  "ms_raw_per_round": [
+   64.3,
+   66.2,
+   65.2,
+   64.7,
+   65.3
+  ],
+  "ms_raw_median": 65.2,
+  "tok_s_raw_per_round": [
+   24.23,
+   24.08,
+   27.31,
+   26.34,
+   31.08
+  ],
+  "tok_s_raw_median": 26.34,
+  "ms_robust_per_round": [
+   64.276,
+   66.234,
+   65.236,
+   64.712,
+   65.303
+  ],
+  "ms_robust_median": 65.236,
+  "tok_s_robust_per_round": [
+   24.23,
+   24.085,
+   27.311,
+   26.345,
+   31.08
+  ],
+  "tok_s_robust_median": 26.345,
+  "committed_robust_per_round": [
+   1.557,
+   1.595,
+   1.782,
+   1.705,
+   2.03
+  ],
+  "committed_robust_median": 1.705,
+  "moe_blocked_ms_per_round": [
+   12.99,
+   13.1,
+   12.36,
+   13.27,
+   12.78
+  ],
+  "moe_blocked_ms_median": 12.99,
+  "windows_per_cycle_per_round": [
+   1.006,
+   1.006,
+   1.008,
+   1.006,
+   1.008
+  ],
+  "windows_per_cycle_median": 1.006,
+  "dropped_per_round": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "per_layer_window_median": {
+   "U": 7.77,
+   "gpu_q4k": 2.728,
+   "R": 3.929,
+   "forced_res": 0.0,
+   "trunc_experts": 0.0,
+   "mean_picks": 14.547,
+   "cpu_experts": 5.042
+  },
+  "t_hist_split_sum": [
+   0,
+   0,
+   0,
+   39732,
+   457212,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "ra:p50": {
+  "tag": "ra",
+  "point": "p50",
+  "k": 3,
+  "rounds": 5,
+  "drafts": 15695.0,
+  "pos": [
+   0.125,
+   0.104,
+   0.082
+  ],
+  "cond": [
+   0.125,
+   0.826,
+   0.79
+  ],
+  "accepted_plus1": 1.311,
+  "committed_per_round": [
+   1.429,
+   1.265,
+   1.393,
+   1.283,
+   1.227
+  ],
+  "committed_median": 1.283,
+  "ms_raw_per_round": [
+   65.8,
+   63.6,
+   64.2,
+   64.1,
+   63.6
+  ],
+  "ms_raw_median": 64.1,
+  "tok_s_raw_per_round": [
+   21.72,
+   19.9,
+   21.71,
+   20.02,
+   19.3
+  ],
+  "tok_s_raw_median": 20.02,
+  "ms_robust_per_round": [
+   65.771,
+   63.58,
+   64.172,
+   64.06,
+   63.568
+  ],
+  "ms_robust_median": 64.06,
+  "tok_s_robust_per_round": [
+   21.724,
+   19.895,
+   21.705,
+   20.025,
+   19.304
+  ],
+  "tok_s_robust_median": 20.025,
+  "committed_robust_per_round": [
+   1.429,
+   1.265,
+   1.393,
+   1.283,
+   1.227
+  ],
+  "committed_robust_median": 1.283,
+  "moe_blocked_ms_per_round": [
+   13.61,
+   14.4,
+   13.98,
+   14.27,
+   13.94
+  ],
+  "moe_blocked_ms_median": 13.98,
+  "windows_per_cycle_per_round": [
+   1.005,
+   1.004,
+   1.004,
+   1.004,
+   1.002
+  ],
+  "windows_per_cycle_median": 1.004,
+  "dropped_per_round": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "per_layer_window_median": {
+   "U": 6.754,
+   "gpu_q4k": 2.131,
+   "R": 3.107,
+   "forced_res": 0.0,
+   "trunc_experts": 0.0,
+   "mean_picks": 14.968,
+   "cpu_experts": 4.631
+  },
+  "t_hist_split_sum": [
+   0,
+   0,
+   0,
+   36162,
+   625548,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "ra:p70": {
+  "tag": "ra",
+  "point": "p70",
+  "k": 3,
+  "rounds": 5,
+  "drafts": 15035.0,
+  "pos": [
+   0.2,
+   0.138,
+   0.08
+  ],
+  "cond": [
+   0.2,
+   0.688,
+   0.582
+  ],
+  "accepted_plus1": 1.418,
+  "committed_per_round": [
+   1.399,
+   1.314,
+   1.567,
+   1.365,
+   1.499
+  ],
+  "committed_median": 1.399,
+  "ms_raw_per_round": [
+   64.6,
+   63.3,
+   64.9,
+   63.2,
+   63.4
+  ],
+  "ms_raw_median": 63.4,
+  "tok_s_raw_per_round": [
+   21.64,
+   20.76,
+   24.14,
+   21.59,
+   23.67
+  ],
+  "tok_s_raw_median": 21.64,
+  "ms_robust_per_round": [
+   64.638,
+   63.311,
+   64.906,
+   63.242,
+   63.356
+  ],
+  "ms_robust_median": 63.356,
+  "tok_s_robust_per_round": [
+   21.643,
+   20.759,
+   24.138,
+   21.589,
+   23.667
+  ],
+  "tok_s_robust_median": 21.643,
+  "committed_robust_per_round": [
+   1.399,
+   1.314,
+   1.567,
+   1.365,
+   1.499
+  ],
+  "committed_robust_median": 1.399,
+  "moe_blocked_ms_per_round": [
+   13.74,
+   13.48,
+   12.81,
+   13.78,
+   13.67
+  ],
+  "moe_blocked_ms_median": 13.67,
+  "windows_per_cycle_per_round": [
+   1.003,
+   1.003,
+   1.004,
+   1.004,
+   1.004
+  ],
+  "windows_per_cycle_median": 1.004,
+  "dropped_per_round": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "per_layer_window_median": {
+   "U": 6.918,
+   "gpu_q4k": 2.268,
+   "R": 3.234,
+   "forced_res": 0.0,
+   "trunc_experts": 0.0,
+   "mean_picks": 14.177,
+   "cpu_experts": 4.688
+  },
+  "t_hist_split_sum": [
+   0,
+   0,
+   0,
+   144312,
+   489384,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "ra:ps3": {
+  "tag": "ra",
+  "point": "ps3",
+  "k": 3,
+  "rounds": 5,
+  "drafts": 6858.0,
+  "pos": [
+   0.847,
+   0.629,
+   0.441
+  ],
+  "cond": [
+   0.847,
+   0.742,
+   0.701
+  ],
+  "accepted_plus1": 2.916,
+  "committed_per_round": [
+   2.931,
+   2.927,
+   2.933,
+   2.914,
+   2.927
+  ],
+  "committed_median": 2.927,
+  "ms_raw_per_round": [
+   72.1,
+   72.0,
+   72.6,
+   72.2,
+   72.0
+  ],
+  "ms_raw_median": 72.1,
+  "tok_s_raw_per_round": [
+   40.67,
+   40.65,
+   40.38,
+   40.38,
+   40.65
+  ],
+  "tok_s_raw_median": 40.65,
+  "ms_robust_per_round": [
+   72.074,
+   72.012,
+   72.639,
+   72.173,
+   72.002
+  ],
+  "ms_robust_median": 72.074,
+  "tok_s_robust_per_round": [
+   40.672,
+   40.647,
+   40.384,
+   40.38,
+   40.652
+  ],
+  "tok_s_robust_median": 40.647,
+  "committed_robust_per_round": [
+   2.931,
+   2.927,
+   2.933,
+   2.914,
+   2.927
+  ],
+  "committed_robust_median": 2.927,
+  "moe_blocked_ms_per_round": [
+   9.95,
+   10.03,
+   10.49,
+   10.09,
+   10.21
+  ],
+  "moe_blocked_ms_median": 10.09,
+  "windows_per_cycle_per_round": [
+   1.01,
+   1.011,
+   1.012,
+   1.012,
+   1.011
+  ],
+  "windows_per_cycle_median": 1.011,
+  "dropped_per_round": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "per_layer_window_median": {
+   "U": 11.81,
+   "gpu_q4k": 4.741,
+   "R": 6.36,
+   "forced_res": 0.0,
+   "trunc_experts": 0.0,
+   "mean_picks": 13.197,
+   "cpu_experts": 7.068
+  },
+  "t_hist_split_sum": [
+   0,
+   0,
+   0,
+   0,
+   291228,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "ra:po45": {
+  "tag": "ra",
+  "point": "po45",
+  "k": 3,
+  "rounds": 5,
+  "drafts": 17905.0,
+  "pos": [
+   0.091,
+   0.062,
+   0.04
+  ],
+  "cond": [
+   0.091,
+   0.673,
+   0.653
+  ],
+  "accepted_plus1": 1.193,
+  "committed_per_round": [
+   1.202,
+   1.412,
+   1.202,
+   1.123,
+   1.094
+  ],
+  "committed_median": 1.202,
+  "ms_raw_per_round": [
+   63.2,
+   64.2,
+   63.8,
+   62.1,
+   64.3
+  ],
+  "ms_raw_median": 63.8,
+  "tok_s_raw_per_round": [
+   19.03,
+   22.0,
+   18.85,
+   18.08,
+   17.02
+  ],
+  "tok_s_raw_median": 18.85,
+  "ms_robust_per_round": [
+   63.181,
+   64.195,
+   63.751,
+   62.129,
+   64.261
+  ],
+  "ms_robust_median": 63.751,
+  "tok_s_robust_per_round": [
+   19.027,
+   22.0,
+   18.853,
+   18.08,
+   17.019
+  ],
+  "tok_s_robust_median": 18.853,
+  "committed_robust_per_round": [
+   1.202,
+   1.412,
+   1.202,
+   1.123,
+   1.094
+  ],
+  "committed_robust_median": 1.202,
+  "moe_blocked_ms_per_round": [
+   14.0,
+   13.89,
+   14.34,
+   14.68,
+   14.41
+  ],
+  "moe_blocked_ms_median": 14.34,
+  "windows_per_cycle_per_round": [
+   1.002,
+   1.005,
+   1.003,
+   1.001,
+   1.001
+  ],
+  "windows_per_cycle_median": 1.002,
+  "dropped_per_round": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "per_layer_window_median": {
+   "U": 6.254,
+   "gpu_q4k": 1.912,
+   "R": 2.937,
+   "forced_res": 0.0,
+   "trunc_experts": 0.0,
+   "mean_picks": 14.852,
+   "cpu_experts": 4.341
+  },
+  "t_hist_split_sum": [
+   0,
+   0,
+   0,
+   71820,
+   681954,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+req=64 rep=64 busy=0 p50=226.8us p90=629.5us p99=936.7us
+req=65536 rep=65536 busy=0 p50=280.1us p90=556.5us p99=830.3us
+req=131072 rep=131072 busy=0 p50=308.5us p90=738.6us p99=1275.1us
+req=64 rep=64 busy=1 p50=19.7us p90=20.9us p99=22.4us
+req=65536 rep=65536 busy=1 p50=149.9us p90=153.3us p99=223.5us
+req=131072 rep=131072 busy=1 p50=252.9us p90=254.8us p99=316.6us
+req=32768 rep=32768 busy=1 p50=91.5us p90=94.3us p99=97.7us
+req=32768 rep=32768 busy=3 p50=489.6us p90=645.8us p99=779.3us
+req=65536 rep=65536 busy=3 p50=473.9us p90=717.7us p99=765.5us
+req=131072 rep=131072 busy=3 p50=503.5us p90=709.2us p99=968.8us
+req=32768 rep=32768 busy=0 p50=234.0us p90=524.2us p99=689.9us

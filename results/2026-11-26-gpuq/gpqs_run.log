@@ -1,0 +1,40 @@
+20:26:33Z started gpqs (agree)
+20:37:50Z healthy; mem used 111 GiB
+resident pool live; cuda free 81.4 / 130.7 GB
+20:37:54Z tier load: trunc loaded 12049 experts (0 pool rows) 21.5 GB, 47 without fit in 17 s; cuda free 58.1 / 130.7 GB
+20:38:16Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 58.1 / 130.7 GB
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 3, 0, 0, 0, 0]
+20:38:32Z pass k8: drop [8 0 0 1 1 0 0 0] tier [tcov none] late depth [0] lane [1] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+20:47:08Z k8 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.01844063401222229, "kld_p99": 0.24934306740760803, "dnll_mean": 0.00401676818728447, "dnll_se": 0.0026654918669473076, "same_top": 0.9568495750427246}
+20:47:25Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.7 / 130.7 GB
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 3, 0, 0, 0, 0]
+20:47:40Z pass k7L1: drop [7 0 0 1 1 0 0 0] tier [tcov none] late depth [1] lane [1] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 1 depth 1 (compiled in: defer True late True))
+20:55:46Z k7L1 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.02075999416410923, "kld_p99": 0.2676401138305664, "dnll_mean": 0.0066213649697601795, "dnll_se": 0.0028909944501417295, "same_top": 0.955313503742218}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.010675733909010887, "kld_se": 0.00037687820976749627, "kld_p99": 0.125298410654068, "same_top": 0.965786874294281}
+20:56:04Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 39.4 / 130.7 GB
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 3, 0, 0, 0, 0]
+20:56:17Z pass k6L2: drop [6 0 0 1 1 0 0 0] tier [tcov none] late depth [2] lane [1] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 1 depth 2 (compiled in: defer True late True))
+21:03:52Z k6L2 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.02461247332394123, "kld_p99": 0.29866334795951843, "dnll_mean": 0.0032238562125712633, "dnll_se": 0.0031136667480045183, "same_top": 0.9511241316795349}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.015833530575037003, "kld_se": 0.0005549507981212104, "kld_p99": 0.18751278519630432, "same_top": 0.9614579081535339}
+21:04:10Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 40.1 / 130.7 GB
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 3, 0, 0, 0, 0]
+21:04:24Z pass k5L3: drop [5 0 0 1 1 0 0 0] tier [tcov none] late depth [3] lane [1] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 1 depth 3 (compiled in: defer True late True))
+21:11:28Z k5L3 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.031021330505609512, "kld_p99": 0.39463111758232117, "dnll_mean": 0.005041074939072132, "dnll_se": 0.0034924794761975308, "same_top": 0.9445608258247375}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.023817025125026703, "kld_se": 0.0008908896692617732, "kld_p99": 0.29653140902519226, "same_top": 0.9539170265197754}
+21:11:46Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 39.4 / 130.7 GB
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 3, 0, 0, 0, 0]
+21:12:01Z pass k7m: drop [7 0 0 1 1 0 0 0] tier [tcov none] late depth [0] lane [1] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+21:20:05Z k7m logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.021839689463377, "kld_p99": 0.2693505883216858, "dnll_mean": 0.006793676875531673, "dnll_se": 0.002952400882774286, "same_top": 0.9560117125511169}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.011845520697534084, "kld_se": 0.0004158219269383607, "kld_p99": 0.13680076599121094, "same_top": 0.9649490118026733}
+21:20:23Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 39.4 / 130.7 GB
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 0, 3, 3, 0, 0, 0, 0]
+21:20:37Z pass k8kvb0: drop [8 0 0 1 1 0 0 0] tier [tcov none] late depth [0] lane [1] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+21:29:15Z k8kvb0 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.019012728706002235, "kld_p99": 0.263486385345459, "dnll_mean": 0.0036995685659348965, "dnll_se": 0.002635415969208392, "same_top": 0.9590839147567749}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.007587829139083624, "kld_se": 0.00029950599107279614, "kld_p99": 0.08696785569190979, "same_top": 0.9765396118164062}
+21:29:34Z DONE gpqs

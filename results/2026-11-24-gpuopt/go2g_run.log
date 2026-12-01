@@ -1,0 +1,142 @@
+(APIServer pid=1) [hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+[hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+(EngineCore pid=366) [hf-drt] gpuopt post-load (Glm5NextForConditionalGeneration): kvb 11 MLA layers, eh 0, nvg 68 KDA projections; cuda free 4.0 GB; GO=['eh', 'kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=366) [hf-drt] after resident load: cuda free 3.7 / 130.7 GB
+(EngineCore pid=366) [hf-drt] gpuopt post-load (Glm5NextMTP): kvb 1 MLA layers, eh 1, nvg 0 KDA projections; cuda free 6.6 GB; GO=['eh', 'kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=366) [hf-drt] released 78.5 GB of IQ2 storage; cuda free 88.1 / 130.7 GB
+(EngineCore pid=366) [hf-drt] resident pool live; cuda free 17.9 / 130.7 GB
+00:34:54Z warmup (fin)
+{"run": "go2g_warmup", "essay_completions": {"tok_s": 42.55, "per_rep_tok_s": [42.55], "committed_per_step": 3.048, "ms_per_cycle": 71.6, "requests": 1}, "chat4": {"tok_s": 35.59, "per_rep_tok_s": [35.59], "committed_per_step": 2.671, "ms_per_cycle": 75.1, "requests": 4}, "hermes": {"tok_s": 34.05, "per_rep_tok_s": [34.05], "committed_per_step": 3.178, "ms_per_cycle": 93.3, "requests": 10}}
+{"point": "warmup", "opt": [1, 1, 0, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 35.1, "committed_per_cycle": 2.947, "ms_per_cycle_incl_prefill": 84.0, "moe_blocked_ms_per_window": 10.12, "dense_blocked_ms_per_window": 0.42}
+00:36:57Z round 1 fin
+{"run": "go2g_fin_r1", "essay_completions": {"tok_s": 41.61, "per_rep_tok_s": [41.61], "committed_per_step": 3.048, "ms_per_cycle": 73.2, "requests": 1}, "chat4": {"tok_s": 35.96, "per_rep_tok_s": [35.96], "committed_per_step": 2.593, "ms_per_cycle": 72.1, "requests": 4}, "hermes": {"tok_s": 39.11, "per_rep_tok_s": [39.11], "committed_per_step": 3.192, "ms_per_cycle": 81.6, "requests": 10}}
+{"point": "fin_r1", "opt": [1, 1, 0, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 37.93, "committed_per_cycle": 2.915, "ms_per_cycle_incl_prefill": 76.8, "moe_blocked_ms_per_window": 10.21, "dense_blocked_ms_per_window": 0.42}
+00:38:52Z round 1 fineh
+{"run": "go2g_fineh_r1", "essay_completions": {"tok_s": 41.23, "per_rep_tok_s": [41.23], "committed_per_step": 2.909, "ms_per_cycle": 70.6, "requests": 1}, "chat4": {"tok_s": 35.76, "per_rep_tok_s": [35.76], "committed_per_step": 2.576, "ms_per_cycle": 72.1, "requests": 4}, "hermes": {"tok_s": 38.41, "per_rep_tok_s": [38.41], "committed_per_step": 3.1, "ms_per_cycle": 80.7, "requests": 10}}
+{"point": "fineh_r1", "opt": [1, 1, 2, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 37.47, "committed_per_cycle": 2.856, "ms_per_cycle_incl_prefill": 76.2, "moe_blocked_ms_per_window": 10.04, "dense_blocked_ms_per_window": 0.45}
+00:40:47Z round 1 k0
+{"run": "go2g_k0_r1", "essay_completions": {"tok_s": 36.33, "per_rep_tok_s": [36.33], "committed_per_step": 2.639, "ms_per_cycle": 72.6, "requests": 1}, "chat4": {"tok_s": 37.0, "per_rep_tok_s": [37.0], "committed_per_step": 2.662, "ms_per_cycle": 72.0, "requests": 4}, "hermes": {"tok_s": 43.32, "per_rep_tok_s": [43.32], "committed_per_step": 3.194, "ms_per_cycle": 73.7, "requests": 10}}
+{"point": "k0_r1", "opt": [1, 0, 0, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 40.08, "committed_per_cycle": 2.92, "ms_per_cycle_incl_prefill": 72.9, "moe_blocked_ms_per_window": 9.76, "dense_blocked_ms_per_window": 0.42}
+00:42:34Z round 2 fin
+{"run": "go2g_fin_r2", "essay_completions": {"tok_s": 41.23, "per_rep_tok_s": [41.23], "committed_per_step": 3.048, "ms_per_cycle": 73.9, "requests": 1}, "chat4": {"tok_s": 35.68, "per_rep_tok_s": [35.68], "committed_per_step": 2.536, "ms_per_cycle": 71.1, "requests": 4}, "hermes": {"tok_s": 44.42, "per_rep_tok_s": [44.42], "committed_per_step": 3.229, "ms_per_cycle": 72.7, "requests": 10}}
+{"point": "fin_r2", "opt": [1, 1, 0, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 40.29, "committed_per_cycle": 2.902, "ms_per_cycle_incl_prefill": 72.0, "moe_blocked_ms_per_window": 10.2, "dense_blocked_ms_per_window": 0.43}
+00:44:22Z round 2 fineh
+{"run": "go2g_fineh_r2", "essay_completions": {"tok_s": 41.21, "per_rep_tok_s": [41.21], "committed_per_step": 2.909, "ms_per_cycle": 70.6, "requests": 1}, "chat4": {"tok_s": 36.59, "per_rep_tok_s": [36.59], "committed_per_step": 2.576, "ms_per_cycle": 70.4, "requests": 4}, "hermes": {"tok_s": 43.44, "per_rep_tok_s": [43.44], "committed_per_step": 3.109, "ms_per_cycle": 71.6, "requests": 10}}
+{"point": "fineh_r2", "opt": [1, 1, 2, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 40.27, "committed_per_cycle": 2.859, "ms_per_cycle_incl_prefill": 71.0, "moe_blocked_ms_per_window": 9.8, "dense_blocked_ms_per_window": 0.43}
+00:46:09Z round 2 k0
+{"run": "go2g_k0_r2", "essay_completions": {"tok_s": 36.55, "per_rep_tok_s": [36.55], "committed_per_step": 2.639, "ms_per_cycle": 72.2, "requests": 1}, "chat4": {"tok_s": 36.06, "per_rep_tok_s": [36.06], "committed_per_step": 2.585, "ms_per_cycle": 71.7, "requests": 4}, "hermes": {"tok_s": 43.45, "per_rep_tok_s": [43.45], "committed_per_step": 3.197, "ms_per_cycle": 73.6, "requests": 10}}
+{"point": "k0_r2", "opt": [1, 0, 0, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 39.7, "committed_per_cycle": 2.883, "ms_per_cycle_incl_prefill": 72.6, "moe_blocked_ms_per_window": 9.63, "dense_blocked_ms_per_window": 0.41}
+00:47:57Z round 3 fin
+{"run": "go2g_fin_r3", "essay_completions": {"tok_s": 41.43, "per_rep_tok_s": [41.43], "committed_per_step": 3.048, "ms_per_cycle": 73.6, "requests": 1}, "chat4": {"tok_s": 36.41, "per_rep_tok_s": [36.41], "committed_per_step": 2.585, "ms_per_cycle": 71.0, "requests": 4}, "hermes": {"tok_s": 44.51, "per_rep_tok_s": [44.51], "committed_per_step": 3.224, "ms_per_cycle": 72.4, "requests": 10}}
+{"point": "fin_r3", "opt": [1, 1, 0, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 40.71, "committed_per_cycle": 2.925, "ms_per_cycle_incl_prefill": 71.8, "moe_blocked_ms_per_window": 10.08, "dense_blocked_ms_per_window": 0.44}
+00:49:44Z round 3 fineh
+{"run": "go2g_fineh_r3", "essay_completions": {"tok_s": 41.18, "per_rep_tok_s": [41.18], "committed_per_step": 2.909, "ms_per_cycle": 70.6, "requests": 1}, "chat4": {"tok_s": 36.37, "per_rep_tok_s": [36.37], "committed_per_step": 2.56, "ms_per_cycle": 70.4, "requests": 4}, "hermes": {"tok_s": 43.47, "per_rep_tok_s": [43.47], "committed_per_step": 3.111, "ms_per_cycle": 71.6, "requests": 10}}
+{"point": "fineh_r3", "opt": [1, 1, 2, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 40.18, "committed_per_cycle": 2.852, "ms_per_cycle_incl_prefill": 71.0, "moe_blocked_ms_per_window": 9.82, "dense_blocked_ms_per_window": 0.42}
+00:51:31Z round 3 k0
+{"run": "go2g_k0_r3", "essay_completions": {"tok_s": 36.36, "per_rep_tok_s": [36.36], "committed_per_step": 2.639, "ms_per_cycle": 72.6, "requests": 1}, "chat4": {"tok_s": 36.12, "per_rep_tok_s": [36.12], "committed_per_step": 2.593, "ms_per_cycle": 71.8, "requests": 4}, "hermes": {"tok_s": 43.43, "per_rep_tok_s": [43.43], "committed_per_step": 3.196, "ms_per_cycle": 73.6, "requests": 10}}
+{"point": "k0_r3", "opt": [1, 0, 0, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 39.7, "committed_per_cycle": 2.887, "ms_per_cycle_incl_prefill": 72.7, "moe_blocked_ms_per_window": 9.95, "dense_blocked_ms_per_window": 0.45}
+00:53:19Z round 4 fin
+{"run": "go2g_fin_r4", "essay_completions": {"tok_s": 41.5, "per_rep_tok_s": [41.5], "committed_per_step": 3.048, "ms_per_cycle": 73.4, "requests": 1}, "chat4": {"tok_s": 36.86, "per_rep_tok_s": [36.86], "committed_per_step": 2.606, "ms_per_cycle": 70.7, "requests": 4}, "hermes": {"tok_s": 44.48, "per_rep_tok_s": [44.48], "committed_per_step": 3.219, "ms_per_cycle": 72.4, "requests": 10}}
+{"point": "fin_r4", "opt": [1, 1, 0, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 40.92, "committed_per_cycle": 2.933, "ms_per_cycle_incl_prefill": 71.7, "moe_blocked_ms_per_window": 10.13, "dense_blocked_ms_per_window": 0.43}
+00:55:04Z round 4 fineh
+{"run": "go2g_fineh_r4", "essay_completions": {"tok_s": 41.07, "per_rep_tok_s": [41.07], "committed_per_step": 2.909, "ms_per_cycle": 70.8, "requests": 1}, "chat4": {"tok_s": 36.59, "per_rep_tok_s": [36.59], "committed_per_step": 2.581, "ms_per_cycle": 70.5, "requests": 4}, "hermes": {"tok_s": 43.56, "per_rep_tok_s": [43.56], "committed_per_step": 3.124, "ms_per_cycle": 71.7, "requests": 10}}
+{"point": "fineh_r4", "opt": [1, 1, 2, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 40.32, "committed_per_cycle": 2.868, "ms_per_cycle_incl_prefill": 71.1, "moe_blocked_ms_per_window": 10.02, "dense_blocked_ms_per_window": 0.45}
+00:56:51Z round 4 k0
+{"run": "go2g_k0_r4", "essay_completions": {"tok_s": 36.21, "per_rep_tok_s": [36.21], "committed_per_step": 2.639, "ms_per_cycle": 72.9, "requests": 1}, "chat4": {"tok_s": 36.27, "per_rep_tok_s": [36.27], "committed_per_step": 2.597, "ms_per_cycle": 71.6, "requests": 4}, "hermes": {"tok_s": 43.72, "per_rep_tok_s": [43.72], "committed_per_step": 3.195, "ms_per_cycle": 73.1, "requests": 10}}
+{"point": "k0_r4", "opt": [1, 0, 0, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 39.89, "committed_per_cycle": 2.888, "ms_per_cycle_incl_prefill": 72.4, "moe_blocked_ms_per_window": 9.64, "dense_blocked_ms_per_window": 0.4}
+00:58:38Z round 5 fin
+{"run": "go2g_fin_r5", "essay_completions": {"tok_s": 41.9, "per_rep_tok_s": [41.9], "committed_per_step": 3.048, "ms_per_cycle": 72.7, "requests": 1}, "chat4": {"tok_s": 35.39, "per_rep_tok_s": [35.39], "committed_per_step": 2.632, "ms_per_cycle": 74.4, "requests": 4}, "hermes": {"tok_s": 34.53, "per_rep_tok_s": [34.53], "committed_per_step": 3.178, "ms_per_cycle": 92.0, "requests": 10}}
+{"point": "fin_r5", "opt": [1, 1, 0, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 35.27, "committed_per_cycle": 2.928, "ms_per_cycle_incl_prefill": 83.0, "moe_blocked_ms_per_window": 10.25, "dense_blocked_ms_per_window": 0.44}
+01:00:41Z round 5 fineh
+{"run": "go2g_fineh_r5", "essay_completions": {"tok_s": 41.13, "per_rep_tok_s": [41.13], "committed_per_step": 2.909, "ms_per_cycle": 70.7, "requests": 1}, "chat4": {"tok_s": 36.72, "per_rep_tok_s": [36.72], "committed_per_step": 2.585, "ms_per_cycle": 70.4, "requests": 4}, "hermes": {"tok_s": 43.39, "per_rep_tok_s": [43.39], "committed_per_step": 3.111, "ms_per_cycle": 71.7, "requests": 10}}
+{"point": "fineh_r5", "opt": [1, 1, 2, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 40.31, "committed_per_cycle": 2.864, "ms_per_cycle_incl_prefill": 71.1, "moe_blocked_ms_per_window": 9.95, "dense_blocked_ms_per_window": 0.44}
+01:02:27Z round 5 k0
+{"run": "go2g_k0_r5", "essay_completions": {"tok_s": 36.74, "per_rep_tok_s": [36.74], "committed_per_step": 2.639, "ms_per_cycle": 71.8, "requests": 1}, "chat4": {"tok_s": 34.55, "per_rep_tok_s": [34.55], "committed_per_step": 2.597, "ms_per_cycle": 75.2, "requests": 4}, "hermes": {"tok_s": 34.01, "per_rep_tok_s": [34.01], "committed_per_step": 3.185, "ms_per_cycle": 93.7, "requests": 10}}
+{"point": "k0_r5", "opt": [1, 0, 0, 0, 0, 0, 0, 0], "ostat": [0, 0], "tok_s": 34.39, "committed_per_cycle": 2.885, "ms_per_cycle_incl_prefill": 83.9, "moe_blocked_ms_per_window": 10.08, "dense_blocked_ms_per_window": 0.45}
+{
+ "fin": {
+  "opt": "1 1 0",
+  "rounds": 5,
+  "ms_per_cycle": [
+   76.8,
+   72.0,
+   71.8,
+   71.7,
+   83.0
+  ],
+  "committed": [
+   2.915,
+   2.902,
+   2.925,
+   2.933,
+   2.928
+  ],
+  "tok_s": [
+   37.93,
+   40.29,
+   40.71,
+   40.92,
+   35.27
+  ],
+  "mean_ms": 75.06,
+  "mean_committed": 2.921,
+  "mean_tok_s": 39.02
+ },
+ "fineh": {
+  "opt": "1 1 2",
+  "rounds": 5,
+  "ms_per_cycle": [
+   76.2,
+   71.0,
+   71.0,
+   71.1,
+   71.1
+  ],
+  "committed": [
+   2.856,
+   2.859,
+   2.852,
+   2.868,
+   2.864
+  ],
+  "tok_s": [
+   37.47,
+   40.27,
+   40.18,
+   40.32,
+   40.31
+  ],
+  "mean_ms": 72.08,
+  "mean_committed": 2.86,
+  "mean_tok_s": 39.71
+ },
+ "k0": {
+  "opt": "1 0 0",
+  "rounds": 5,
+  "ms_per_cycle": [
+   72.9,
+   72.6,
+   72.7,
+   72.4,
+   83.9
+  ],
+  "committed": [
+   2.92,
+   2.883,
+   2.887,
+   2.888,
+   2.885
+  ],
+  "tok_s": [
+   40.08,
+   39.7,
+   39.7,
+   39.89,
+   34.39
+  ],
+  "mean_ms": 74.9,
+  "mean_committed": 2.893,
+  "mean_tok_s": 38.75
+ }
+}
+01:04:43Z SPEED_DONE go2g

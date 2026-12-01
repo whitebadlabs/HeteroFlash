@@ -1,0 +1,13 @@
+(APIServer pid=1) [hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+[hf-drt] NVFP4 scale stash hook installed (b12x NVFP4 linear)
+(EngineCore pid=366) INFO 11-25 21:13:38 [core.py:124] Initializing a V1 LLM engine (v0.1.dev21830+g8244d1c44.d20261015) with config: model='/m', speculative_config=SpeculativeConfig(method='mtp', model='/m', num_spec_tokens=3), tokenizer='/m', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=65536, do
+(EngineCore pid=366) [hf-drt] gpuopt post-load (Glm5NextForConditionalGeneration): kvb 11 MLA layers, eh 0, nvg 68 KDA projections; cuda free 1.6 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=366) [hf-drt] after resident load: cuda free 3.4 / 130.7 GB
+(EngineCore pid=366) [hf-drt] gpuopt post-load (Glm5NextMTP): kvb 1 MLA layers, eh 0, nvg 0 KDA projections; cuda free 9.2 GB; GO=['kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=366) [hf-drt] nvg rgemv path active (T 5, N 24576)
+(EngineCore pid=366) [hf-drt] released 78.5 GB of IQ2 storage; cuda free 86.4 / 130.7 GB
+(EngineCore pid=366) [hf-drt] resident pool live; cuda free 17.2 / 130.7 GB
+'cudagraph_capture_sizes': [1, 2, 4, 8]
+num_spec_tokens=3
+(EngineCore pid=366) [hf-drt] kvb rgemv path active (x strides (256, 16384, 1), out strides (512, 32768, 1))
+(EngineCore pid=366) [hf-drt] nvg rgemv path active (T 5, N 24576)

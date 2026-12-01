@@ -1,0 +1,36 @@
+20:15:30Z chain B start
+20:15:30Z boot rb (hook_gpuopt MTP-3 KVB 3e9 NRES 140 N1 112)
+20:21:05Z chain A start (waiting for chain B)
+20:33:11Z rb (NRES 140) aborted: resident load FAILED (Q4_K part 1 needs 16.6 + 6 GB margin, cuda free 19.0 GB); chain B restarted with NRES 132
+20:33:11Z chain B start
+20:33:11Z boot rb (hook_gpuopt MTP-3 KVB 3e9 NRES 132 N1 112)
+21:13:02Z rb exit 0 : 21:13:02Z SPEED_DONE rb 
+rb:n132 k=3 pos [0.812, 0.584, 0.405] cond [0.812, 0.719, 0.693] acc+1 2.8 | committed med 2.807 | ms raw med 81.8 robust med 74.916 | tok/s raw [33.76, 34.53, 34.26, 33.69, 34.53] med 34.26 | robust [35.65, 36.43, 36.16, 35.63, 36.49] med 36.162 | dropped [4, 4, 4, 4, 4] | moe_blocked med 8.87 | per layer-window {'U': 11.858, 'gpu_q4k': 5.017, 'R': 7.443, 'forced_res': 0.0, 'trunc_experts': 0.0, 'mean_picks': 13.172, 'cpu_experts': 6.841}
+rb:n112 k=3 pos [0.847, 0.638, 0.446] cond [0.847, 0.754, 0.698] acc+1 2.93 | committed med 2.944 | ms raw med 83.6 robust med 76.332 | tok/s raw [35.22, 35.37, 34.42, 34.92, 35.59] med 35.22 | robust [37.4, 37.6, 36.57, 37.13, 37.82] med 37.403 | dropped [4, 4, 4, 4, 4] | moe_blocked med 10.64 | per layer-window {'U': 11.838, 'gpu_q4k': 4.767, 'R': 6.434, 'forced_res': 0.0, 'trunc_experts': 0.0, 'mean_picks': 13.212, 'cpu_experts': 7.071}
+21:13:02Z chain B done
+21:13:06Z boot ra (hook_adapt, adaptive verification)
+23:18:41Z ra exit 0 : 23:18:41Z SPEED_DONE ra 
+      1 (EngineCore pid=366) [hf-adapt] AdaptiveVerificationManager patched (threshold policy, no cost profiling)
+      1 (EngineCore pid=366) [hf-adapt] AutoRegressiveSpeculator patched (per-step drafter loop with the draft-3 decision)
+      1 (EngineCore pid=366) [hf-adapt] cost profiling skipped (policy replaced); captured token counts [1, 2, 3, 4], full shapes [(1, 1), (2, 1), (3, 1), (4, 1)]
+      2 (EngineCore pid=366) [hf-adapt] fused multi-step draft decode disabled (per-step draft graphs; draft step 3 skippable)
+     10 (EngineCore pid=366) [hf-adapt] mode fixed 2 (id 2)
+     12 (EngineCore pid=366) [hf-adapt] mode fixed 3 (id 1)
+     10 (EngineCore pid=366) [hf-adapt] mode post 0.45 (id 7)
+     10 (EngineCore pid=366) [hf-adapt] mode pre 0.3 (id 3)
+     10 (EngineCore pid=366) [hf-adapt] mode pre 0.5 (id 4)
+     10 (EngineCore pid=366) [hf-adapt] mode pre 0.7 (id 5)
+     10 (EngineCore pid=366) [hf-adapt] mode presync 3 (id 6)
+      1 (EngineCore pid=366) [hf-adapt] OnlineAcceptanceEstimator.step patched (per-cycle ring)
+ra:f3 k=3 pos [0.848, 0.632, 0.442] cond [0.848, 0.746, 0.699] acc+1 2.923 | committed med 2.933 | ms raw med 72.6 robust med 72.567 | tok/s raw [40.39, 40.27, 40.48, 40.75, 40.26] med 40.39 | robust [40.39, 40.27, 40.48, 40.75, 40.26] med 40.392 | dropped [0, 0, 0, 0, 0] | moe_blocked med 9.29 | per layer-window {'U': 11.806, 'gpu_q4k': 4.737, 'R': 6.355, 'forced_res': 0.0, 'trunc_experts': 0.0, 'mean_picks': 13.205, 'cpu_experts': 7.069}
+ra:f2 k=3 pos [0.058, 0.042, 0.0] cond [0.058, 0.729, 0.0] acc+1 1.101 | committed med 1.003 | ms raw med 55.5 robust med 55.53 | tok/s raw [18.06, 18.07, 18.05, 30.36, 18.08] med 18.07 | robust [18.06, 18.07, 18.05, 30.36, 18.08] med 18.073 | dropped [0, 0, 0, 0, 0] | moe_blocked med 13.49 | per layer-window {'U': 4.0, 'gpu_q4k': 0.905, 'R': 1.81, 'forced_res': 0.0, 'trunc_experts': 0.0, 'mean_picks': 12.0, 'cpu_experts': 3.095}
+ra:p30 k=3 pos [0.292, 0.234, 0.186] cond [0.292, 0.803, 0.793] acc+1 1.712 | committed med 1.705 | ms raw med 65.2 robust med 65.236 | tok/s raw [24.23, 24.08, 27.31, 26.34, 31.08] med 26.34 | robust [24.23, 24.09, 27.31, 26.34, 31.08] med 26.345 | dropped [0, 0, 0, 0, 0] | moe_blocked med 12.99 | per layer-window {'U': 7.77, 'gpu_q4k': 2.728, 'R': 3.929, 'forced_res': 0.0, 'trunc_experts': 0.0, 'mean_picks': 14.547, 'cpu_experts': 5.042}
+ra:p50 k=3 pos [0.125, 0.104, 0.082] cond [0.125, 0.826, 0.79] acc+1 1.311 | committed med 1.283 | ms raw med 64.1 robust med 64.06 | tok/s raw [21.72, 19.9, 21.71, 20.02, 19.3] med 20.02 | robust [21.72, 19.89, 21.7, 20.02, 19.3] med 20.025 | dropped [0, 0, 0, 0, 0] | moe_blocked med 13.98 | per layer-window {'U': 6.754, 'gpu_q4k': 2.131, 'R': 3.107, 'forced_res': 0.0, 'trunc_experts': 0.0, 'mean_picks': 14.968, 'cpu_experts': 4.631}
+ra:p70 k=3 pos [0.2, 0.138, 0.08] cond [0.2, 0.688, 0.582] acc+1 1.418 | committed med 1.399 | ms raw med 63.4 robust med 63.356 | tok/s raw [21.64, 20.76, 24.14, 21.59, 23.67] med 21.64 | robust [21.64, 20.76, 24.14, 21.59, 23.67] med 21.643 | dropped [0, 0, 0, 0, 0] | moe_blocked med 13.67 | per layer-window {'U': 6.918, 'gpu_q4k': 2.268, 'R': 3.234, 'forced_res': 0.0, 'trunc_experts': 0.0, 'mean_picks': 14.177, 'cpu_experts': 4.688}
+ra:ps3 k=3 pos [0.847, 0.629, 0.441] cond [0.847, 0.742, 0.701] acc+1 2.916 | committed med 2.927 | ms raw med 72.1 robust med 72.074 | tok/s raw [40.67, 40.65, 40.38, 40.38, 40.65] med 40.65 | robust [40.67, 40.65, 40.38, 40.38, 40.65] med 40.647 | dropped [0, 0, 0, 0, 0] | moe_blocked med 10.09 | per layer-window {'U': 11.81, 'gpu_q4k': 4.741, 'R': 6.36, 'forced_res': 0.0, 'trunc_experts': 0.0, 'mean_picks': 13.197, 'cpu_experts': 7.068}
+ra:po45 k=3 pos [0.091, 0.062, 0.04] cond [0.091, 0.673, 0.653] acc+1 1.193 | committed med 1.202 | ms raw med 63.8 robust med 63.751 | tok/s raw [19.03, 22.0, 18.85, 18.08, 17.02] med 18.85 | robust [19.03, 22.0, 18.85, 18.08, 17.02] med 18.853 | dropped [0, 0, 0, 0, 0] | moe_blocked med 14.34 | per layer-window {'U': 6.254, 'gpu_q4k': 1.912, 'R': 2.937, 'forced_res': 0.0, 'trunc_experts': 0.0, 'mean_picks': 14.852, 'cpu_experts': 4.341}
+Traceback (most recent call last):
+  File "/data/heteroflash/repo/bench/dualrt/adapt_sum.py", line 9, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+23:18:41Z ADAPT_ALL_DONE (Spark freed: hf-drt removed)

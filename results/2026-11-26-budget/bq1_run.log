@@ -1,0 +1,221 @@
+05:38:48Z started bq1 (agree)
+05:50:05Z healthy; mem used 111 GiB
+resident pool live; cuda free 84.8 / 130.7 GB
+05:50:09Z tier load: trunc loaded 12049 experts (0 pool rows) 21.5 GB, 47 without fit in 18 s; cuda free 61.4 / 130.7 GB
+05:50:32Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 61.5 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax 4 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+05:50:53Z pass ref: drop [4 0 0 1 1 0 0 0] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+05:56:30Z ref logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06673680990934372, "kld_p99": 0.8029404282569885, "dnll_mean": 0.020192144438624382, "dnll_se": 0.005128301988030436, "same_top": 0.9181678295135498}
+05:56:48Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.5 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+05:57:06Z pass B1_k3: drop [json {"3":3,"4":4,"5":4,"6":4,"7":4,"8":4,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+06:02:37Z B1_k3 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06512509286403656, "kld_p99": 0.794762372970581, "dnll_mean": 0.02408502623438835, "dnll_se": 0.005009076416535996, "same_top": 0.9174696207046509}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.010669617913663387, "kld_se": 0.00037311244936435816, "kld_p99": 0.12896457314491272, "same_top": 0.9677419066429138}
+06:02:55Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 43.1 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+06:03:12Z pass B1_k5: drop [json {"3":5,"4":4,"5":4,"6":4,"7":4,"8":4,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+06:08:56Z B1_k5 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06534507125616074, "kld_p99": 0.7894027233123779, "dnll_mean": 0.018092257902026176, "dnll_se": 0.005084256035741336, "same_top": 0.9163524508476257}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.01007266715168953, "kld_se": 0.00037460854914342167, "kld_p99": 0.1151084452867508, "same_top": 0.9648093581199646}
+06:09:14Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 43.6 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+06:09:32Z pass B2_k3: drop [json {"3":4,"4":3,"5":3,"6":3,"7":3,"8":3,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+06:15:16Z B2_k3 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06656556576490402, "kld_p99": 0.7862122058868408, "dnll_mean": 0.025422072038054466, "dnll_se": 0.0049759589261551785, "same_top": 0.916073203086853}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.014601817354559898, "kld_se": 0.0005527116009676997, "kld_p99": 0.19758829474449158, "same_top": 0.9617372155189514}
+06:15:33Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 43.1 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+06:15:51Z pass B2_k5: drop [json {"3":4,"4":5,"5":5,"6":5,"7":5,"8":5,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+06:21:38Z B2_k5 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.063959039747715, "kld_p99": 0.7716973423957825, "dnll_mean": 0.018882030621170998, "dnll_se": 0.004949625456970558, "same_top": 0.918586790561676}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.013101303949952126, "kld_se": 0.0004823848302321217, "kld_p99": 0.18090952932834625, "same_top": 0.9635525941848755}
+06:21:56Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.7 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+06:22:14Z pass B3_k3: drop [json {"3":4,"4":4,"5":4,"6":4,"7":4,"8":4,"9":3,"10":3,"11":3,"12":3,"13":3,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+06:27:59Z B3_k3 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.07340291887521744, "kld_p99": 0.8598650693893433, "dnll_mean": 0.0301943589001894, "dnll_se": 0.0053340255026259435, "same_top": 0.9153749346733093}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.01983022131025791, "kld_se": 0.0007603539620298781, "kld_p99": 0.2406551092863083, "same_top": 0.9548945426940918}
+06:28:16Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.8 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+06:28:33Z pass B3_k5: drop [json {"3":4,"4":4,"5":4,"6":4,"7":4,"8":4,"9":5,"10":5,"11":5,"12":5,"13":5,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+06:34:24Z B3_k5 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06052333116531372, "kld_p99": 0.695851743221283, "dnll_mean": 0.0157293900847435, "dnll_se": 0.004841659043324972, "same_top": 0.9227761626243591}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.014508338645100594, "kld_se": 0.0004593924377793546, "kld_p99": 0.17217272520065308, "same_top": 0.9643904566764832}
+06:34:41Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.7 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+06:34:59Z pass B4_k3: drop [json {"3":4,"4":4,"5":4,"6":4,"7":4,"8":4,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+06:40:43Z B4_k3 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.08103995770215988, "kld_p99": 0.910271167755127, "dnll_mean": 0.03537720441818237, "dnll_se": 0.0056161950715730045, "same_top": 0.9118838310241699}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.024278836324810982, "kld_se": 0.0008024372215854261, "kld_p99": 0.3002789318561554, "same_top": 0.950425922870636}
+06:41:01Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.7 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+06:41:19Z pass B4_k5: drop [json {"3":4,"4":4,"5":4,"6":4,"7":4,"8":4,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+06:47:00Z B4_k5 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06009729951620102, "kld_p99": 0.7230603694915771, "dnll_mean": 0.0151990856975317, "dnll_se": 0.004788429675331565, "same_top": 0.9213796854019165}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.013607654720544815, "kld_se": 0.0005031185676498906, "kld_p99": 0.15319287776947021, "same_top": 0.9585253596305847}
+06:47:18Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.8 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+06:47:36Z pass B5_k3: drop [json {"3":4,"4":4,"5":4,"6":4,"7":4,"8":4,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+06:53:15Z B5_k3 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.072398342192173, "kld_p99": 0.8594098687171936, "dnll_mean": 0.02361147478222847, "dnll_se": 0.0053650704204718696, "same_top": 0.9164921045303345}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.010450974106788635, "kld_se": 0.0005848646055442072, "kld_p99": 0.13490639626979828, "same_top": 0.971233069896698}
+06:53:32Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.7 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+06:53:49Z pass B5_k5: drop [json {"3":4,"4":4,"5":4,"6":4,"7":4,"8":4,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+06:59:31Z B5_k5 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06281427294015884, "kld_p99": 0.7743498682975769, "dnll_mean": 0.01852758228778839, "dnll_se": 0.004957923495044836, "same_top": 0.9197039604187012}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.00621009711176157, "kld_se": 0.00027872134179995916, "kld_p99": 0.08339058607816696, "same_top": 0.9717916250228882}
+06:59:48Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.7 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+07:00:06Z pass B6_k3: drop [json {"3":4,"4":4,"5":4,"6":4,"7":4,"8":4,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+07:05:48Z B6_k3 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06933117657899857, "kld_p99": 0.830181896686554, "dnll_mean": 0.020535245537757874, "dnll_se": 0.005263527749058472, "same_top": 0.9153749346733093}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.0046965694054961205, "kld_se": 0.000255660626650205, "kld_p99": 0.05878863483667374, "same_top": 0.9793325066566467}
+07:06:05Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.8 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+07:06:24Z pass B6_k5: drop [json {"3":4,"4":4,"5":4,"6":4,"7":4,"8":4,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+07:12:16Z B6_k5 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.0652952790260315, "kld_p99": 0.7876443266868591, "dnll_mean": 0.021127231419086456, "dnll_se": 0.005069939613291735, "same_top": 0.916771411895752}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.002793486462906003, "kld_se": 0.00012329333626742654, "kld_p99": 0.03950539231300354, "same_top": 0.9835218787193298}
+07:12:33Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 43.1 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+07:12:52Z pass B7_k3: drop [json {"3":4,"4":4,"5":4,"6":4,"7":4,"8":4,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+07:18:23Z B7_k3 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.069694384932518, "kld_p99": 0.8062033653259277, "dnll_mean": 0.02444331720471382, "dnll_se": 0.0052173095576198035, "same_top": 0.913699209690094}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.0033536020200699568, "kld_se": 0.00017461350969578257, "kld_p99": 0.0481659471988678, "same_top": 0.981706440448761}
+07:18:40Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.6 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+07:18:57Z pass B7_k5: drop [json {"3":4,"4":4,"5":4,"6":4,"7":4,"8":4,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+07:24:41Z B7_k5 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06508428603410721, "kld_p99": 0.8265153765678406, "dnll_mean": 0.019291874021291733, "dnll_se": 0.005106697224270794, "same_top": 0.9198436141014099}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.0021807148586958647, "kld_se": 0.0001526402347915022, "kld_p99": 0.026483403518795967, "same_top": 0.9856165051460266}
+07:24:59Z phase 2 entries: a40 am40 b40 a35 a35L2 am35 am35L2 b35 b35L2 a325 am325 b325 
+07:24:59Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.6 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+07:25:17Z pass a40: drop [json {"3":3,"4":3,"5":3,"6":3,"7":3,"8":3,"9":5,"10":5,"11":5,"12":5,"13":5,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+07:31:03Z a40 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06371315568685532, "kld_p99": 0.7978213429450989, "dnll_mean": 0.023346297442913055, "dnll_se": 0.005082138384313586, "same_top": 0.9177489280700684}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.03364976495504379, "kld_se": 0.0013088088652769138, "kld_p99": 0.43713822960853577, "same_top": 0.941907525062561}
+07:31:21Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.6 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [6, 3, 3, 3, 3, 3, 5, 3, 3, 5, 6, 5, 5, 6, 5, 5, 5, 5, 6, 6, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 5, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+07:31:39Z pass am40: drop [json {"3":6,"4":3,"5":3,"6":3,"7":3,"8":3,"9":5,"10":3,"11":3,"12":5,"13":6,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+07:37:24Z am40 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06284309178590775, "kld_p99": 0.8075597286224365, "dnll_mean": 0.025501130148768425, "dnll_se": 0.005011485319873068, "same_top": 0.9201228618621826}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.02942005731165409, "kld_se": 0.0011772897866498527, "kld_p99": 0.33864346146583557, "same_top": 0.9476330280303955}
+07:37:42Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.7 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: ['/out/budget_kx/b40_kx.csv', 12096] (entries != -1: 12096)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax 4 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+07:38:01Z pass b40: drop [4 0 0 1 1 0 0 0] kx [csv /out/budget_kx/b40_kx.csv] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+07:43:47Z b40 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06161954998970032, "kld_p99": 0.7904289960861206, "dnll_mean": 0.023026013746857643, "dnll_se": 0.004859170432305846, "same_top": 0.9188660979270935}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.031410012394189835, "kld_se": 0.0012103017114202489, "kld_p99": 0.3643093705177307, "same_top": 0.9434436559677124}
+07:44:04Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.5 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+07:44:21Z pass a35: drop [json {"3":3,"4":3,"5":3,"6":3,"7":3,"8":3,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+07:50:00Z a35 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.0813511461019516, "kld_p99": 0.9507220387458801, "dnll_mean": 0.03600504994392395, "dnll_se": 0.0057324510710004585, "same_top": 0.9090909361839294}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.030078420415520668, "kld_se": 0.0011937377715917955, "kld_p99": 0.3648397922515869, "same_top": 0.9467951655387878}
+07:50:17Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.6 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+07:50:35Z pass a35L2: drop [json {"3":3,"4":3,"5":3,"6":3,"7":3,"8":3,"9":4,"10":4,"11":4,"12":4,"13":4,"14"] kx [none] late depth [2] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 1 depth 2 (compiled in: defer True late True))
+07:56:20Z a35L2 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06528963893651962, "kld_p99": 0.7976192831993103, "dnll_mean": 0.030771899968385696, "dnll_se": 0.00523739643053401, "same_top": 0.921100378036499}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.04678487405180931, "kld_se": 0.0016388751981085965, "kld_p99": 0.5372259020805359, "same_top": 0.9319927096366882}
+07:56:38Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.7 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [5, 3, 3, 3, 3, 3, 3, 3, 3, 5, 5, 3, 3, 5, 4, 4, 4, 4, 5, 5, 5, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 3] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+07:56:56Z pass am35: drop [json {"3":5,"4":3,"5":3,"6":3,"7":3,"8":3,"9":3,"10":3,"11":3,"12":5,"13":5,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+08:02:35Z am35 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.07606752961874008, "kld_p99": 0.9203207492828369, "dnll_mean": 0.03132706880569458, "dnll_se": 0.005463582945056004, "same_top": 0.9090909361839294}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.03008534200489521, "kld_se": 0.0011399341759827314, "kld_p99": 0.3785042464733124, "same_top": 0.944979727268219}
+08:02:53Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 43.1 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [5, 3, 3, 3, 3, 3, 3, 3, 3, 5, 5, 3, 3, 5, 4, 4, 4, 4, 5, 5, 5, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 3] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+08:03:12Z pass am35L2: drop [json {"3":5,"4":3,"5":3,"6":3,"7":3,"8":3,"9":3,"10":3,"11":3,"12":5,"13":5,"14"] kx [none] late depth [2] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 1 depth 2 (compiled in: defer True late True))
+08:08:58Z am35L2 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.058020610362291336, "kld_p99": 0.7095043659210205, "dnll_mean": 0.027375491335988045, "dnll_se": 0.004927542434332006, "same_top": 0.9234743714332581}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.038616959005594254, "kld_se": 0.0014489839717797348, "kld_p99": 0.43327072262763977, "same_top": 0.9357631802558899}
+08:09:15Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.7 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: ['/out/budget_kx/b35_kx.csv', 12096] (entries != -1: 12096)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax 4 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+08:09:32Z pass b35: drop [4 0 0 1 1 0 0 0] kx [csv /out/budget_kx/b35_kx.csv] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+08:15:12Z b35 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.07466989010572433, "kld_p99": 0.9259276390075684, "dnll_mean": 0.028170926496386528, "dnll_se": 0.005265782750237897, "same_top": 0.9124423861503601}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.03199465200304985, "kld_se": 0.0014169844731596667, "kld_p99": 0.3952826261520386, "same_top": 0.9452590346336365}
+08:15:29Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.6 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: ['/out/budget_kx/b35_kx.csv', 12096] (entries != -1: 12096)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax 4 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+08:15:48Z pass b35L2: drop [4 0 0 1 1 0 0 0] kx [csv /out/budget_kx/b35_kx.csv] late depth [2] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 1 depth 2 (compiled in: defer True late True))
+08:21:33Z b35L2 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06731931120157242, "kld_p99": 0.7631970643997192, "dnll_mean": 0.024311156943440437, "dnll_se": 0.005257025470942633, "same_top": 0.9190057516098022}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.04857345297932625, "kld_se": 0.001785372443245252, "kld_p99": 0.5468667149543762, "same_top": 0.9304566383361816}
+08:21:51Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.5 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+08:22:09Z pass a325: drop [json {"3":3,"4":3,"5":3,"6":3,"7":3,"8":3,"9":3,"10":3,"11":3,"12":3,"13":3,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+08:27:49Z a325 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.08565718680620193, "kld_p99": 1.0082776546478271, "dnll_mean": 0.04213729873299599, "dnll_se": 0.005768279634172033, "same_top": 0.9074151515960693}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.033272963017225266, "kld_se": 0.001187072786847049, "kld_p99": 0.4294312000274658, "same_top": 0.9447004795074463}
+08:28:06Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.6 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: None (entries != -1: 0)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+08:28:24Z pass am325: drop [json {"3":3,"4":3,"5":3,"6":3,"7":3,"8":3,"9":3,"10":3,"11":3,"12":3,"13":5,"14"] kx [none] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+08:33:33Z am325 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.08962267637252808, "kld_p99": 1.0634721517562866, "dnll_mean": 0.04922150820493698, "dnll_se": 0.005919605955706044, "same_top": 0.9044826030731201}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.03824324905872345, "kld_se": 0.001239508607845682, "kld_p99": 0.4580554664134979, "same_top": 0.9421868324279785}
+08:33:50Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.6 / 130.7 GB
+kx: (EngineCore pid=272) [hf-drt] per-expert K table set: ['/out/budget_kx/b325_kx.csv', 12096] (entries != -1: 12096)
+opt: (EngineCore pid=272) [hf-drt] gpuopt switches set: [0, 1, 3, 0, 0, 0, 0, 0]
+drop: (EngineCore pid=272) [hf-drt] expert drop set: kmax 4 tau 0.0 renorm 0.0 union 1.0 sub 1.0 tier D/res/iq2 [0.0, 0.0, 0.0] (mean table: True) (compiled in: True)
+08:34:07Z pass b325: drop [4 0 0 1 1 0 0 0] kx [csv /out/budget_kx/b325_kx.csv] late depth [0] ((EngineCore pid=272) [hf-drt] deferral set: layers [] (0) late 0 depth 0 (compiled in: defer True late True))
+08:39:36Z b325 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.08243077248334885, "kld_p99": 0.9905214309692383, "dnll_mean": 0.038311053067445755, "dnll_se": 0.005633046125209287, "same_top": 0.9085323214530945}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.031246479600667953, "kld_se": 0.000984663803502542, "kld_p99": 0.3741956055164337, "same_top": 0.945538341999054}
+08:39:55Z DONE bq1

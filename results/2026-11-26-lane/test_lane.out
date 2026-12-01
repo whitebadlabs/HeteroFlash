@@ -1,0 +1,4 @@
+[hf-drt] relay SO_BUSY_POLL 50 us: rc 0 (ok) (port 39359)
+[hf-drt] relay SO_BUSY_POLL 50 us: rc 0 (ok) (port 35783)
+[hf-drt] late lane connected (port 35783), on 1
+{"late_sel_windows": 3000, "late_sel_bad": 0, "late_sel_ok": true, "lane_info_init": [1, 1, 0, 0], "lane_connected_ok": true, "order": [[3, 18, 7], [4, 18, 7]], "order_lane": [[3, 7, 5]], "order_ok": true, "flags_ok": true, "late_picks": 7, "main_ok": true, "next_plus_late_ok": true, "late_counters": [1, 7, 900, 2698], "late_counter_ok": true, "off_order_ok": true, "off_ok": true, "laneoff_order_ok": true, "laneoff_ok": true, "prefill_main_ok": true, "graph0_late1_lane1": true, "graph1_late0_lane1": true, "graph2_late1_lane0": true, "graph3_late1_lane1": true, "lane_info_end": [1, 1, 3, 2700], "lane_count_ok": true, "all_ok": true}

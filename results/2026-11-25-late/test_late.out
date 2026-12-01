@@ -1,0 +1,2 @@
+[hf-drt] relay SO_BUSY_POLL 50 us: rc 0 (ok)
+{"late_sel_windows": 3000, "late_sel_bad": 0, "late_sel_ok": true, "order": [[3, 14], [3, 9], [4, 14]], "order_ok": true, "late_picks": 9, "main_ok": true, "next_plus_late_ok": true, "late_counters": [1, 9, 900, 1274], "late_counter_ok": true, "off_order_ok": true, "off_ok": true, "graph_late1": true, "graph_late0": true, "all_ok": true}

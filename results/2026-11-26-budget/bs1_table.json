@@ -1,0 +1,298 @@
+{
+ "ref": {
+  "rounds": 5,
+  "tok_s": [
+   38.79,
+   39.34,
+   40.07,
+   40.19,
+   39.93
+  ],
+  "ms_cycle": [
+   73.38,
+   72.96,
+   73.31,
+   73.0,
+   72.72
+  ],
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "med_tok_s": 39.93,
+  "med_ms_cycle": 73.0,
+  "med_committed": 2.904,
+  "med_moe_blocked_ms_win": 10.89,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 0.628,
+  "med_late_server_ms": 0.0,
+  "med_server_ms_per_win": 26.37,
+  "med_exec_tok": 4.691,
+  "med_U_lw": 11.88,
+  "med_gpu_lw": 4.8,
+  "med_cpu_lw": 7.08,
+  "med_tok_s_f200": 39.93
+ },
+ "am40": {
+  "rounds": 5,
+  "tok_s": [
+   40.15,
+   39.27,
+   39.16,
+   39.56,
+   39.42
+  ],
+  "ms_cycle": [
+   73.53,
+   73.08,
+   72.76,
+   72.55,
+   73.02
+  ],
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "med_tok_s": 39.42,
+  "med_ms_cycle": 73.02,
+  "med_committed": 2.87,
+  "med_moe_blocked_ms_win": 10.26,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 0.626,
+  "med_late_server_ms": 0.0,
+  "med_server_ms_per_win": 26.3,
+  "med_exec_tok": 4.711,
+  "med_U_lw": 11.93,
+  "med_gpu_lw": 4.86,
+  "med_cpu_lw": 7.06,
+  "med_tok_s_f200": 39.42
+ },
+ "b40": {
+  "rounds": 5,
+  "tok_s": [
+   37.56,
+   35.63,
+   38.2,
+   38.22,
+   38.46
+  ],
+  "ms_cycle": [
+   73.85,
+   76.87,
+   73.27,
+   73.08,
+   73.39
+  ],
+  "dropped_req": [
+   0,
+   4,
+   0,
+   0,
+   0
+  ],
+  "med_tok_s": 38.2,
+  "med_ms_cycle": 73.39,
+  "med_committed": 2.793,
+  "med_moe_blocked_ms_win": 10.08,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 0.629,
+  "med_late_server_ms": 0.0,
+  "med_server_ms_per_win": 26.48,
+  "med_exec_tok": 4.711,
+  "med_U_lw": 12.13,
+  "med_gpu_lw": 4.98,
+  "med_cpu_lw": 7.15,
+  "med_tok_s_f200": 38.2
+ },
+ "am35": {
+  "rounds": 5,
+  "tok_s": [
+   40.84,
+   41.57,
+   41.24,
+   41.22,
+   41.01
+  ],
+  "ms_cycle": [
+   70.71,
+   70.02,
+   70.28,
+   70.26,
+   70.17
+  ],
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "med_tok_s": 41.22,
+  "med_ms_cycle": 70.26,
+  "med_committed": 2.896,
+  "med_moe_blocked_ms_win": 10.63,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 0.566,
+  "med_late_server_ms": 0.0,
+  "med_server_ms_per_win": 23.75,
+  "med_exec_tok": 4.206,
+  "med_U_lw": 10.43,
+  "med_gpu_lw": 4.15,
+  "med_cpu_lw": 6.29,
+  "med_tok_s_f200": 41.22
+ },
+ "b35": {
+  "rounds": 5,
+  "tok_s": [
+   38.57,
+   40.73,
+   41.83,
+   41.65,
+   41.61
+  ],
+  "ms_cycle": [
+   74.94,
+   72.12,
+   70.46,
+   70.4,
+   70.93
+  ],
+  "dropped_req": [
+   4,
+   2,
+   0,
+   0,
+   0
+  ],
+  "med_tok_s": 41.61,
+  "med_ms_cycle": 70.93,
+  "med_committed": 2.937,
+  "med_moe_blocked_ms_win": 10.54,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 0.573,
+  "med_late_server_ms": 0.0,
+  "med_server_ms_per_win": 24.1,
+  "med_exec_tok": 4.231,
+  "med_U_lw": 10.61,
+  "med_gpu_lw": 4.23,
+  "med_cpu_lw": 6.38,
+  "med_tok_s_f200": 41.61
+ },
+ "a325": {
+  "rounds": 5,
+  "tok_s": [
+   41.47,
+   42.44,
+   42.29,
+   42.71,
+   42.22
+  ],
+  "ms_cycle": [
+   69.19,
+   68.68,
+   68.87,
+   68.75,
+   68.6
+  ],
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "med_tok_s": 42.29,
+  "med_ms_cycle": 68.75,
+  "med_committed": 2.912,
+  "med_moe_blocked_ms_win": 11.1,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 0.53,
+  "med_late_server_ms": 0.0,
+  "med_server_ms_per_win": 22.27,
+  "med_exec_tok": 3.913,
+  "med_U_lw": 9.53,
+  "med_gpu_lw": 3.7,
+  "med_cpu_lw": 5.83,
+  "med_tok_s_f200": 42.29
+ },
+ "b325": {
+  "rounds": 5,
+  "tok_s": [
+   41.65,
+   39.33,
+   39.65,
+   40.12,
+   40.41
+  ],
+  "ms_cycle": [
+   69.53,
+   71.11,
+   70.75,
+   69.56,
+   69.12
+  ],
+  "dropped_req": [
+   0,
+   2,
+   2,
+   0,
+   0
+  ],
+  "med_tok_s": 40.12,
+  "med_ms_cycle": 69.56,
+  "med_committed": 2.797,
+  "med_moe_blocked_ms_win": 11.3,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 0.54,
+  "med_late_server_ms": 0.0,
+  "med_server_ms_per_win": 22.7,
+  "med_exec_tok": 3.998,
+  "med_U_lw": 9.73,
+  "med_gpu_lw": 3.83,
+  "med_cpu_lw": 5.9,
+  "med_tok_s_f200": 40.12
+ },
+ "am35L2": {
+  "rounds": 5,
+  "tok_s": [
+   36.56,
+   37.6,
+   38.06,
+   37.51,
+   37.52
+  ],
+  "ms_cycle": [
+   79.93,
+   78.6,
+   77.56,
+   77.95,
+   77.99
+  ],
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "med_tok_s": 37.52,
+  "med_ms_cycle": 77.99,
+  "med_committed": 2.926,
+  "med_moe_blocked_ms_win": 18.04,
+  "med_late_blocked_ms_win": 0.03,
+  "med_main_server_ms": 0.567,
+  "med_late_server_ms": 0.459,
+  "med_server_ms_per_win": 42.67,
+  "med_exec_tok": 4.209,
+  "med_U_lw": 10.46,
+  "med_gpu_lw": 4.13,
+  "med_cpu_lw": 6.32,
+  "med_tok_s_f200": 37.52
+ }
+}

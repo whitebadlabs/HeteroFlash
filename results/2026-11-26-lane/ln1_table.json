@@ -1,0 +1,362 @@
+{
+ "ref": {
+  "rounds": 5,
+  "tok_s": [
+   39.91,
+   40.15,
+   39.98,
+   40.17,
+   40.32
+  ],
+  "ms_cycle": [
+   71.83,
+   71.66,
+   71.7,
+   71.71,
+   71.59
+  ],
+  "med_tok_s": 40.15,
+  "med_ms_cycle": 71.7,
+  "med_committed": 2.877,
+  "med_moe_blocked_ms_win": 9.69,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 0.625,
+  "med_late_server_ms": 0.0,
+  "med_late_req_win": 0.0,
+  "med_server_ms_per_win": 26.24,
+  "med_late_experts_per_latewin": 0.0,
+  "med_main_rt_ms": 0.767,
+  "med_tok_s_f200": 40.15,
+  "med_lane_req_win": 0.0,
+  "med_late_rt_ms": 0.0,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ "refs": {
+  "rounds": 5,
+  "tok_s": [
+   39.84,
+   39.96,
+   40.21,
+   39.75,
+   40.16
+  ],
+  "ms_cycle": [
+   71.97,
+   72.05,
+   71.59,
+   72.0,
+   72.04
+  ],
+  "med_tok_s": 39.96,
+  "med_ms_cycle": 72.0,
+  "med_committed": 2.879,
+  "med_moe_blocked_ms_win": 10.03,
+  "med_late_blocked_ms_win": 0.0,
+  "med_main_server_ms": 0.629,
+  "med_late_server_ms": 0.0,
+  "med_late_req_win": 0.0,
+  "med_server_ms_per_win": 26.43,
+  "med_late_experts_per_latewin": 0.0,
+  "med_main_rt_ms": 0.774,
+  "med_tok_s_f200": 39.96,
+  "med_lane_req_win": 0.0,
+  "med_late_rt_ms": 0.0,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ "L32s": {
+  "rounds": 5,
+  "tok_s": [
+   42.8,
+   43.0,
+   42.87,
+   43.09,
+   42.64
+  ],
+  "ms_cycle": [
+   69.06,
+   69.12,
+   69.1,
+   69.0,
+   69.05
+  ],
+  "med_tok_s": 42.87,
+  "med_ms_cycle": 69.06,
+  "med_committed": 2.962,
+  "med_moe_blocked_ms_win": 12.24,
+  "med_late_blocked_ms_win": 0.03,
+  "med_main_server_ms": 0.51,
+  "med_late_server_ms": 0.463,
+  "med_late_req_win": 41.0,
+  "med_server_ms_per_win": 40.4,
+  "med_late_experts_per_latewin": 5.77,
+  "med_main_rt_ms": 0.655,
+  "med_tok_s_f200": 42.87,
+  "med_lane_req_win": 0.0,
+  "med_late_rt_ms": 0.61,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "L32": {
+  "rounds": 5,
+  "tok_s": [
+   44.16,
+   43.52,
+   44.16,
+   44.07,
+   43.88
+  ],
+  "ms_cycle": [
+   67.48,
+   67.36,
+   67.32,
+   67.52,
+   67.71
+  ],
+  "med_tok_s": 44.07,
+  "med_ms_cycle": 67.48,
+  "med_committed": 2.973,
+  "med_moe_blocked_ms_win": 10.4,
+  "med_late_blocked_ms_win": 0.03,
+  "med_main_server_ms": 0.514,
+  "med_late_server_ms": 0.445,
+  "med_late_req_win": 41.0,
+  "med_server_ms_per_win": 39.86,
+  "med_late_experts_per_latewin": 5.77,
+  "med_main_rt_ms": 0.66,
+  "med_tok_s_f200": 44.07,
+  "med_lane_req_win": 41.0,
+  "med_late_rt_ms": 1.183,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "L46s": {
+  "rounds": 5,
+  "tok_s": [
+   38.09,
+   38.83,
+   38.07,
+   38.03,
+   38.61
+  ],
+  "ms_cycle": [
+   73.83,
+   73.88,
+   73.92,
+   73.68,
+   73.93
+  ],
+  "med_tok_s": 38.09,
+  "med_ms_cycle": 73.88,
+  "med_committed": 2.814,
+  "med_moe_blocked_ms_win": 11.7,
+  "med_late_blocked_ms_win": 0.03,
+  "med_main_server_ms": 0.623,
+  "med_late_server_ms": 0.458,
+  "med_late_req_win": 41.0,
+  "med_server_ms_per_win": 44.93,
+  "med_late_experts_per_latewin": 5.74,
+  "med_main_rt_ms": 0.766,
+  "med_tok_s_f200": 38.09,
+  "med_lane_req_win": 0.0,
+  "med_late_rt_ms": 0.606,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "L46": {
+  "rounds": 5,
+  "tok_s": [
+   38.69,
+   38.88,
+   39.19,
+   39.05,
+   38.8
+  ],
+  "ms_cycle": [
+   72.84,
+   72.6,
+   72.52,
+   72.78,
+   72.63
+  ],
+  "med_tok_s": 38.88,
+  "med_ms_cycle": 72.63,
+  "med_committed": 2.822,
+  "med_moe_blocked_ms_win": 10.3,
+  "med_late_blocked_ms_win": 0.03,
+  "med_main_server_ms": 0.63,
+  "med_late_server_ms": 0.443,
+  "med_late_req_win": 41.0,
+  "med_server_ms_per_win": 44.61,
+  "med_late_experts_per_latewin": 5.74,
+  "med_main_rt_ms": 0.777,
+  "med_tok_s_f200": 38.88,
+  "med_lane_req_win": 41.0,
+  "med_late_rt_ms": 1.306,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "L36": {
+  "rounds": 5,
+  "tok_s": [
+   40.1,
+   40.36,
+   40.27,
+   39.82,
+   40.0
+  ],
+  "ms_cycle": [
+   72.14,
+   72.35,
+   71.93,
+   73.08,
+   72.46
+  ],
+  "med_tok_s": 40.1,
+  "med_ms_cycle": 72.35,
+  "med_committed": 2.899,
+  "med_moe_blocked_ms_win": 12.04,
+  "med_late_blocked_ms_win": 3.83,
+  "med_main_server_ms": 0.517,
+  "med_late_server_ms": 0.652,
+  "med_late_req_win": 41.0,
+  "med_server_ms_per_win": 48.46,
+  "med_late_experts_per_latewin": 8.66,
+  "med_main_rt_ms": 0.692,
+  "med_tok_s_f200": 40.1,
+  "med_lane_req_win": 41.0,
+  "med_late_rt_ms": 1.386,
+  "dropped_req": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "late_live": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "L48": {
+  "rounds": 5,
+  "tok_s": [
+   33.11,
+   33.98,
+   33.82,
+   33.54,
+   33.52
+  ],
+  "ms_cycle": [
+   86.68,
+   85.37,
+   85.11,
+   86.14,
+   86.53
+  ],
+  "med_tok_s": 33.54,
+  "med_ms_cycle": 86.14,
+  "med_committed": 2.889,
+  "med_moe_blocked_ms_win": 12.48,
+  "med_late_blocked_ms_win": 12.34,
+  "med_main_server_ms": 0.632,
+  "med_late_server_ms": 0.846,
+  "med_late_req_win": 41.0,
+  "med_server_ms_per_win": 61.21,
+  "med_late_experts_per_latewin": 11.47,
+  "med_main_rt_ms": 0.818,
+  "med_tok_s_f200": 33.57,
+  "med_lane_req_win": 41.0,
+  "med_late_rt_ms": 1.74,
+  "dropped_req": [
+   2,
+   1,
+   2,
+   2,
+   2
+  ],
+  "late_live": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}

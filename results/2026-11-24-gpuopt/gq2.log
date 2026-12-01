@@ -1,0 +1,16 @@
+21:59:13Z started gq2 (agree)
+22:09:29Z healthy; mem used 111 GiB
+resident pool live; cuda free 83.3 / 130.7 GB
+22:09:33Z tier load: trunc loaded 12049 experts (0 pool rows) 21.5 GB, 47 without fit in 18 s; cuda free 60.0 / 130.7 GB
+22:09:56Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 60.0 / 130.7 GB
+opt: (EngineCore pid=274) [hf-drt] gpuopt switches set: [0, 3, 3, 3, 0, 0, 0, 0]
+22:10:13Z pass ref: drop [4 0 0 1 1 0 0 0] tier [tcov none]
+22:16:24Z ref logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06438534706830978, "kld_p99": 0.8018020391464233, "dnll_mean": 0.020550908520817757, "dnll_se": 0.004991640393829119, "same_top": 0.9198436141014099}
+22:16:43Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 40.8 / 130.7 GB
+opt: (EngineCore pid=274) [hf-drt] gpuopt switches set: [0, 3, 3, 0, 0, 0, 0, 0]
+22:16:57Z pass nvg: drop [4 0 0 1 1 0 0 0] tier [tcov none]
+22:22:33Z nvg logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06410027295351028, "kld_p99": 0.7983946800231934, "dnll_mean": 0.019831089302897453, "dnll_se": 0.0049750601657288325, "same_top": 0.9202625155448914}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.008797241374850273, "kld_se": 0.0003349817370697552, "kld_p99": 0.10108520090579987, "same_top": 0.9719312787055969}
+22:22:53Z DONE gq2

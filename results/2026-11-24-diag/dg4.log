@@ -1,0 +1,14 @@
+15:31:39Z started dg4 (agree)
+15:42:25Z healthy; mem used 112 GiB
+resident pool live; cuda free 81.7 / 130.7 GB
+15:42:29Z tier load: trunc loaded 12049 experts (0 pool rows) 21.5 GB, 47 without fit in 18 s; cuda free 58.5 / 130.7 GB
+15:42:52Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 58.5 / 130.7 GB
+15:43:04Z pass top4: drop [4 0 0 1 1 0 0 0] tier [tcov none]
+16:16:56Z top4 logits files: 41
+{"tokens": 41943, "chunks_scored": 41, "chunk_ids": null, "chunks_total": 41, "kld_mean": 0.08555097877979279, "kld_p99": 1.0974669456481934, "dnll_mean": 0.03303719311952591, "dnll_se": 0.0024346745308057, "same_top": 0.9082803130149841}
+16:17:45Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 27.2 / 130.7 GB
+16:17:55Z pass top8: drop [8 0 0 1 1 0 0 0] tier [tcov none]
+17:03:34Z top8 logits files: 41
+{"tokens": 41943, "chunks_scored": 41, "chunk_ids": null, "chunks_total": 41, "kld_mean": 0.047212570905685425, "kld_p99": 0.6386260390281677, "dnll_mean": 0.018506744876503944, "dnll_se": 0.0018190583739039576, "same_top": 0.9334811568260193}
+{"files": [41, 41], "tokens": 41943, "kld_mean": 0.06647451967000961, "kld_se": 0.001032601923162407, "kld_p99": 0.8473890423774719, "same_top": 0.9198674559593201}
+17:05:40Z DONE dg4
