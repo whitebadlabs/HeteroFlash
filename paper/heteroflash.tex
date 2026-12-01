@@ -54,7 +54,10 @@ setting reaches KL 0.073 at 38.9\tps. The gains come from co-design rather than 
 across the two machines' memories that exchanges only activations, mixed precision, rank-aware expert budgets with
 union-aware reuse inside the speculative verify window, a mean-output stand-in for skipped experts, weak picks computed
 one layer late on the workstation's spare time over a second network lane, and three GPU kernels on the critical
-path. We report every measurement
+path. On DeepSeek-V4-Pro (1.6T parameters), the same expert tiering on a workstation's two GPUs, 256\,GB of RAM and
+an NVMe array runs 5.1--6.0\tps{} with every expert computed, or 8.8\tps{} at KL 0.023: in the range of the best
+published single-GPU results, which use lossy 3--4-bit requantizations and 768\,GB to about 1\,TB of RAM (about a
+quarter to a third of the RAM, but two GPUs instead of one). We report every measurement
 with its source file, including the ideas that did not work.
 \end{abstract}
 
@@ -136,6 +139,9 @@ This runtime, all experts on the workstation CPU, no techniques & 15--18 & -- & 
     (Section~\ref{sec:methods}). Union-aware routing is measured on six
     MoE models from three families (Section~\ref{sec:res-union}); top-$k$ truncation and union-aware routing are
     repeated on a consumer PC (Section~\ref{sec:res-frontier}).
+  \item Expert tiering carried over to DeepSeek-V4-Pro (1.6T) in llama.cpp on two workstation GPUs, RAM and NVMe,
+    with the bottleneck of stock llama.cpp identified and a comparison against published results
+    (Section~\ref{sec:res-dsv4}).
   \item A measured path from 6.5 to 44.1\tps{} (Figure~\ref{fig:steps}) and twelve labelled findings, including
     negative results (Section~\ref{sec:findings}).
 \end{itemize}
@@ -206,6 +212,7 @@ GPU node & one DGX Spark (GB10, 128\,GB unified LPDDR5X, 273\,GB/s rated) & atte
 CPU node & a 32-core, 4-chiplet workstation CPU, 8-channel DDR5-5600, about 230\,GB free RAM; its GPUs are \textbf{not} used at inference & every routed expert in RAM, part of the vocabulary projection, optionally some attention projections \\
 link & one direct 10GBASE-T cable, MTU 9000, TCP (no usable RDMA device) & per-layer exchanges \\
 control (quality and speed reference) & the same model on a two-GPU workstation server: vLLM, EXL3 3.5\,bpw weights~\citep{exllamav3}, tensor parallel 2, MTP with 3 draft tokens & 151\tps{} prose, and the quality bar of Section~\ref{sec:setup} \\
+DeepSeek-V4-Pro study (separate; Section~\ref{sec:res-dsv4}) & the workstation alone, here \emph{with} its two RTX PRO 6000 Blackwell Max-Q GPUs (96\,GB each): 32-core Threadripper PRO, 256\,GB of RAM (246\,GiB usable), two NVMe drives in RAID\,0 ($\sim$22\,GB/s with O\_DIRECT) & GPUs: dense part and a per-expert cache; RAM: a pinned expert tier; NVMe: the whole model \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -993,6 +1000,143 @@ workstation handles big batches well; moving more of the work to the workstation
 only moves the same Q4\_K experts between the two machines, and tool calling with 4 conversations in parallel scored
 89/100. A step with more than 16 tokens falls back to a slower all-workstation path, so $C = 8$ or 10 is not measured.
 
+\FloatBarrier
+\subsection{A 1.6T model on two workstation GPUs, RAM and NVMe: DeepSeek-V4-Pro}
+\label{sec:res-dsv4}
+To test whether expert tiering carries over to a model several times larger than the machine's RAM, we ran
+DeepSeek-V4-Pro~\citep{dsv4pro} (1.6T parameters; 61 layers, 384 routed experts, top-6 plus one shared expert; 3
+hash-routed and 58 learned-router layers) on the workstation alone, using its two GPUs (Table~\ref{tab:hardware}).
+The routed experts take 822\,GB, more than three times the 256\,GB of RAM (246\,GiB usable).
+
+\paragraph{Setup.} The official weights are repacked for llama.cpp~\citep{llamacpp} without touching the experts: they
+stay in their native FP4 (MXFP4, bit-for-bit); the FP8 non-expert weights become Q8\_0 (near-lossless; BF16/F32 kept).
+The model file is 852\,GB: 30\,GB non-expert, 822\,GB experts. The two GPUs run attention, shared and dense parts
+(layer split) plus a per-expert GPU cache (145,000\,MiB); experts that miss it come from a pinned RAM tier or from NVMe.
+All changes are patches to llama.cpp, each off unless switched on by an environment variable:
+\begin{itemize}
+  \item missed experts are read with O\_DIRECT into pinned memory (8 threads), instead of copied from the memory-mapped
+    file;
+  \item reads and GPU uploads overlap: each expert tensor is uploaded as soon as its reads finish;
+  \item a pinned RAM tier (190\,GiB), seeded from a routing trace of calibration text, with frequency admission: only
+    experts ranked among the 12,000 most used overall may enter it;
+  \item prefill reads experts with O\_DIRECT too, in 2,048-token batches (4,096 for long prompts);
+  \item optionally, top-$K$ only on NVMe misses: a pick ranked below $K$ is dropped only if its expert is in neither
+    the GPU cache nor the RAM tier and no token of the batch has it within its own top $K$. Dropped picks contribute
+    0, without renormalisation.
+\end{itemize}
+Speed: one user, greedy, 48-token answers, mean over 4 prompts (rows marked $^a$) or 8 prompts (the first 4 the
+same); ``warm'' is the mean of the last 4 of the 8. TTFT is for a 2,048-token prompt. Quality: KL and top-1 are
+teacher-forced on 512-token chunks of the evaluation text of Section~\ref{sec:setup}, against a run with all six
+picks \emph{in the same layout}. Between layouts (layer split vs expert cache) two all-picks runs differ by KL 0.077, a
+numerics floor from arithmetic order that this model's sparse attention indexer amplifies. So ``lossless'' here means:
+all picks computed, and KL 0 against stock llama.cpp on the same repacked file in the same memory layout; it does not
+mean bit-identical to the released weights, since the non-expert weights are Q8\_0 from the released FP8. Identical
+output text across the lossless variants was checked on one prompt only. Top-$K$ cuts apply to the 58 learned-router layers. The NVMe-miss-only cut acts only on decode-sized
+batches, so its rows and the plain top-4 row beside them are scored in 8-token batches (16 chunks, 4,096 scored
+tokens; the renormalising and union comparisons below use 4,096-token batches, 32 chunks). Their KL depends on the
+cache state: at top-3 the KL run dropped 15.3\% of picks, the speed run 17.7\%.
+
+\begin{table}[h]
+\centering\small
+\caption{DeepSeek-V4-Pro on two RTX PRO 6000 Max-Q GPUs, 256\,GB of RAM and NVMe; each row adds to the rows above it
+until ``best lossless''. $^a$: mean of 4 prompts; other rows: mean of 8. KL / top-1 against all picks in the same
+layout.}
+\label{tab:dsv4}
+\begin{tabularx}{\linewidth}{L cccc}
+\toprule
+setup & decode tok/s & warm & 2K TTFT & KL / top-1 \\
+\midrule
+stock llama.cpp (layer split, experts from the memory-mapped file)$^a$ & 1.10 & -- & 383\,s & 0 (ref.) / 100\% \\
++ per-expert GPU cache (127\,GiB), misses uploaded, 2,048-token prefill batches$^a$ & 1.28 & -- & 124\,s & 0 (own layout) \\
++ O\_DIRECT miss reads$^a$ & 3.22 & -- & 110\,s & 0 \\
++ pinned RAM tier 150\,GiB, GPU cache 145,000\,MiB, O\_DIRECT prefill$^a$ & 3.71 & -- & 50.6\,s & 0 \\
+\quad same, re-measured over 8 prompts & 3.94 & 4.11 & 50.3\,s & 0 \\
++ overlapped reads and uploads & 4.71 & 4.89 & 49.5\,s & 0 \\
++ RAM tier 190\,GiB & 4.93 & 5.10 & 49.5\,s & 0 \\
+\textbf{+ trace seed, frequency admission = best lossless} & \textbf{5.10} & \textbf{5.27} & \textbf{49.5\,s} & \textbf{0} \\
+\midrule
+best + plain top-4 & 7.83 & 8.17 & 46.8\,s & 0.071 / 93.2\% \\
+best + NVMe-miss-only top-4 & 7.16 & 7.42 & 49.1\,s & 0.015 / 97.1\% \\
+\textbf{best + NVMe-miss-only top-3} & \textbf{8.78} & \textbf{8.91} & 48.8\,s & \textbf{0.023 / 96.5\%} \\
+best + NVMe-miss-only top-2 & 10.73 & 11.16 & 48.7\,s & 0.046 / 94.8\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On a 189-token answer the best lossless setting decodes at 166\ms{} per token (6.0\tps): 4.6--5.5$\times$ stock.
+TTFT for an 8K prompt is 105.6\,s with 4,096-token prefill batches (195.6\,s with 2,048). Dropping weak picks only
+when they would come from NVMe is both faster and closer to the full model than plain top-4: top-3 reaches
+8.8--8.9\tps{} at KL 0.023, top-2 10.7--11.2\tps{} at KL 0.046.
+
+\paragraph{Where stock llama.cpp loses time.} At 824\ms{} per token it reads only 2.4\,GB/s from an array that
+delivers $\sim$22\,GB/s with O\_DIRECT, with 30 cores busy. 58\% of CPU time sits in one kernel spinlock: the
+page-cache lock taken when memory-map readahead inserts pages of the single 852\,GB file (plus 9.5\% direct reclaim).
+More copy threads make it worse (69--79\% in the same lock). With the same GPU cache, reading misses with O\_DIRECT
+into pinned buffers instead of copying from the memory map cuts decode from 598 to 259\ms{} per token (2.3$\times$;
+1.28 to 3.22\tps), and O\_DIRECT prefill cuts the 2K TTFT from 157 to 50.6\,s with the RAM tier on. At the best
+lossless setting, 84--99\ms{} of the 166\ms{} per token go to fetching and uploading misses (1.72\,GB per token from
+NVMe); the rest is GPU-side work over 61 sequential layers. Disabling CUDA graphs changes nothing measurable (5.09 vs
+5.10\tps).
+
+\paragraph{What did not work.}
+\begin{itemize}
+  \item \textbf{Speculative decoding} with the model's own DSpark draft (3 draft tokens): $-$40\% at the same
+    placement (0.42--0.51 vs 0.77--0.84\tps, 2 prompts). Verifying 4 tokens reads the union of their experts from
+    NVMe (our explanation, not measured). The consumer PC showed the same (Table~\ref{tab:pc}).
+  \item \textbf{Next-layer prefetch:} applying the next layer's router to this layer's input predicts 51.5\% of its
+    GPU misses and lifts the RAM hit rate to 50.5\%, but the extra GPU--CPU split and sync per layer and the wasted
+    reads (59k issued for $\sim$21k useful) make it a net loss: 4.22 vs 4.98\tps{} ($-$15\%).
+  \item \textbf{Renormalising} after a top-4 cut: KL 0.574 against 0.133 without (4.3$\times$), as in F1.
+  \item \textbf{Union-aware routing helps less than on Qwen:} union / plain KL 0.82 at top-4 and 0.75 at top-3,
+    against 0.60--0.65 on Qwen3-30B. With 16.5 distinct experts per 4-token window (of 24 picks) there is less overlap
+    to reuse.
+  \item \textbf{A static hot set:} the trace's most frequent experts, as many as the GPU cache holds, would cover
+    $\sim$35\% of held-out picks, against a 76--84\% hit rate for llama.cpp's dynamic per-expert cache. Not built.
+  \item \textbf{llama.cpp's per-expert cache with the CPU computing misses} from the memory map is slower than the
+    plain layer split (0.68--0.85 vs 0.88--0.90\tps, 2 prompts); it pays only when misses are uploaded to the GPU.
+\end{itemize}
+
+\paragraph{Comparison with published results} (Table~\ref{tab:dsv4cmp}). With every expert computed, HeteroFlash's
+tiering (5.1--6.0\tps) is slower than the best published single-GPU runs, which use lossy requantizations: 8.4\tps{}
+(4-bit), $\sim$10\tps{} (3-bit) and up to $\sim$19\tps{} with that run's own draft model. Its 8.8\tps{} point at KL
+0.023 (and 10.7--11.2\tps{} at KL 0.046) is in the range of the runs without a draft model, on about a quarter to a
+third of their RAM (256\,GB against 768\,GB to about 1\,TB), but with two GPUs instead of one. Its prefill is slower at
+long prompts: 105.6\,s for 8K tokens against 45.9\,s reported with 8,192-token batches.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{DeepSeek-V4-Pro: this work against published results. Measurement methods differ$^a$, so this is not a
+controlled comparison.}
+\label{tab:dsv4cmp}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{1.55cm} L >{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{1.05cm}}
+\toprule
+setup & GPUs (VRAM) & RAM & runtime, weights & decode tok/s & TTFT & source & cost$^d$ \\
+\midrule
+\textbf{This work}, best lossless$^e$ & 2 (192\,GB) & 256\,GB (246\,GiB usable) & llama.cpp + patches; official weights, experts bit-exact (lossless) & 5.1--5.3; 6.0 long answer & 49.5\,s at 2K, 105.6\,s at 8K (measured) & Table~\ref{tab:dsv4} & \$25--30k \\
+\textbf{This work}, NVMe-miss-only top-3 / top-2 & same & same & same; KL 0.023 / 0.046 & 8.8 / 10.7--11.2 & 48.8 / 48.7\,s at 2K (measured) & Table~\ref{tab:dsv4} & same \\
+1 RTX PRO 6000 Max-Q + 32-core EPYC 9374F (12-channel DDR5) & 1 (96\,GB) & not stated; $\geq$858\,GiB model, experts on CPU$^c$ & llama.cpp; Q4\_K\_M requantization (lossy) & 8.4 at 2K depth & $\approx$60\,s at 2K (derived from 33.6\tps{} prefill, 128-token batches) & issue comment~\citep{dsv4lccissue} & \$25--37k \\
+same rig, 8,192-token batches & 1 (96\,GB) & as above & llama.cpp; quantization not stated & 5.9 at 8K depth & 45.9\,s at 8K (reported prefill time) & pull-request comment~\citep{dsv4lccpr} & \$25--37k \\
+1 RTX PRO 6000 + 2 EPYC 9355 & 1 (96\,GB) & 768\,GB & ik\_llama.cpp; IQ3\_XXS (lossy) & $\sim$10 & not reported & model card, self-reported~\citep{dsv4dspark} & \$25--37k \\
+same rig + its DSpark draft model & 1 (96\,GB) & 768\,GB & ik\_llama.cpp; IQ3\_XXS (lossy) + IQ3\_XXS draft & up to $\sim$19 & not reported & same~\citep{dsv4dspark} & \$25--37k \\
+10 RTX PRO 6000, tensor parallel 10 & 10 (960\,GB) & -- & not stated & $\sim$109, quality concerns flagged & not reported & summary$^b$ \citep{rtx6k0606} & \$105--115k \\
+16 RTX PRO 6000 & 16 (1,536\,GB) & -- & vLLM; official weights (FP8 blocks), MTP & $\sim$150 & prefill $\sim$6,100\tps & summary$^b$ \citep{rtx6k0605}; config.~\citep{rtx6ktp16} & \$170--190k \\
+8 RTX PRO 6000 & 8 (768\,GB) & -- & official weights (865--893\,GB) do not fit in VRAM (our inference) & no published number & -- & -- & -- \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\raggedright\footnotesize $^a$ Ours: llama.cpp server, 48-token greedy answers, mean of 8 prompts, TTFT measured end to
+end for the stated prompt length. Published: benchmark-tool decode of 32 tokens at the stated context depth, or as
+reported. $^b$ Unverified: a secondhand daily summary of chat-server posts; the numbers are not in the linked
+configuration page and were not reproduced. $^c$ RAM size not stated; inferred from the reported 858.33\,GiB model
+with all experts on the CPU. $^d$ Rough hardware cost, our estimate, GPUs at about \$8--9k each. We found no published
+DeepSeek-V4-Pro numbers for KTransformers, whose DeepSeek-V4 support covers V4-Flash with experts held in RAM. RAM
+ratios: 256\,GB against at least 922\,GB (858\,GiB) is 28\% or less, against 768\,GB 33\%. $^e$ Lossless here: all picks
+computed, KL 0 against stock llama.cpp on the same repacked file and memory layout (non-expert weights Q8\_0 from the
+released FP8; two memory layouts differ by KL 0.077 from arithmetic order).\par}
+\end{table}
+
+
 \section{Findings and negative results}
 \label{sec:findings}
 Each finding is labelled. \emph{Likely new} means we did not find it stated in the prior work we checked; it is not a
@@ -1181,7 +1325,9 @@ Mean stand-in on Qwen3-30B-A3B & did not transfer: neutral to worse (also in lla
     on Qwen3.6-35B; no math or knowledge benchmark on GLM yet. The agent-suite scores of the early audit are for
     config B.
   \item \textbf{Speed is batch 1, greedy,} on one hardware pair and one link type (TCP over 10GBASE-T); only the
-    expert-budget levers are repeated on a consumer PC, on two models. The multi-user
+    expert-budget levers are repeated on a consumer PC, on two models. The DeepSeek-V4-Pro study
+    (Section~\ref{sec:res-dsv4}) runs on the workstation alone, its KL is against an all-picks run of the same build
+    (not against full-precision weights), and it has no task scores. The multi-user
     split (Section~\ref{sec:res-multi}) is set by hand per user count.
   \item \textbf{Unexplained:} the KV-size difference between boots (F8), and a race between the hook's 30-second
     stats-dump thread and CUDA-graph capture that failed one boot.
@@ -1206,7 +1352,9 @@ pace: small kernels on the critical path bought about 7\%, and spare workstation
 another 7.6--8.2\%, and a second, preemptible network lane for them 2.8\% more, while delaying more of them swamps
 the workstation. The system is not lossless and not yet at the
 two-GPU server's 151\tps; math and knowledge scores on GLM itself, and time to first token on long prompts, are the
-next measurements.
+next measurements. The expert tiering also carries over to DeepSeek-V4-Pro (1.6T) on two workstation GPUs, RAM and
+NVMe: 5.1--6.0\tps{} with every expert computed, or 8.8\tps{} at KL 0.023, in the range of the best published
+single-GPU results for that model, which use lossy 3--4-bit requantizations and three to four times the RAM.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
@@ -1244,6 +1392,7 @@ GPU kernel work, late weak picks, second lane, control-bar points (Secs.~\ref{se
 Union on other models (Sec.~\ref{sec:res-union}) & \fpath{results/2026-11-19-union-large/} \\
 Multi-stream (Sec.~\ref{sec:res-multi}) & \fpath{results/2026-11-21-multistream/} \\
 Consumer PC (Table~\ref{tab:pc}) & not yet in this repository \\
+DeepSeek-V4-Pro (Sec.~\ref{sec:res-dsv4}) & not yet in this repository \\
 F1 & \fpath{results/2026-11-17-frontier/q_fq1_k4rn_vs_q8_bal.json}, \fpath{q_fq1_k4_vs_q8_bal.json}; \fpath{results/2026-11-07-g2-topk-decomposition/README.md}; \fpath{CURRENT_STATUS.md} (M2 round 3) \\
 F2 & \fpath{results/2026-11-17-frontier/gpuonly/r17_drop_tau0.04_drop_stats.json} \\
 F3, F7 & \fpath{results/2026-11-17-frontier/f1_frontier_speed.json} (\texttt{k4\_kdaoff}; \texttt{base} vs \texttt{kdaoff}), \fpath{results/2026-11-17-dualrt/README.md} (section 3) \\

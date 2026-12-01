@@ -29,6 +29,11 @@ For comparison, the usual way to fit this model on one Spark (2-bit weights) run
 more drift (KL 0.239). The fast setting is 60% faster than that and drifts 2.4x less; the accurate setting is 7% faster
 and drifts 6.7x less. A middle setting reaches KL 0.073 (3.3x less drift) at 38.9 tokens/s.
 
+With two RTX PRO 6000 GPUs, 256 GB of RAM (246 GiB usable) and an NVMe drive, DeepSeek-V4-Pro (1.6T parameters) runs
+5-6 tok/s with every expert computed, or 8.8 tok/s at KL 0.023: in the range of the best published one-GPU results,
+which use lossy 3-4-bit requants and 768 GB to ~1 TB of RAM (about a quarter to a third of the RAM, but two GPUs instead
+of one; one of them reaches up to 19 tok/s with its own draft model). Full comparison: [technical report](paper/heteroflash.pdf), section 6.13.
+
 ![Speed vs quality: HeteroFlash frontier against the standard 2-bit build](docs/frontier.svg)
 
 Hover descriptions: open the chart directly ([frontier.svg](https://raw.githubusercontent.com/whitebadlabs/HeteroFlash/main/docs/frontier.svg)).
@@ -146,6 +151,8 @@ the workstation (69 ms per step), then a separate network lane for those late pi
 | *Consumer PC:* Qwen3-30B-A3B, per-expert GPU cache + top-4, not renormalised | 70.6 | 0.147 | 89.0% | – | – |
 | *Consumer PC:* gpt-oss-120b, stock llama.cpp | 1.78 | 0 (reference) | 100% | – | – |
 | *Consumer PC:* gpt-oss-120b, top-2, not renormalised | 3.73 | 0.947 | 45.2% | – | – |
+| *Workstation, 2 GPUs + RAM + NVMe:* DeepSeek-V4-Pro, tiering, lossless | 5.1-5.3 (6.0 on a long answer) | 0 | 100% | – | – |
+| *Workstation, 2 GPUs + RAM + NVMe:* DeepSeek-V4-Pro, + top-3 only on SSD misses | 8.8 | 0.023 | 96.5% | – | – |
 
 - Speed: median of interleaved rounds on the same server boot; single user, batch 1, speculative decoding.
 - Quality: 42K tokens across 7 domains, KL against a Q8 copy of the official BF16 weights. The all-experts baseline
@@ -161,6 +168,9 @@ the workstation (69 ms per step), then a separate network lane for those late pi
   patch (top-K without renormalising, union-aware routing, mean stand-in); 8,192 tokens of the same evaluation text.
   Qwen KL is against its BF16 weights (the 4-bit build alone costs 0.035); gpt-oss KL is against its own unmodified
   output and is inflated on raw text, so compare its rows only with each other. Result files are not yet in this repository.
+- DeepSeek-V4-Pro rows: two RTX PRO 6000 Max-Q GPUs, 256 GB of RAM (246 GiB usable), NVMe RAID 0; llama.cpp with
+  switchable patches; official weights with the FP4 experts bit-exact (FP8 non-expert weights as Q8_0). KL is against
+  stock llama.cpp with all six picks on the same file and memory layout, not against full-precision weights. Stock llama.cpp: 1.10 tok/s. Details: technical report, section 6.13.
 
 ## What worked and what didn't
 
@@ -181,7 +191,7 @@ Quality is KL divergence to a Q8 copy of the official BF16 weights (lower is bet
 | Per-batch copies of hot experts ([MegaFlux](https://arxiv.org/abs/2610.00671), 2026) | Duplicates busy experts on several GPUs to restore balance | ⚠️ works only with current-batch routing (simulated) | with the current batch's routing it restores balance, as MegaFlux does; planners that only see past batches missed the balance limit in every cell |
 | Per-request hot set ([Patterns behind Chaos](https://arxiv.org/abs/2510.05497)) | Uses the prompt's routing to choose which experts the GPU holds for that request | ⚠️ marginal here | GPU coverage 54.6% → 67-69%, modeled speed +0-2% (the GPU already holds more needed experts than it has time to compute) |
 | Moving more experts to the workstation (balance-rule sweep, this project) | Shifts the balance rule so the half-idle workstation CPU takes a larger share of each step's experts | ❌ slower | GPU share 50%: 77 ms per step; 40%: 81; 30%: 84; 20%: 89. Today's split is best. A smaller KV reserve with a larger 132-expert GPU pool: no gain either |
-| Next-layer weight prefetch (MoE-Infinity style; simulated on 5 models) | Predicts the next layer's experts and streams their weights to the GPU ahead of time, instead of computing misses on the CPU | ❌ failed (simulated) | Cuts misses only 3-34%; for one user over a PCIe-class link the stall gets worse, because wrong guesses also cost transfer time. Consumer PC: prefetching picked experts from the SSD, no gain (1.52 vs 1.48 tok/s) |
+| Next-layer weight prefetch (MoE-Infinity style; simulated on 5 models) | Predicts the next layer's experts and streams their weights to the GPU ahead of time, instead of computing misses on the CPU | ❌ failed (simulated) | Cuts misses only 3-34%; for one user over a PCIe-class link the stall gets worse, because wrong guesses also cost transfer time. Consumer PC: prefetching picked experts from the SSD, no gain (1.52 vs 1.48 tok/s). DeepSeek-V4-Pro: predicting the next layer's experts and reading them into RAM ahead, −15% |
 | Split retuned for several users (this project) | With more than one stream, sends a larger share of experts to the workstation, which handles big batches better than the Spark's expert kernel | ✅ worked | 4 users, top-4: 28.2 → 50.5 tok/s total; 2 users: 39.6 → 47.6 |
 | **2. How many bits each weight needs** | | | |
 | 4-bit attention ([NVFP4](https://github.com/NVIDIA/TensorRT-Model-Optimizer), NVIDIA; converter: this project) | Stores the attention weights in 4 bits instead of 8, so each step reads fewer bytes | ✅ worked | 27.3 → 29.6 tok/s, KL +0.014 |
@@ -191,9 +201,9 @@ Quality is KL divergence to a Q8 copy of the official BF16 weights (lower is bet
 | FP8 weights + custom GEMV for the DSA attention absorb step (this project) | Stores the kv_b weights of the 11 DSA attention layers in 8 bits (MXFP8) instead of BF16 and runs them with a kernel written for 1-4 tokens | ✅ worked | ~2.1 ms per step faster, KL +0.0006 |
 | EXL3 3.5-bit GPU experts, Q4_K kept on the workstation ("two weight sets"; [exllamav3](https://github.com/turboderp-org/exllamav3) kernels ported to the Spark) | Smaller, faster copies of the GPU-resident experts | ⚠️ works, too small a gain | GPU expert time −40%, but only +3.8% overall because each step waits on the workstation; KL +0.006 |
 | **3. Which expert work is worth doing** | | | |
-| Rank rule, top-7 of 8 ([K3.1 sensitivity study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)) | Each token picks 8 experts; the weakest one contributes least, so it is skipped | ✅ worked | 24.7 → 26.4 tok/s, KL 0.027 → 0.038. Consumer PC: the biggest lever there (Qwen3-30B top-4 +60-92% on the same split, gpt-oss-120b top-2 +109%); not renormalising gives 1.2-3.3x lower KL on Qwen, a tie on gpt-oss |
+| Rank rule, top-7 of 8 ([K3.1 sensitivity study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)) | Each token picks 8 experts; the weakest one contributes least, so it is skipped | ✅ worked | 24.7 → 26.4 tok/s, KL 0.027 → 0.038. Consumer PC: the biggest lever there (Qwen3-30B top-4 +60-92% on the same split, gpt-oss-120b top-2 +109%); not renormalising gives 1.2-3.3x lower KL on Qwen, a tie on gpt-oss. DeepSeek-V4-Pro: dropping weak picks only when they would be read from the SSD gives 8.8 tok/s at KL 0.023, faster and closer than plain top-4 (7.8 tok/s, KL 0.071) |
 | Window-level expert reuse ([Lynx](https://arxiv.org/abs/2411.08982), Gupta et al., 2024) + mean-output stand-in ([K3.1 study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)), top-5 | Speculative decoding checks 4 tokens at once; a skipped pick is kept anyway if its expert is already being read for another token in the window (free). Picks that are still skipped are replaced by that expert's average output instead of nothing | ✅ worked | 31.3 → **36.2 tok/s at KL 0.065** (reuse alone: 33.2 tok/s at 0.083) |
-| Window-level expert reuse on 6 models ([Lynx](https://arxiv.org/abs/2411.08982), applied to single-user speculative windows) | The same reuse rule, tested on Qwen, GLM and gpt-oss models | ✅ worked | 13-39% less quality loss at the same expert reads; GSM8K at top-2 (Qwen3.6-35B): 91.1% → 93.9%. Plain top-3 matches reuse at top-2, so the gain is fewer expert reads, not accuracy per expert computed. Consumer PC (llama.cpp): 35-40% less loss on Qwen3-30B (union / plain 0.60-0.65, vs the 4-bit model), 22% on gpt-oss-120b, same reads |
+| Window-level expert reuse on 6 models ([Lynx](https://arxiv.org/abs/2411.08982), applied to single-user speculative windows) | The same reuse rule, tested on Qwen, GLM and gpt-oss models | ✅ worked | 13-39% less quality loss at the same expert reads; GSM8K at top-2 (Qwen3.6-35B): 91.1% → 93.9%. Plain top-3 matches reuse at top-2, so the gain is fewer expert reads, not accuracy per expert computed. Consumer PC (llama.cpp): 35-40% less loss on Qwen3-30B (union / plain 0.60-0.65, vs the 4-bit model), 22% on gpt-oss-120b, same reads. DeepSeek-V4-Pro: only 18-25% (0.75-0.82) |
 | Mean-output stand-in on Qwen3-30B ([K3.1 study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)) | The average-output replacement on a different model | ❌ did not transfer | neutral to worse, also in llama.cpp; [why](#why-the-mean-output-stand-in-does-not-transfer-to-qwen). gpt-oss-120b (consumer PC): mixed, KL 0.947 → 0.875 but top-1 45.2% → 38.3% at top-2 |
 | Co-selection-guided substitution (this project) | Replaces a skipped expert with its usual partner expert | ❌ failed | worse than reuse alone and than random controls |
 | 2-bit fallback tier (this project) | Computes weak picks from 2-bit copies on the Spark GPU instead of the average output | ⚠️ quality yes, speed no | Full-eval KL 0.066 → 0.053 (every domain better), but 11-17% slower: the Spark GPU has no spare time once the workstation wait is gone |
@@ -209,8 +219,8 @@ Quality is KL divergence to a Q8 copy of the official BF16 weights (lower is bet
 | Separate CPU cores for late work (this project) | Gives late picks their own share of the workstation's cores instead of pausing them | ❌ slower (benchmark) | Main requests 26% slower on 24 of 32 cores, and late requests too slow to finish within one layer; sharing hyper-threads slows main requests 50% |
 | Longer drafts, MTP-4 ([speculative decoding](https://arxiv.org/abs/2211.17192), Leviathan et al., 2023) | Guesses 4 tokens ahead per step instead of 3 | ❌ no gain | 2.98 vs 2.92 tokens committed per step, but 95 vs 73 ms per step: ~31 vs 40.3 tok/s. Shorter MTP-2 vs MTP-3: 41.0 vs 40.3 tok/s, a tie (within 2%) |
 | Smaller draft vocabulary ([FR-Spec](https://arxiv.org/abs/2502.14856)) | The draft head scores only the ~20K most frequent tokens instead of the full vocabulary | ❌ slower | −4 ms per step, but accepted tokens drop from 2.84 to 2.40 per step: about −10% tok/s |
-| Speculative decoding on the consumer PC (0.6B draft for Qwen3-30B, EAGLE3 for gpt-oss-120b) | The same guess-and-check as MTP on the Spark | ❌ slower there | −15 to −28%: checking several tokens reads the union of their experts over a slow bus |
-| Larger prefill batches when experts stream from the SSD (consumer PC, gpt-oss-120b) | 2,048-token instead of 512-token prefill batches, so the experts are read fewer times | ✅ worked | 2K-prompt time to first token 182 → 58 s (3.2x) |
+| Speculative decoding on the consumer PC (0.6B draft for Qwen3-30B, EAGLE3 for gpt-oss-120b) | The same guess-and-check as MTP on the Spark | ❌ slower there | −15 to −28%: checking several tokens reads the union of their experts over a slow bus. DeepSeek-V4-Pro with its DSpark draft model: −40% (2 prompts) |
+| Larger prefill batches when experts stream from the SSD (consumer PC, gpt-oss-120b) | 2,048-token instead of 512-token prefill batches, so the experts are read fewer times | ✅ worked | 2K-prompt time to first token 182 → 58 s (3.2x). DeepSeek-V4-Pro: stock llama.cpp is bound by the kernel page-cache lock on its one memory-mapped model file (58% of CPU in a spinlock), not the SSD; reading experts with O_DIRECT instead cuts decode 598 → 259 ms per token and 2K TTFT 157 → 51 s |
 
 **Net:** 6.5 tok/s (first deployment) → 44.1 tok/s at KL 0.0996 (fast), 38.9 tok/s at KL 0.073 (top-4 + 2 late), or
 29.4 tok/s at KL 0.036 (accurate, better than the two-GPU server's 0.042). The usual 2-bit single-Spark build runs
@@ -327,7 +337,7 @@ The full technical write-up is a LaTeX technical report: [paper/heteroflash.pdf]
 [paper/heteroflash.tex](paper/heteroflash.tex)). It covers the problem and hardware, the system design (expert
 placement and the in-graph mailbox exchange), the methods with their formulas (balance rule, top-k truncation,
 union-aware routing, mean-output stand-in, late weak picks and their network lane, quality metrics and bars), the evaluation protocol, every
-measurement with its source file, twelve labelled findings including the negative results, limitations, and how to
+measurement with its source file, a DeepSeek-V4-Pro study with a comparison against published results, twelve labelled findings including the negative results, limitations, and how to
 reproduce the results.
 
 ## References
