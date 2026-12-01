@@ -1,0 +1,189 @@
+02:03:12Z started gf1 (agree)
+02:13:58Z healthy; mem used 111 GiB
+(EngineCore pid=271) [hf-drt] gpuopt post-load (Glm5NextForConditionalGeneration): kvb 11 MLA layers, eh 0, nvg 68 KDA projections; cuda free 2.7 GB; GO=['eh', 'kvb', 'nvg'] RW={'kvb': 2, 'eh': 4, 'nvq': 2, 'nvo': 4}
+(EngineCore pid=271) [hf-drt] fault hooks installed on 11 MLA attention modules
+[hf-drt] late lane connected (port 47202), on 1
+(EngineCore pid=271) [hf-drt] after resident load: cuda free 2.8 / 130.7 GB
+resident pool live; cuda free 82.8 / 130.7 GB
+02:14:02Z tier load: trunc loaded 12049 experts (0 pool rows) 21.5 GB, 47 without fit in 18 s; cuda free 59.6 / 130.7 GB
+02:14:25Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 59.5 / 130.7 GB
+fault set: none 0.0
+02:14:42Z pass ref: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [none] set s14 (fault set: none 0.0)
+02:26:01Z ref logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.07608842145014792, "kld64_mean": 0.07294646444628003, "kld64_rel_err": 0.041293497012899125, "kld256_rel_err": 0.01461832517590079, "kld1024_rel_err": -0.0008304535752215342, "dnll_mean": 0.029970061033964157, "same_top": 0.9103477167993297, "kld_p99": 0.8885548514127644, "frac_kl_gt1": 0.007750314201927106, "conf_flip": 0.004424778761061954, "md5_kld_dnll_same": "d6618fee29a550320fb44ce9518c1247"}
+02:26:52Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 42.4 / 130.7 GB
+fault set: none 0.0
+02:27:05Z pass lb_clean: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [none] set lb2 (fault set: none 0.0)
+02:40:26Z lb_clean logits files: 2
+{"mode": "direct", "rows": 16382, "kld_mean": 0.0, "kld64_mean": 0.0, "kld64_rel_err": 0.0, "kld256_rel_err": 0.0, "kld1024_rel_err": 0.0, "dnll_mean": 0.0, "same_top": 1.0, "kld_p99": 0.0, "frac_kl_gt1": 0.0, "conf_flip": 0.0, "md5_kld_dnll_same": "8089cc8834bc63a7bfa4ea11a45abadd"}
+02:41:34Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 34.3 / 130.7 GB
+fault set: scale 0.01
+02:41:51Z pass f_scale_0.01: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [scale 0.01] set s14 (fault set: scale 0.01)
+02:52:58Z f_scale_0.01 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.07484083354377044, "kld64_mean": 0.07174455286387772, "kld64_rel_err": 0.04137154188805056, "kld256_rel_err": 0.014670180453152278, "kld1024_rel_err": -0.0009158223464082038, "dnll_mean": 0.030286988243460655, "same_top": 0.9086021505376344, "kld_p99": 0.8439167535304984, "frac_kl_gt1": 0.007052087697248988, "conf_flip": 0.00468505986465384, "md5_kld_dnll_same": "1ef7b9c1c22ebe3ec01ca4bc991b3457"}
+02:53:40Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.6 / 130.7 GB
+fault set: scale 0.05
+02:53:53Z pass f_scale_0.05: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [scale 0.05] set s14 (fault set: scale 0.05)
+03:04:59Z f_scale_0.05 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.07806516284061742, "kld64_mean": 0.07495807909846323, "kld64_rel_err": 0.03980115622762221, "kld256_rel_err": 0.014157300458113342, "kld1024_rel_err": -0.0008966030524146805, "dnll_mean": 0.03723197057843208, "same_top": 0.908043569333892, "kld_p99": 0.9199366039037637, "frac_kl_gt1": 0.008169250104733976, "conf_flip": 0.004815200416449783, "md5_kld_dnll_same": "551fecdc86458add52d11a82513d094f"}
+03:05:42Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 39.1 / 130.7 GB
+fault set: scale 0.2
+03:05:54Z pass f_scale_0.2: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [scale 0.2] set s14 (fault set: scale 0.2)
+03:17:03Z f_scale_0.2 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.1080883236811613, "kld64_mean": 0.10404714523240198, "kld64_rel_err": 0.037387742830390945, "kld256_rel_err": 0.013699827295064804, "kld1024_rel_err": 0.0007061460167133768, "dnll_mean": 0.06593701988458633, "same_top": 0.8958944281524927, "kld_p99": 1.3216177225112895, "frac_kl_gt1": 0.014872224549643905, "conf_flip": 0.00937011972930768, "md5_kld_dnll_same": "5c5974f8f2e9da963a92a04fa5a81e96"}
+03:17:46Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.6 / 130.7 GB
+fault set: drop 1.0
+03:17:59Z pass f_drop_1: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [drop 1] set s14 (fault set: drop 1.0)
+03:29:12Z f_drop_1 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.0810387333939331, "kld64_mean": 0.07766949285752518, "kld64_rel_err": 0.041575681100911054, "kld256_rel_err": 0.014921186411737434, "kld1024_rel_err": -0.00012049746945374924, "dnll_mean": 0.03513126075267792, "same_top": 0.9056695992179863, "kld_p99": 0.8889184021949691, "frac_kl_gt1": 0.008378718056137411, "conf_flip": 0.005075481520041669, "md5_kld_dnll_same": "a29da58dd989dfbfd077cdf469a2adbc"}
+03:29:55Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.6 / 130.7 GB
+fault set: drop 8.0
+03:30:11Z pass f_drop_8: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [drop 8] set s14 (fault set: drop 8.0)
+03:41:12Z f_drop_8 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.2155669092307388, "kld64_mean": 0.20823107024692245, "kld64_rel_err": 0.034030450267133534, "kld256_rel_err": 0.012986646103901359, "kld1024_rel_err": 0.002887132353478079, "dnll_mean": 0.16087022423744202, "same_top": 0.8469487501745566, "kld_p99": 2.3766238188743434, "frac_kl_gt1": 0.048666387376064796, "conf_flip": 0.031233732431025563, "md5_kld_dnll_same": "1849d96285a54ebe6c197eb6ed03bc8a"}
+03:41:54Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.6 / 130.7 GB
+fault set: drop 42.0
+03:42:07Z pass f_drop_42: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [drop 42] set s14 (fault set: drop 42.0)
+03:53:44Z f_drop_42 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 1.3207250611920722, "kld64_mean": 1.2994722852709333, "kld64_rel_err": 0.01609174880194703, "kld256_rel_err": 0.006225362782930667, "kld1024_rel_err": 0.002393762608425629, "dnll_mean": 1.2411576509475708, "same_top": 0.5972629521016618, "kld_p99": 7.655390238761899, "frac_kl_gt1": 0.42249685798072895, "conf_flip": 0.2274856845393024, "md5_kld_dnll_same": "84ad9d42000c857e1b19cfc7a3fe676c"}
+03:54:26Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.6 / 130.7 GB
+fault set: router 0.02
+03:54:39Z pass f_router_0.02: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [router 0.02] set s14 (fault set: router 0.02)
+04:05:38Z f_router_0.02 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.07563211235099758, "kld64_mean": 0.07251278162694755, "kld64_rel_err": 0.04124346956718165, "kld256_rel_err": 0.014563020648789895, "kld1024_rel_err": -0.0009110408724845449, "dnll_mean": 0.031378597021102905, "same_top": 0.9094400223432482, "kld_p99": 0.8365036380290924, "frac_kl_gt1": 0.007401200949588046, "conf_flip": 0.004424778761061954, "md5_kld_dnll_same": "1771b126927d7d582623e3c8bcb8cea1"}
+04:06:20Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.5 / 130.7 GB
+fault set: router 0.1
+04:06:33Z pass f_router_0.1: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [router 0.1] set s14 (fault set: router 0.1)
+04:17:34Z f_router_0.1 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.0769506087759379, "kld64_mean": 0.07373517621079843, "kld64_rel_err": 0.041785667667712044, "kld256_rel_err": 0.014840874653487152, "kld1024_rel_err": -0.000651136891002053, "dnll_mean": 0.030975399538874626, "same_top": 0.9091607317413769, "kld_p99": 0.8912377548217769, "frac_kl_gt1": 0.007959782153330541, "conf_flip": 0.0037740760020822384, "md5_kld_dnll_same": "4ea1ea8e757200faa404b7b9e207acb3"}
+04:18:17Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.5 / 130.7 GB
+fault set: router 0.5
+04:18:33Z pass f_router_0.5: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [router 0.5] set s14 (fault set: router 0.5)
+04:29:53Z f_router_0.5 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.16320231157880974, "kld64_mean": 0.15705369199019736, "kld64_rel_err": 0.03767483149675384, "kld256_rel_err": 0.0142098532976005, "kld1024_rel_err": 0.0026080891110040905, "dnll_mean": 0.11551390588283539, "same_top": 0.8688730624214496, "kld_p99": 1.9033662080764753, "frac_kl_gt1": 0.030093562351626867, "conf_flip": 0.016527850078084327, "md5_kld_dnll_same": "a7d3f96138e8a8f679ee4e962b06f53b"}
+04:30:35Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.5 / 130.7 GB
+fault set: pos 1.0
+04:30:48Z pass f_pos_1: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [pos 1] set s14 (fault set: pos 1.0)
+04:44:33Z f_pos_1 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.4464972426938236, "kld64_mean": 0.43205261776560894, "kld64_rel_err": 0.032350983493351144, "kld256_rel_err": 0.010862770027633906, "kld1024_rel_err": 0.0022900837440446823, "dnll_mean": -0.42791593074798584, "same_top": 0.8001675743611227, "kld_p99": 4.147853536605793, "frac_kl_gt1": 0.1455104035749197, "conf_flip": 0.014185320145757463, "md5_kld_dnll_same": "aa9dfaa4044d4fe4b9abe6efde7ff4d2"}
+04:45:15Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.5 / 130.7 GB
+fault set: pos 16.0
+04:45:28Z pass f_pos_16: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [pos 16] set s14 (fault set: pos 16.0)
+04:58:39Z f_pos_16 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.6636315911415052, "kld64_mean": 0.6454279600949351, "kld64_rel_err": 0.02743032623757139, "kld256_rel_err": 0.008883196736313674, "kld1024_rel_err": 0.0018023289132510264, "dnll_mean": -0.5035815238952637, "same_top": 0.7783130847646976, "kld_p99": 5.90406235694885, "frac_kl_gt1": 0.20562770562770563, "conf_flip": 0.018479958355023474, "md5_kld_dnll_same": "7cd2ffb7fff9d60d7a216319b991fd75"}
+04:59:22Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.5 / 130.7 GB
+fault set: pos 256.0
+04:59:34Z pass f_pos_256: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [pos 256] set s14 (fault set: pos 256.0)
+05:12:42Z f_pos_256 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.6573564487487947, "kld64_mean": 0.6391323364406261, "kld64_rel_err": 0.027723333882030448, "kld256_rel_err": 0.008971524413154776, "kld1024_rel_err": 0.0018093542941580605, "dnll_mean": -0.5100764632225037, "same_top": 0.7771959223572127, "kld_p99": 5.711493782997131, "frac_kl_gt1": 0.20772238514174, "conf_flip": 0.018610098906819417, "md5_kld_dnll_same": "f37241408f985648813b1221bc7b6628"}
+05:13:24Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.6 / 130.7 GB
+fault set: mask 1.0
+05:13:41Z pass f_mask_1: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [mask 1] set s14 (fault set: mask 1.0)
+05:26:47Z f_mask_1 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.15360820496917169, "kld64_mean": 0.14683817270787763, "kld64_rel_err": 0.04407337656639344, "kld256_rel_err": 0.01666957372310626, "kld1024_rel_err": 0.0031404318359732667, "dnll_mean": 0.1088881865143776, "same_top": 0.8682446585672392, "kld_p99": 1.6451059520244564, "frac_kl_gt1": 0.02583438067309035, "conf_flip": 0.009109838625715794, "md5_kld_dnll_same": "3ff41667bd726b7b905960a6ab85f0ee"}
+05:27:29Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.4 / 130.7 GB
+fault set: mask 4.0
+05:27:42Z pass f_mask_4: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [mask 4] set s14 (fault set: mask 4.0)
+05:40:45Z f_mask_4 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.1824888847445334, "kld64_mean": 0.17477017105452372, "kld64_rel_err": 0.04229689770319502, "kld256_rel_err": 0.016138387643565393, "kld1024_rel_err": 0.00361640947645555, "dnll_mean": 0.13286219537258148, "same_top": 0.8555369361820975, "kld_p99": 2.016360597610462, "frac_kl_gt1": 0.03519061583577713, "conf_flip": 0.01496616345653301, "md5_kld_dnll_same": "696fe83bfbf965458845b8644e3a30c5"}
+05:41:28Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.4 / 130.7 GB
+fault set: mask 64.0
+05:41:41Z pass f_mask_64: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [mask 64] set s14 (fault set: mask 64.0)
+05:55:11Z f_mask_64 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.37227401809597854, "kld64_mean": 0.36201068263340436, "kld64_rel_err": 0.027569303694807205, "kld256_rel_err": 0.010714653629626442, "kld1024_rel_err": 0.003044095930654097, "dnll_mean": 0.3015515208244324, "same_top": 0.7929060187124704, "kld_p99": 3.8722970867156903, "frac_kl_gt1": 0.100893729925988, "conf_flip": 0.0654606975533576, "md5_kld_dnll_same": "d369645ee8990b22dfb2e647de5ebcb7"}
+05:55:53Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.4 / 130.7 GB
+fault set: kv 0.05
+05:56:06Z pass f_kv_0.05: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [kv 0.05] set s14 (fault set: kv 0.05)
+06:09:08Z f_kv_0.05 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.07507357258313309, "kld64_mean": 0.07194065725294244, "kld64_rel_err": 0.041731267374033695, "kld256_rel_err": 0.014764633361283462, "kld1024_rel_err": -0.0008945183795013665, "dnll_mean": 0.02769865281879902, "same_top": 0.9087417958385701, "kld_p99": 0.8603332901000932, "frac_kl_gt1": 0.007052087697248988, "conf_flip": 0.004554919312857897, "md5_kld_dnll_same": "ca43b29314f3ecc716d664c6af953155"}
+06:09:51Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.5 / 130.7 GB
+fault set: kv 0.2
+06:10:08Z pass f_kv_0.2: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [kv 0.2] set s14 (fault set: kv 0.2)
+06:23:48Z f_kv_0.2 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.07701831578512161, "kld64_mean": 0.073840971689148, "kld64_rel_err": 0.04125439596521813, "kld256_rel_err": 0.014680620361863187, "kld1024_rel_err": -0.000742131504696732, "dnll_mean": 0.030234193429350853, "same_top": 0.908043569333892, "kld_p99": 0.8348311829566952, "frac_kl_gt1": 0.006842619745845552, "conf_flip": 0.004424778761061954, "md5_kld_dnll_same": "8a530e7e27be011f1834383315bf4d27"}
+06:24:30Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.4 / 130.7 GB
+fault set: kv 1.0
+06:24:43Z pass f_kv_1.0: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [kv 1.0] set s14 (fault set: kv 1.0)
+06:38:14Z f_kv_1.0 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.15009421076375237, "kld64_mean": 0.14501505837937212, "kld64_rel_err": 0.033839762096985984, "kld256_rel_err": 0.01232312971684354, "kld1024_rel_err": 0.00166780193363193, "dnll_mean": 0.08915246278047562, "same_top": 0.8721547269934367, "kld_p99": 1.5848497259616783, "frac_kl_gt1": 0.023669878508588187, "conf_flip": 0.012623633524206146, "md5_kld_dnll_same": "7ceb032a9c07bd452819316f621baaaa"}
+06:38:57Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.4 / 130.7 GB
+fault set: num 5.0
+06:39:10Z pass f_num_5: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [num 5] set s14 (fault set: num 5.0)
+06:50:07Z f_num_5 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.0753787486817834, "kld64_mean": 0.07227404493243596, "kld64_rel_err": 0.041188051057389756, "kld256_rel_err": 0.014558735250857043, "kld1024_rel_err": -0.0009759157554783123, "dnll_mean": 0.02968854270875454, "same_top": 0.9088814411395056, "kld_p99": 0.8317099690437268, "frac_kl_gt1": 0.007331378299120235, "conf_flip": 0.00468505986465384, "md5_kld_dnll_same": "8d7b2d21d9c0feab8499fa5dfcb7b48a"}
+06:50:49Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.4 / 130.7 GB
+fault set: num 3.0
+06:51:01Z pass f_num_3: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [num 3] set s14 (fault set: num 3.0)
+07:01:55Z f_num_3 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.0749173748728075, "kld64_mean": 0.07181341153727663, "kld64_rel_err": 0.041431821934506986, "kld256_rel_err": 0.014735661347517453, "kld1024_rel_err": -0.0009188860144768246, "dnll_mean": 0.030302846804261208, "same_top": 0.9095796676441837, "kld_p99": 0.8446660107374189, "frac_kl_gt1": 0.0071917329981846115, "conf_flip": 0.00468505986465384, "md5_kld_dnll_same": "5381b47b74f9485d8a807a4da3684c3c"}
+07:02:38Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.4 / 130.7 GB
+fault set: num 1.0
+07:02:54Z pass f_num_1: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [num 1] set s14 (fault set: num 1.0)
+07:13:52Z f_num_1 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.0805829438136731, "kld64_mean": 0.0772619554024719, "kld64_rel_err": 0.041212051260873794, "kld256_rel_err": 0.014590743853736444, "kld1024_rel_err": -0.0006207111808811786, "dnll_mean": 0.035724565386772156, "same_top": 0.9075548107806173, "kld_p99": 0.9244518190622327, "frac_kl_gt1": 0.008378718056137411, "conf_flip": 0.004554919312857897, "md5_kld_dnll_same": "56725a2b087599626c966d38f1efbe12"}
+07:14:34Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.4 / 130.7 GB
+fault set: none 0.0
+07:14:47Z pass f_tok1: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [none] set s14_tok1 (fault set: none 0.0)
+07:25:57Z f_tok1 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.09310398104876234, "kld64_mean": 0.08925325876494149, "kld64_rel_err": 0.04135937304124596, "kld256_rel_err": 0.015576092292404952, "kld1024_rel_err": 0.0009987073229410805, "dnll_mean": -0.0025121476501226425, "same_top": 0.8993855606758833, "kld_p99": 1.0332468998432152, "frac_kl_gt1": 0.010613042871107387, "conf_flip": 0.004815200416449783, "md5_kld_dnll_same": "0cfff68c153c44ae5db0cdeba981c97b"}
+07:26:40Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.2 / 130.7 GB
+fault set: none 0.0
+07:26:53Z pass f_tok2: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [none] set s14_tok2 (fault set: none 0.0)
+07:38:05Z f_tok2 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.17048160723802264, "kld64_mean": 0.16419028049788256, "kld64_rel_err": 0.03690325802334948, "kld256_rel_err": 0.01406198444400739, "kld1024_rel_err": 0.0031084085894811705, "dnll_mean": 0.12021538615226746, "same_top": 0.8701996927803379, "kld_p99": 2.1025011110305574, "frac_kl_gt1": 0.029674626448819998, "conf_flip": 0.016527850078084327, "md5_kld_dnll_same": "d3df1c7705d92a83883f54a9fdebfd37"}
+07:38:49Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.3 / 130.7 GB
+fault set: none 0.0
+07:39:01Z pass f_tok3: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [none] set s14_tok3 (fault set: none 0.0)
+07:49:58Z f_tok3 logits files: 14
+{"mode": "ref", "rows": 14322, "kld_mean": 0.14869633767795512, "kld64_mean": 0.1420022957287543, "kld64_rel_err": 0.04501820323038954, "kld256_rel_err": 0.0187127960333057, "kld1024_rel_err": 0.00621523175898411, "dnll_mean": 0.08878708630800247, "same_top": 0.8795559279430247, "kld_p99": 1.4567587518692016, "frac_kl_gt1": 0.02185448959642508, "conf_flip": 0.00897969807391985, "md5_kld_dnll_same": "5e4d6a403adb28bc1c7b9ca04c7048f3"}
+07:50:39Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 38.4 / 130.7 GB
+fault set: pos 1.0
+07:50:56Z pass lb_pos_1: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [pos 1] set lb2 (fault set: pos 1.0)
+08:06:30Z lb_pos_1 logits files: 2
+{"mode": "direct", "rows": 16382, "kld_mean": 1.0863484045965266, "kld64_mean": 1.0007999132242509, "kld64_rel_err": 0.07874866940505032, "kld256_rel_err": 0.039257521531621965, "kld1024_rel_err": 0.015457948807445847, "dnll_mean": -0.9199315905570984, "same_top": 0.7715785618361617, "kld_p99": 9.470820980072032, "frac_kl_gt1": 0.24178976925894274, "conf_flip": 0.03834691039141669, "md5_kld_dnll_same": "dd55b1cd84bf6bf26e7b399029d8b807"}
+08:07:38Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 33.9 / 130.7 GB
+fault set: pos 16.0
+08:07:51Z pass lb_pos_16: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [pos 16] set lb2 (fault set: pos 16.0)
+08:23:57Z lb_pos_16 logits files: 2
+{"mode": "direct", "rows": 16382, "kld_mean": 1.4059580234902003, "kld64_mean": 1.3057798444260804, "kld64_rel_err": 0.07125261024182925, "kld256_rel_err": 0.03451120883396453, "kld1024_rel_err": 0.01315514520091253, "dnll_mean": -0.936598539352417, "same_top": 0.7594310828958614, "kld_p99": 11.332978591918948, "frac_kl_gt1": 0.27005249664265657, "conf_flip": 0.046493145241406686, "md5_kld_dnll_same": "c4e2525b9605032a424e4af92cfff121"}
+08:25:05Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 33.9 / 130.7 GB
+fault set: pos 256.0
+08:25:18Z pass lb_pos_256: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [pos 256] set lb2 (fault set: pos 256.0)
+08:41:17Z lb_pos_256 logits files: 2
+{"mode": "direct", "rows": 16382, "kld_mean": 1.4098383196901962, "kld64_mean": 1.3112860806940603, "kld64_rel_err": 0.06990322054644695, "kld256_rel_err": 0.033734243177444244, "kld1024_rel_err": 0.012784956497284531, "dnll_mean": -0.9288747310638428, "same_top": 0.7595531681113418, "kld_p99": 11.246878671646122, "frac_kl_gt1": 0.27157856183616164, "conf_flip": 0.04669183389628451, "md5_kld_dnll_same": "d38530b6810bbd7e4140aa9fc56aa2d4"}
+08:42:25Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 33.9 / 130.7 GB
+fault set: mask 1.0
+08:42:38Z pass lb_mask_1: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [mask 1] set lb2 (fault set: mask 1.0)
+08:58:10Z lb_mask_1 logits files: 2
+{"mode": "direct", "rows": 16382, "kld_mean": 0.23596459311735923, "kld64_mean": 0.22443231206301678, "kld64_rel_err": 0.048872930052716694, "kld256_rel_err": 0.023621954453997583, "kld1024_rel_err": 0.010160103113067444, "dnll_mean": -0.02089489810168743, "same_top": 0.8775485288731535, "kld_p99": 3.6192670345306572, "frac_kl_gt1": 0.04565987058967159, "conf_flip": 0.010431154381084884, "md5_kld_dnll_same": "92eb92af761aa88fd12dbf0991fe59f3"}
+08:59:18Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 34.1 / 130.7 GB
+fault set: mask 4.0
+08:59:34Z pass lb_mask_4: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [mask 4] set lb2 (fault set: mask 4.0)
+09:14:59Z lb_mask_4 logits files: 2
+{"mode": "direct", "rows": 16382, "kld_mean": 0.25915354680127967, "kld64_mean": 0.2470496120648635, "kld64_rel_err": 0.046705649549521784, "kld256_rel_err": 0.022608358584900123, "kld1024_rel_err": 0.009918484203030003, "dnll_mean": 0.01823987439274788, "same_top": 0.8729703332926383, "kld_p99": 4.334813733100896, "frac_kl_gt1": 0.05176413136369186, "conf_flip": 0.014702960460957648, "md5_kld_dnll_same": "8a94c9f7bcfc948e543be00d2f4f93d7"}
+09:16:07Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 34.3 / 130.7 GB
+fault set: mask 64.0
+09:16:20Z pass lb_mask_64: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [mask 64] set lb2 (fault set: mask 64.0)
+09:32:18Z lb_mask_64 logits files: 2
+{"mode": "direct", "rows": 16382, "kld_mean": 0.5758823206437376, "kld64_mean": 0.5585404190669662, "kld64_rel_err": 0.030113620361510895, "kld256_rel_err": 0.014791741451863953, "kld1024_rel_err": 0.006609997312974911, "dnll_mean": 0.12267091870307922, "same_top": 0.7991698205347333, "kld_p99": 8.066932592391995, "frac_kl_gt1": 0.13380539616652423, "conf_flip": 0.06526922312735939, "md5_kld_dnll_same": "78fc5c26e81518c0f3eaf219f08c2b33"}
+09:33:25Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 33.8 / 130.7 GB
+fault set: kv 0.05
+09:33:38Z pass lb_kv_0.05: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [kv 0.05] set lb2 (fault set: kv 0.05)
+09:49:45Z lb_kv_0.05 logits files: 2
+{"mode": "direct", "rows": 16382, "kld_mean": 0.06156173734376353, "kld64_mean": 0.05940496956804331, "kld64_rel_err": 0.0350342252960915, "kld256_rel_err": 0.018365381688737564, "kld1024_rel_err": 0.008829762823763875, "dnll_mean": 0.008569905534386635, "same_top": 0.9455499938957392, "kld_p99": 0.7765907144546513, "frac_kl_gt1": 0.008057624221706751, "conf_flip": 0.0021855752036559206, "md5_kld_dnll_same": "5dd93dc6777e707be9c0e62c7f745c45"}
+09:50:52Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 33.9 / 130.7 GB
+fault set: kv 0.2
+09:51:05Z pass lb_kv_0.2: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [kv 0.2] set lb2 (fault set: kv 0.2)
+10:07:07Z lb_kv_0.2 logits files: 2
+{"mode": "direct", "rows": 16382, "kld_mean": 0.08139317882431932, "kld64_mean": 0.07836321204346638, "kld64_rel_err": 0.03722629862378117, "kld256_rel_err": 0.019651768381951408, "kld1024_rel_err": 0.009569479533558757, "dnll_mean": 0.022569192573428154, "same_top": 0.9324868758393359, "kld_p99": 1.0802598249912276, "frac_kl_gt1": 0.010682456354535465, "conf_flip": 0.002980329823167094, "md5_kld_dnll_same": "58b0303ef3f12710c91ec75cbae595b2"}
+10:08:15Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 33.8 / 130.7 GB
+fault set: kv 1.0
+10:08:31Z pass lb_kv_1.0: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [kv 1.0] set lb2 (fault set: kv 1.0)
+10:24:14Z lb_kv_1.0 logits files: 2
+{"mode": "direct", "rows": 16382, "kld_mean": 0.45038683178847744, "kld64_mean": 0.4380302638258305, "kld64_rel_err": 0.027435455680574084, "kld256_rel_err": 0.014584157478997066, "kld1024_rel_err": 0.007253387420223227, "dnll_mean": 0.07251210510730743, "same_top": 0.8183982419728971, "kld_p99": 5.7708755302429235, "frac_kl_gt1": 0.11427176168965938, "conf_flip": 0.04947347506457378, "md5_kld_dnll_same": "61823180d6fb88b33e468b5c4152e87b"}
+10:25:21Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 33.8 / 130.7 GB
+fault set: none 0.0
+10:25:34Z pass lb_clean2: drop [4 0 0 1 1 0 0 0] opt [0 1 3 0] late [0] lane [1] fault [none] set lb2 (fault set: none 0.0)
+10:38:47Z lb_clean2 logits files: 2
+{"mode": "direct", "rows": 16382, "kld_mean": 0.055983939452318006, "kld64_mean": 0.054081014592089964, "kld64_rel_err": 0.033990549411921596, "kld256_rel_err": 0.017440685733917424, "kld1024_rel_err": 0.00810126898849394, "dnll_mean": 0.004996007774025202, "same_top": 0.9502502746917348, "kld_p99": 0.6872856003046067, "frac_kl_gt1": 0.007203027713343914, "conf_flip": 0.002880985495728239, "md5_kld_dnll_same": "205e5aff529b03efbce961c0cce75ec6"}
+10:39:56Z DONE gf1

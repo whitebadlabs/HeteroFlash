@@ -1,0 +1,15 @@
+{
+ "mode": "direct",
+ "rows": 16382,
+ "kld_mean": 0.0,
+ "kld64_mean": 0.0,
+ "kld64_rel_err": 0.0,
+ "kld256_rel_err": 0.0,
+ "kld1024_rel_err": 0.0,
+ "dnll_mean": 0.0,
+ "same_top": 1.0,
+ "kld_p99": 0.0,
+ "frac_kl_gt1": 0.0,
+ "conf_flip": 0.0,
+ "md5_kld_dnll_same": "8089cc8834bc63a7bfa4ea11a45abadd"
+}

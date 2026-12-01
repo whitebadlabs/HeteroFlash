@@ -1,0 +1,15 @@
+/data/heteroflash/repo/bench/gate/gate_calib.py:62: RuntimeWarning: invalid value encountered in scalar multiply
+  se = {k: float(np.std(D[k]) * corr) for k in keys}
+/data/heteroflash/repo/bench/gate/gate_calib.py:62: RuntimeWarning: invalid value encountered in scalar multiply
+  se = {k: float(np.std(D[k]) * corr) for k in keys}
+report.md written (178 lines)
+report.md written (178 lines)
+/data/heteroflash/repo/bench/gate/gate_calib.py:62: RuntimeWarning: invalid value encountered in scalar multiply
+  se = {k: float(np.std(D[k]) * corr) for k in keys}
+report.md written (178 lines)
+/data/heteroflash/repo/bench/gate/gate_calib.py:62: RuntimeWarning: invalid value encountered in scalar multiply
+  se = {k: float(np.std(D[k]) * corr) for k in keys}
+report.md written (192 lines)
+/data/heteroflash/repo/bench/gate/gate_calib.py:62: RuntimeWarning: invalid value encountered in scalar multiply
+  se = {k: float(np.std(D[k]) * corr) for k in keys}
+report.md written (192 lines)

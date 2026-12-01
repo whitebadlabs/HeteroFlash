@@ -1,0 +1,167 @@
+23:19:42Z gate chain start (docker: jupyter )
+23:20:46Z quality boot ga1: 20 entries (docker: jupyter )
+02:01:02Z ga1: 02:01:02Z DONE ga1  | done jsons: 40
+    0.07609 d6618fee
+    0.05622 c4bdef1b
+    0.05834 bb5a3d80
+    0.14149 bcd644ea
+    0.06038 96ca056d
+    0.69748 13e3da1b
+    0.11497 4d446328
+    0.05876 a4ca1574
+    0.05692 0043ec8c
+    0.05622 c4bdef1b
+    0.07497 f51b7dc0
+    0.07407 ce724411
+    0.07478 9ce685ca
+    0.07609 d6618fee
+    0.08987 1cf44dfd
+    0.08987 1cf44dfd
+    0.06542 a932c98e
+    0.06542 a932c98e
+    0.04149 35a14161
+    0.21828 ef277afc
+02:03:09Z quality boot gf1: 36 entries (docker: jupyter )
+10:39:56Z gf1: 10:39:56Z DONE gf1  | done jsons: 72
+    0.07609 d6618fee
+    0.0 8089cc88
+    0.07484 1ef7b9c1
+    0.07807 551fecdc
+    0.10809 5c5974f8
+    0.08104 a29da58d
+    0.21557 1849d962
+    1.32073 84ad9d42
+    0.07563 1771b126
+    0.07695 4ea1ea8e
+    0.1632 a7d3f961
+    0.4465 aa9dfaa4
+    0.66363 7cd2ffb7
+    0.65736 f3724140
+    0.15361 3ff41667
+    0.18249 696fe83b
+    0.37227 d369645e
+    0.07507 ca43b293
+    0.07702 8a530e7e
+    0.15009 7ceb032a
+    0.07538 8d7b2d21
+    0.07492 5381b47b
+    0.08058 56725a2b
+    0.0931 0cfff68c
+    0.17048 d3df1c77
+    0.1487 5e4d6a40
+    1.08635 dd55b1cd
+    1.40596 c4e2525b
+    1.40984 d38530b6
+    0.23596 92eb92af
+    0.25915 8a94c9f7
+    0.57588 78fc5c26
+    0.06156 5dd93dc6
+    0.08139 58b0303e
+    0.45039 61823180
+    0.05598 205e5aff
+10:41:00Z G1 start
+10:57:10Z gg1 ready
+11:00:07Z gen warm: 32 requests
+11:03:03Z gen ref: 32 requests
+11:05:58Z gen ref_pc: 32 requests
+11:08:45Z gen L32: 32 requests
+11:11:45Z gen L46: 32 requests
+11:15:49Z gen k8: 32 requests
+11:18:16Z gen k2: 32 requests
+11:21:16Z gen g_temp0.3: 32 requests
+11:24:19Z gen g_temp0.7: 32 requests
+11:31:33Z gen g_temp1.5: 32 requests
+11:35:05Z gen g_raw: 32 requests
+11:39:00Z gen g_eos: 32 requests
+11:41:56Z gen ref2: 32 requests
+11:41:59Z tool-eval ref_p4a (parallel 4) start
+12:05:41Z tool-eval ref_p4a exit 0: 91/100  ★★★★★ Excellent                                    
+12:05:45Z tool-eval ref_p4b (parallel 4) start
+12:32:48Z tool-eval ref_p4b exit 0: 88/100  ★★★★ Good                                          
+12:32:52Z tool-eval ref_p1 (parallel 1) start
+13:00:26Z tool-eval ref_p1 exit 0: 89/100  ★★★★ Good                                          
+13:00:29Z tool-eval L32 (parallel 4) start
+13:27:33Z tool-eval L32 exit 0: 91/100  ★★★★★ Excellent                                    
+13:27:37Z tool-eval L46 (parallel 4) start
+13:55:33Z tool-eval L46 exit 0: 89/100  ★★★★ Good                                          
+13:55:37Z tool-eval k8 (parallel 4) start
+14:28:37Z tool-eval k8 exit 0: 89/100  ★★★★ Good                                          
+14:28:41Z tool-eval k2 (parallel 4) start
+14:53:08Z tool-eval k2 exit 0: 84/100  ★★★★ Good                                          
+14:53:08Z pend misses: 0
+14:53:18Z G1 exit 0: 14:53:18Z G1 done 
+14:54:22Z G2 start
+15:10:02Z gg2 ready
+15:16:14Z task ref gsm8k: 150 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_gsm8k.jsonl:0
+15:16:14Z task ref humaneval: 0 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_humaneval.jsonl:0
+15:31:40Z task ref ifeval: 100 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_ifeval.jsonl:0
+17:10:57Z task ref longkv: 30 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_longkv.jsonl:0
+{"n": 0, "pass": 0}
+17:20:30Z task k8 gsm8k: 150 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_gsm8k.jsonl:0
+17:40:10Z task k8 humaneval: 164 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_humaneval.jsonl:0
+18:02:45Z task k8 ifeval: 100 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_ifeval.jsonl:0
+19:25:48Z task k8 longkv: 15 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_longkv.jsonl:0
+{"n": 164, "pass": 121}
+19:31:55Z task L32 gsm8k: 150 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_gsm8k.jsonl:0
+19:46:49Z task L32 humaneval: 164 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_humaneval.jsonl:0
+20:02:28Z task L32 ifeval: 100 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_ifeval.jsonl:0
+20:42:05Z task L32 longkv: 14 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_longkv.jsonl:0
+{"n": 164, "pass": 93}
+20:42:07Z task L46 gsm8k: 0 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_gsm8k.jsonl:0
+20:42:07Z task L46 humaneval: 0 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_humaneval.jsonl:0
+20:42:07Z task L46 ifeval: 0 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_ifeval.jsonl:0
+20:42:07Z task L46 longkv: 0 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_longkv.jsonl:0
+{"n": 0, "pass": 0}
+20:42:08Z task k2 gsm8k: 0 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_gsm8k.jsonl:0
+20:42:08Z task k2 humaneval: 0 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_humaneval.jsonl:0
+20:42:08Z task k2 ifeval: 0 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_ifeval.jsonl:0
+20:42:08Z task k2 longkv: 0 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_longkv.jsonl:0
+{"n": 0, "pass": 0}
+20:42:09Z task ref2 gsm8k: 0 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_gsm8k.jsonl:0
+20:42:09Z task ref2 humaneval: 0 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_humaneval.jsonl:0
+20:42:09Z task ref2 ifeval: 0 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_ifeval.jsonl:0
+20:42:09Z task ref2 longkv: 0 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_longkv.jsonl:0
+{"n": 0, "pass": 0}
+20:42:15Z gl1: BOOT_FAILED gl1 
+20:42:15Z G2 exit 0: grep: true: No such file or directory 20:42:15Z G2 done 
+20:42:37Z GATE1_ALL_DONE (v2 + 32K block done; Spark freed: hf-drt removed)
+20:42:46Z GATE1_ALL_DONE (Spark freed: hf-drt removed)
+20:44:52Z NOTE: the GATE1_ALL_DONE lines at 20:42:37Z/20:42:46Z are NOT completions (idle v2 chain killed by mistake; G2 cut short). Old idle v2 instance (unguarded EXIT trap) stopped at this time while no hf-drt existed, to defuse its 24 h timeout trap; replaced by run_gate_resume.sh + run_gate_v2_chain.sh (marker ref-v2 completion marker). Real completion markers: GATE1_G2_COMPLETE, then GATE1_ALL_DONE written only after verified outputs.
+20:45:20Z GATE1_ALL_DONE (v2 + 32K block done; Spark freed: hf-drt removed)
+20:45:33Z resume G2 + gl1 start (docker: jupyter )
+20:45:45Z NOTE: the 20:45:20Z GATE1_ALL_DONE line is the same stale trap of the stopped idle v2 instance; not a completion.
+21:01:19Z gg2 ready
+21:01:19Z task ref gsm8k: 150 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_gsm8k.jsonl:0
+21:16:44Z task ref humaneval: 164 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_humaneval.jsonl:0
+21:16:44Z task ref ifeval: 100 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_ifeval.jsonl:0
+21:16:44Z task ref longkv: 30 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_longkv.jsonl:0
+{"n": 164, "pass": 102}
+21:16:47Z task k8 gsm8k: 150 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_gsm8k.jsonl:0
+21:16:47Z task k8 humaneval: 164 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_humaneval.jsonl:0
+21:16:48Z task k8 ifeval: 100 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_ifeval.jsonl:0
+21:16:48Z task k8 longkv: 15 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_longkv.jsonl:0
+21:16:49Z task L32 gsm8k: 150 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_gsm8k.jsonl:0
+21:16:49Z task L32 humaneval: 164 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_humaneval.jsonl:0
+21:16:49Z task L32 ifeval: 100 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_ifeval.jsonl:0
+21:20:23Z task L32 longkv: 15 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_longkv.jsonl:0
+21:26:38Z task L46 gsm8k: 150 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_gsm8k.jsonl:0
+21:41:39Z task L46 humaneval: 164 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_humaneval.jsonl:0
+22:01:10Z task L46 ifeval: 100 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_ifeval.jsonl:0
+23:02:53Z task L46 longkv: 15 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_longkv.jsonl:0
+{"n": 164, "pass": 99}
+23:08:35Z task k2 gsm8k: 150 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_gsm8k.jsonl:0
+23:20:58Z task k2 humaneval: 164 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_humaneval.jsonl:0
+23:32:07Z task k2 ifeval: 100 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_ifeval.jsonl:1
+23:59:09Z task k2 longkv: 15 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_longkv.jsonl:0
+{"n": 164, "pass": 68}
+00:05:22Z task ref2 gsm8k: 150 / 150, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_gsm8k.jsonl:0
+00:21:00Z task ref2 humaneval: 164 / 164, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_humaneval.jsonl:0
+00:36:36Z task ref2 ifeval: 100 / 100, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_ifeval.jsonl:0
+01:20:32Z task ref2 longkv: 15 / 30, ok /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_longkv.jsonl:0
+{"n": 164, "pass": 102}
+02:47:26Z gl1: 02:47:26Z DONE gl1 
+02:47:26Z resume G2 exit 0
+02:47:58Z GATE1_G2_COMPLETE (all task files complete, gl1 5/5)
+06:57:18Z NOTE: the two earlier NOTE lines quoted the reference marker name literally; reworded in place (it would have self-matched the waiting gv2chain).
+20:45:55Z v2 chain: REF_V2_COMPLETE not seen after 24 h, giving up
+20:46:25Z v2 chain ended INCOMPLETE (0 / 19 gv1 passes scored); no DONE marker

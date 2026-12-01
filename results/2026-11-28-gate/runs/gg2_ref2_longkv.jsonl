@@ -1,0 +1,15 @@
+{"id": 0, "ok": true, "text": "3447269", "tokens": 6, "prompt_tokens": 12340, "finish": "stop", "s": 132.15}
+{"id": 1, "ok": true, "text": "7559328", "tokens": 6, "prompt_tokens": 12415, "finish": "stop", "s": 132.67}
+{"id": 2, "ok": true, "text": "3722939", "tokens": 6, "prompt_tokens": 12376, "finish": "stop", "s": 132.3}
+{"id": 3, "ok": true, "text": "8401571", "tokens": 5, "prompt_tokens": 12398, "finish": "stop", "s": 133.6}
+{"id": 4, "ok": true, "text": "5356042", "tokens": 6, "prompt_tokens": 12407, "finish": "stop", "s": 134.07}
+{"id": 5, "ok": true, "text": "3322200", "tokens": 5, "prompt_tokens": 12415, "finish": "stop", "s": 132.48}
+{"id": 6, "ok": true, "text": "4470111", "tokens": 6, "prompt_tokens": 12403, "finish": "stop", "s": 132.81}
+{"id": 7, "ok": true, "text": "7052897", "tokens": 6, "prompt_tokens": 12388, "finish": "stop", "s": 132.35}
+{"id": 8, "ok": true, "text": "8314695", "tokens": 6, "prompt_tokens": 12447, "finish": "stop", "s": 133.58}
+{"id": 9, "ok": true, "text": "3548226", "tokens": 6, "prompt_tokens": 12411, "finish": "stop", "s": 132.97}
+{"id": 15, "ok": true, "text": "5511388", "tokens": 5, "prompt_tokens": 24854, "finish": "stop", "s": 261.84}
+{"id": 16, "ok": true, "text": "5914477", "tokens": 6, "prompt_tokens": 24860, "finish": "stop", "s": 262.89}
+{"id": 17, "ok": true, "text": "6005587", "tokens": 5, "prompt_tokens": 24808, "finish": "stop", "s": 261.05}
+{"id": 18, "ok": true, "text": "1615795", "tokens": 5, "prompt_tokens": 24733, "finish": "stop", "s": 260.67}
+{"id": 19, "ok": true, "text": "7266833", "tokens": 6, "prompt_tokens": 24659, "finish": "stop", "s": 260.55}

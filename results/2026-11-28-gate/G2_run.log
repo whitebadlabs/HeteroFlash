@@ -1,0 +1,49 @@
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_gsm8k.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_humaneval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_ifeval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref_longkv.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_gsm8k.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_humaneval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_ifeval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k8_longkv.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_gsm8k.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_humaneval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_ifeval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L32_longkv.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_gsm8k.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_humaneval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_ifeval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_L46_longkv.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_gsm8k.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_humaneval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_ifeval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_k2_longkv.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_gsm8k.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_humaneval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_ifeval.jsonl: No such file or directory
+grep: true: No such file or directory
+/data/heteroflash/repo/bench/gate/run_gate_G2.sh: line 32: /data/heteroflash/repo/results/2026-11-28-gate/runs/gg2_ref2_longkv.jsonl: No such file or directory
+grep: true: No such file or directory
+20:42:15Z G2 done
