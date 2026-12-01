@@ -47,7 +47,7 @@ GLM-5.3-Flash, a 320-billion-parameter MoE with 288 routed experts per layer, on
 CPU, with no extra GPUs. KL divergence measures how far the model's next-word probabilities drift from the
 full-precision model (a near-lossless 8-bit copy of the official weights); 0 means identical. Two settings, for one
 user: \textbf{accurate, 29.4\tps}, whose answers stay closer to the full-precision model than the same model on a
-two-GPU workstation server (3.5-bit EXL3), better on all three overall quality measures (KL 0.036 vs 0.042); and
+two-GPU workstation server (3.5-bit EXL3): lower KL (0.036 vs 0.042) and log-loss, and matching top-1 agreement; and
 \textbf{fast, 44.1\tps}, which drifts further (KL 0.0996), just under our quality limit of 0.10. For comparison, the
 usual way to fit this model on one Spark (2-bit weights) runs 27.5\tps{} with far more drift (KL 0.239). A middle
 setting reaches KL 0.073 at 38.9\tps. The gains come from co-design rather than one trick: a per-expert split
@@ -320,7 +320,7 @@ weight (ties broken by slot), so rank 0 is the strongest pick.
 with budget $K \le 8$ and threshold $\tau \ge 0$ (``top-$K$'' points set $\tau = 0$; ``tau'' points set $K = 8$). The
 dropped weight is \emph{not} redistributed: the kept picks keep their original top-8 normalisation. The usual alternative
 rescales the kept weights by $\sum_{j\in\mathcal{T}} g_{t,j} / \sum_{j\in\mathcal{C}_t} g_{t,j}$; finding F1 shows it is
-worse.
+worse on GLM-5.3-Flash, Qwen3-30B and DeepSeek-V4-Pro, though not on gpt-oss-120b.
 
 \paragraph{Union-aware routing.} In a verify window of $T$ positions the core picks define the experts that must be
 read, $\mathcal{U}^{\mathcal{C}} = \{\,e(i) : i \in \mathcal{C}_t,\ t = 1,\dots,T\,\}$, where $e(i)$ is the expert of pick
@@ -612,7 +612,7 @@ outside): top-5 27.1, top-6 + $\tau$ 0.08 27.6, top-4 with 3-bit experts on 15 C
 
 \paragraph{On a consumer PC} (Table~\ref{tab:pc}), dropping experts is the largest speed lever on both models, and
 not renormalising again beats renormalising on Qwen3-30B (1.2--3.3$\times$ lower KL, top-6 to top-2), but not on
-gpt-oss-120b (a tie). Speculative decoding, which union-aware routing needs, is a net loss there.
+gpt-oss-120b, where renormalising tied or was slightly better (top-2 KL 0.938 vs 0.947; top-3 0.351 vs 0.389). Speculative decoding, which union-aware routing needs, is a net loss there.
 
 \begin{table}[h]
 \centering\small
@@ -913,8 +913,8 @@ NVFP4 stack, top-8 & 31.2 & 91.1 & 0.047 & -- & -- & -- & outside (KL) \\
 
 \begin{itemize}
   \item \textbf{Answer: 29.4\tps.} Top-6 on time with picks 7--8 one layer late is inside all three overall measures:
-    KL 0.0356 vs 0.0423, $\dNLL$ +0.0087 vs +0.0148, top-1 94.10\% vs 93.97\%. The top-1 margin is about one standard
-    error, so we read it as matching the control on top-1 and beating it on KL and $\dNLL$.
+    KL 0.0356 vs 0.0423, $\dNLL$ +0.0087 vs +0.0148, top-1 94.10\% vs 93.97\%. The top-1 margin is within noise once
+    tokens in the same text are treated as correlated, so we read it as matching the control on top-1 and beating it on KL and $\dNLL$.
   \item \textbf{Per domain.} Its worst domain is 0.047 against the control's 0.065. KL is lower than the control's in 5
     of 7 domains; writing/chat (0.0179 vs 0.0166) and math (0.0317 vs 0.0312) are within 0.002. Top-7 + mean stand-in
     (28.9\tps) and top-7 + 1 late (28.2\tps) are lower in every domain.
@@ -1143,16 +1143,18 @@ Each finding is labelled. \emph{Likely new} means we did not find it stated in t
 claim that nobody has seen it. \emph{Known} means established practice or published; those are listed because the
 measured size matters here.
 
-\finding{F1. Renormalising after dropping experts hurts.}{Likely new as a measured ablation.}
+\finding{F1. Renormalising after dropping experts hurts on three of four models.}{Likely new as a measured ablation.}
 The usual implementation divides the kept experts' gate weights by their sum, so they add up to 1 again. Leaving the
-dropped mass out instead (Eq.~\eqref{eq:core}) was better at every level we measured:
+dropped mass out instead (Eq.~\eqref{eq:core}) was better at every level we measured on GLM-5.3-Flash:
 \begin{itemize}
   \item Model level, frontier evaluation: top-4 renormalised $+0.1234$ vs plain top-4 $+0.0886$ $\dNLL$.
   \item Layer level, real inputs: renormalised top-4 output error 0.23--0.69 per layer, against 0.05--0.47 with the
     original top-8 normalisation. The latter is within 0.011 of the least-squares-optimal weights for the same 4 experts.
   \item An earlier model-level run on a different evaluation set agrees: 0.257 vs 0.205 nats.
-  \item On a consumer PC in llama.cpp (Table~\ref{tab:pc}) it reproduces on Qwen3-30B (top-4 KL 0.256 vs 0.147) but
-    not on gpt-oss-120b, where the two tie (top-2 0.938 vs 0.947; top-3 0.351 vs 0.389).
+  \item On a consumer PC in llama.cpp (Table~\ref{tab:pc}) it reproduces on Qwen3-30B (1.2--3.3$\times$ the KL; top-4
+    0.256 vs 0.147) but not on gpt-oss-120b, where renormalising tied or was slightly better (top-2 KL 0.938 vs 0.947;
+    top-3 0.351 vs 0.389).
+  \item On DeepSeek-V4-Pro (Section~\ref{sec:res-dsv4}) renormalising at top-4 gives 4.3$\times$ the KL (0.574 vs 0.133).
 \end{itemize}
 Related work on dynamic expert skipping exists; we found no direct renormalised-vs-not ablation in it.
 

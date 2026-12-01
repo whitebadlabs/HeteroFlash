@@ -20,8 +20,8 @@ identical. ("Full-precision model" = the official released weights, measured aga
 Two settings, for one user:
 
 - **Accurate: 29.4 tokens/s.** Its answers stay closer to the full-precision model than the same model running on a
-  two-GPU workstation server (3.5-bit EXL3): better on all three overall quality measures we use (KL 0.036 vs 0.042,
-  plus extra log-loss and top-1 agreement).
+  two-GPU workstation server (3.5-bit EXL3): lower KL (0.036 vs 0.042) and lower extra log-loss (+0.009 vs +0.015),
+  and it matches the server on top-1 agreement (94.1% vs 94.0%).
 - **Fast: 44.1 tokens/s.** It drifts further from the full-precision model (KL 0.0996), just under our quality limit
   of 0.10.
 
@@ -60,9 +60,9 @@ so they would be somewhat faster today. The accurate setting keeps attention, sh
   top-4 + 2 late (0.073) and 6.7x more than the accurate setting (0.036).
 - Its top choice disagrees with the full model on 15.1% of tokens (top-1 agreement 84.9%), against 10.0% for the fast
   HeteroFlash setting (90.0%), 8.5% for top-4 + 2 late (91.5%) and 5.9% for the accurate setting (94.1%).
-- At 29.4 tok/s HeteroFlash beats the two-GPU EXL3 server on all three overall measures: KL 0.036 vs 0.042, extra
-  log-loss +0.0087 vs +0.0148 nats per token, top-1 agreement 94.10% vs 93.97% (that last margin is about one standard
-  error). Its worst domain is 0.047 against the server's 0.065; it is lower in 5 of 7 domains, and the other two
+- At 29.4 tok/s HeteroFlash has lower KL than the two-GPU EXL3 server (0.036 vs 0.042) and lower extra log-loss
+  (+0.0087 vs +0.0148 nats per token), and matches it on top-1 agreement (94.10% vs 93.97%, within noise once tokens
+  in the same text are treated as correlated). Its worst domain is 0.047 against the server's 0.065; it is lower in 5 of 7 domains, and the other two
   (writing/chat, math) are within 0.002. Keeping 7 experts plus the mean stand-in instead (28.9 tok/s, KL 0.031,
   top-1 94.6%) is better in every domain.
 - Tool calling at the fast setting scored 90/100, against 89 for the model with all experts (and 88 for top-4 on the
@@ -201,7 +201,7 @@ Quality is KL divergence to a Q8 copy of the official BF16 weights (lower is bet
 | FP8 weights + custom GEMV for the DSA attention absorb step (this project) | Stores the kv_b weights of the 11 DSA attention layers in 8 bits (MXFP8) instead of BF16 and runs them with a kernel written for 1-4 tokens | ✅ worked | ~2.1 ms per step faster, KL +0.0006 |
 | EXL3 3.5-bit GPU experts, Q4_K kept on the workstation ("two weight sets"; [exllamav3](https://github.com/turboderp-org/exllamav3) kernels ported to the Spark) | Smaller, faster copies of the GPU-resident experts | ⚠️ works, too small a gain | GPU expert time −40%, but only +3.8% overall because each step waits on the workstation; KL +0.006 |
 | **3. Which expert work is worth doing** | | | |
-| Rank rule, top-7 of 8 ([K3.1 sensitivity study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)) | Each token picks 8 experts; the weakest one contributes least, so it is skipped | ✅ worked | 24.7 → 26.4 tok/s, KL 0.027 → 0.038. Consumer PC: the biggest lever there (Qwen3-30B top-4 +60-92% on the same split, gpt-oss-120b top-2 +109%); not renormalising gives 1.2-3.3x lower KL on Qwen, a tie on gpt-oss. DeepSeek-V4-Pro: dropping weak picks only when they would be read from the SSD gives 8.8 tok/s at KL 0.023, faster and closer than plain top-4 (7.8 tok/s, KL 0.071) |
+| Rank rule, top-7 of 8 ([K3.1 sensitivity study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)) | Each token picks 8 experts; the weakest one contributes least, so it is skipped | ✅ worked | 24.7 → 26.4 tok/s, KL 0.027 → 0.038. Consumer PC: the biggest lever there (Qwen3-30B top-4 +60-92% on the same split, gpt-oss-120b top-2 +109%); not renormalising gives 1.2-3.3x lower KL on Qwen, but on gpt-oss renormalising tied or was slightly better (top-3 KL 0.351 vs 0.389, top-2 0.938 vs 0.947). DeepSeek-V4-Pro: dropping weak picks only when they would be read from the SSD gives 8.8 tok/s at KL 0.023, faster and closer than plain top-4 (7.8 tok/s, KL 0.071) |
 | Window-level expert reuse ([Lynx](https://arxiv.org/abs/2411.08982), Gupta et al., 2024) + mean-output stand-in ([K3.1 study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)), top-5 | Speculative decoding checks 4 tokens at once; a skipped pick is kept anyway if its expert is already being read for another token in the window (free). Picks that are still skipped are replaced by that expert's average output instead of nothing | ✅ worked | 31.3 → **36.2 tok/s at KL 0.065** (reuse alone: 33.2 tok/s at 0.083) |
 | Window-level expert reuse on 6 models ([Lynx](https://arxiv.org/abs/2411.08982), applied to single-user speculative windows) | The same reuse rule, tested on Qwen, GLM and gpt-oss models | ✅ worked | 13-39% less quality loss at the same expert reads; GSM8K at top-2 (Qwen3.6-35B): 91.1% → 93.9%. Plain top-3 matches reuse at top-2, so the gain is fewer expert reads, not accuracy per expert computed. Consumer PC (llama.cpp): 35-40% less loss on Qwen3-30B (union / plain 0.60-0.65, vs the 4-bit model), 22% on gpt-oss-120b, same reads. DeepSeek-V4-Pro: only 18-25% (0.75-0.82) |
 | Mean-output stand-in on Qwen3-30B ([K3.1 study](https://github.com/chronarion/derpk31pro/tree/main/docs/sensitivity)) | The average-output replacement on a different model | ❌ did not transfer | neutral to worse, also in llama.cpp; [why](#why-the-mean-output-stand-in-does-not-transfer-to-qwen). gpt-oss-120b (consumer PC): mixed, KL 0.947 → 0.875 but top-1 45.2% → 38.3% at top-2 |
@@ -315,8 +315,9 @@ accumulation order makes the fits vary slightly, so KL differences of 1-2% are t
 - **On constrained hardware, co-design beats any single trick.** Past the first working system, each change gave roughly 5-25%.
   Together they took it from 6.5 to 44.1 tok/s.
 - **Not all expert computation is equal.** Ranking expert work by contribution, and approximating instead of
-  dropping, buys speed at a fraction of the usual quality cost. Top-K without renormalising and union-aware routing also
-  hold on a consumer gaming PC with two other models; the average-output stand-in helps clearly only on GLM-5.3-Flash.
+  dropping, buys speed at a fraction of the usual quality cost. Top-K and union-aware routing also
+  hold on a consumer gaming PC with two other models, but leaving out the renormalisation helps there only on Qwen3-30B
+  (on gpt-oss-120b renormalising tied or was slightly better); the average-output stand-in helps clearly only on GLM-5.3-Flash.
 - **Quality is a dial, not a cliff.** The frontier runs from better than the two-GPU server (KL 0.036 at 29.4 tok/s)
   to 44.1 tok/s at KL 0.0996, just inside the 0.1 bar, and every point is measured, not assumed.
 - **Once the workstation wait is mostly hidden, the Spark GPU sets the pace.** Small kernels on the critical path (a
