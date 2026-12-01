@@ -175,10 +175,12 @@ the workstation (69 ms per step), then a separate network lane for those late pi
 - Boot-by-boot numbers and per-step timings are in the [technical report](paper/heteroflash.pdf) (sections 5-6).
 - Consumer PC rows: a consumer gaming PC (8 GB GPU, ~12 GB free RAM, NVMe SSD), stock llama.cpp plus a small switchable
   patch (top-K without renormalising, union-aware routing, mean stand-in); 8,192 tokens of the same evaluation text.
-  Result files are not yet in this repository.
+  Results: [`results/2026-11-29-consumer-pc/`](results/2026-11-29-consumer-pc/); patch: [`llamacpp_patches/consumer_pc/`](llamacpp_patches/consumer_pc/).
 - DeepSeek-V4-Pro rows: two RTX PRO 6000 Max-Q GPUs, 256 GB of RAM (246 GiB usable), NVMe RAID 0; llama.cpp with
   switchable patches; official weights with the FP4 experts bit-exact (FP8 non-expert weights as Q8_0). Top-1 agreement
-  for these and the consumer-PC rows: technical report (DeepSeek-V4-Pro details in section 6.13).
+  for these and the consumer-PC rows: technical report (DeepSeek-V4-Pro details in section 6.13). Results:
+  [`results/2026-11-30-dsv4-pro/`](results/2026-11-30-dsv4-pro/); patches: [`llamacpp_patches/deepseek_v4/`](llamacpp_patches/deepseek_v4/)
+  (expert budget and converter; the MoE-cache patch with the O_DIRECT reader follows with its llama.cpp pull request).
 
 ## What worked and what didn't
 

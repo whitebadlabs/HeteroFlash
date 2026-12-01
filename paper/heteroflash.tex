@@ -1390,11 +1390,11 @@ Frontier (Table~\ref{tab:frontier}) & \fpath{results/2026-11-17-frontier/README.
 NVFP4, deferral, union, full stack (Secs.~\ref{sec:res-nvfp4}--\ref{sec:res-stack}) & \fpath{results/2026-11-18-deferral/}: \fpath{PROGRESS.md}, \fpath{d3_speed.jsonl}, \fpath{d4_speed.jsonl}, \fpath{d5_speed.jsonl}, \fpath{d6_speed.jsonl}, \fpath{q_dq2_*}, \fpath{q_dq7_*_vs_q8_bal.json}, \fpath{q_dq10_*}, \fpath{q_dq12_*_vs_q8_bal.json}; converter \fpath{src/build_mixed_checkpoint.py} (\texttt{-{}-fixed fp8\_nvfp4attn\_sd}); runtime \fpath{bench/dualrt/hook_mean/} \\
 Mean stand-in on Qwen & \fpath{results/2026-11-19-union-qwen/}, \fpath{results/2026-11-19-token-fill/} \\
 Tool calling & \fpath{results/2026-11-19-llmbench/} \\
-GPU kernel work, late weak picks, second lane, control-bar points (Secs.~\ref{sec:res-kernels}--\ref{sec:res-gpuq}) & \fpath{results/2026-11-24-gpuopt/}, \fpath{results/2026-11-25-late/}, \fpath{results/2026-11-26-toolval/}, \fpath{results/2026-11-26-lane/}, \fpath{results/2026-11-26-gpuq/} (not yet in this repository) \\
+GPU kernel work, late weak picks, second lane, control-bar points (Secs.~\ref{sec:res-kernels}--\ref{sec:res-gpuq}) & \fpath{results/2026-11-24-gpuopt/}, \fpath{results/2026-11-25-late/}, \fpath{results/2026-11-26-toolval/}, \fpath{results/2026-11-26-lane/}, \fpath{results/2026-11-26-gpuq/}; code \fpath{bench/dualrt/hook_gpuopt/}, \fpath{bench/dualrt/hook_late/}, \fpath{bench/dualrt/hook_lane/}, \fpath{bench/dualrt/HOOKS.md} \\
 Union on other models (Sec.~\ref{sec:res-union}) & \fpath{results/2026-11-19-union-large/} \\
 Multi-stream (Sec.~\ref{sec:res-multi}) & \fpath{results/2026-11-21-multistream/} \\
-Consumer PC (Table~\ref{tab:pc}) & not yet in this repository \\
-DeepSeek-V4-Pro (Sec.~\ref{sec:res-dsv4}) & not yet in this repository \\
+Consumer PC (Table~\ref{tab:pc}) & \fpath{results/2026-11-29-consumer-pc/}; patch \fpath{llamacpp_patches/consumer_pc/} \\
+DeepSeek-V4-Pro (Sec.~\ref{sec:res-dsv4}) & \fpath{results/2026-11-30-dsv4-pro/}; patches \fpath{llamacpp_patches/deepseek_v4/} (expert budget, converter; the MoE-cache patch with the O\_DIRECT reader is not yet in this repository) \\
 F1 & \fpath{results/2026-11-17-frontier/q_fq1_k4rn_vs_q8_bal.json}, \fpath{q_fq1_k4_vs_q8_bal.json}; \fpath{results/2026-11-07-g2-topk-decomposition/README.md}; \fpath{CURRENT_STATUS.md} (M2 round 3) \\
 F2 & \fpath{results/2026-11-17-frontier/gpuonly/r17_drop_tau0.04_drop_stats.json} \\
 F3, F7 & \fpath{results/2026-11-17-frontier/f1_frontier_speed.json} (\texttt{k4\_kdaoff}; \texttt{base} vs \texttt{kdaoff}), \fpath{results/2026-11-17-dualrt/README.md} (section 3) \\
