@@ -1,0 +1,108 @@
+diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
+index 31200d0d1..5d3767db3 100644
+--- a/src/llama-graph.cpp
++++ b/src/llama-graph.cpp
+@@ -2365,6 +2365,8 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+     );
+ }
+ 
++#include "hf_budget.inc"
++
+ ggml_tensor * llm_graph_context::build_moe_ffn(
+          ggml_tensor * cur,
+          ggml_tensor * gate_inp,
+@@ -2533,6 +2535,34 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+     //call early so that topk-moe can be used
+     ggml_build_forward_expand(gf, weights);
+ 
++    // HeteroFlash expert budget (research patch, see hf_budget.inc)
++    ggml_tensor * hf_wdrop = nullptr;
++    int64_t n_used_eff = n_expert_used;
++    {
++        const hf_budget_cfg & hc = hf_budget_get();
++        if (hc.K > 0 && hc.K < n_expert_used && il >= 0 && !cparams.moe_random_routing) {
++            ggml_tensor * args[2] = { selected_experts, weights };
++            if (hc.mean && hf_mean_get(il, n_expert, n_embd)) {
++                hf_wdrop = ggml_custom_4d(ctx0, GGML_TYPE_F32, n_expert, n_tokens, 1, 1, args, 2, hf_budget_op, 1, &hf_what_wdrop);
++            }
++            if (hc.slice) {
++                selected_experts = ggml_view_2d(ctx0, selected_experts, hc.K, n_tokens, selected_experts->nb[1], 0);
++                weights = ggml_cont(ctx0, ggml_view_3d(ctx0, weights, 1, hc.K, n_tokens, weights->nb[1], weights->nb[2], 0));
++                n_used_eff = hc.K;
++            } else {
++                ggml_tensor * mask = ggml_custom_4d(ctx0, GGML_TYPE_F32, 1, n_expert_used, n_tokens, 1, args, 2, hf_budget_op, 1, &hf_what_mask);
++                selected_experts = ggml_custom_4d(ctx0, GGML_TYPE_I32, n_expert_used, n_tokens, 1, 1, args, 2, hf_budget_op, 1, &hf_what_ids);
++                weights = ggml_mul(ctx0, weights, mask);
++            }
++            if (hc.renorm) {
++                ggml_tensor * w2 = ggml_reshape_2d(ctx0, weights, n_used_eff, n_tokens);
++                w2 = ggml_div(ctx0, w2, ggml_clamp(ctx0, ggml_sum_rows(ctx0, w2), 6.103515625e-5, INFINITY));
++                weights = ggml_reshape_3d(ctx0, w2, 1, n_used_eff, n_tokens);
++            }
++            ggml_build_forward_expand(gf, weights);
++        }
++    }
++
+     // benchmark only: the expert GEMMs use random ids, the router above is not changed
+     if (cparams.moe_random_routing && n_expert == hparams.n_expert && n_expert_used <= hparams.n_expert_used_max() && n_tokens <= ubatch.n_tokens) {
+         // fused top-k kernels write the router ids together with the weights, so keep the ids alive until here
+@@ -2547,6 +2577,12 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+         }
+     }
+ 
++    if (hf_prefetch_on() && down_exps->buffer && ggml_backend_buffer_is_host(down_exps->buffer)) {
++        ggml_tensor * args[4] = { selected_experts, gate_up_exps ? gate_up_exps : up_exps, gate_exps ? gate_exps : down_exps, down_exps };
++        ggml_tensor * d = ggml_custom_4d(ctx0, GGML_TYPE_F32, 1, 1, 1, 1, args, 4, hf_prefetch_op, GGML_N_TASKS_MAX, nullptr);
++        ggml_build_forward_expand(gf, d);
++    }
++
+     // compute the expert input before the slot lookup, so that the scheduler prefetches it for the CPU part (the router can read a different tensor)
+     ggml_build_forward_expand(gf, cur);
+ 
+@@ -2558,7 +2594,7 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+ 
+     if (weight_before_ffn) {
+         // repeat cur to [n_embd, n_expert_used, n_tokens]
+-        ggml_tensor * repeated = ggml_repeat_4d(ctx0, cur, n_embd, n_expert_used, n_tokens, 1);
++        ggml_tensor * repeated = ggml_repeat_4d(ctx0, cur, n_embd, n_used_eff, n_tokens, 1);
+         cur = ggml_mul(ctx0, repeated, weights);
+         cb(cur, "ffn_moe_weighted", il);
+     }
+@@ -2733,6 +2769,17 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+         cb(experts, "ffn_moe_post_exp_norm", il);
+     }
+ 
++    if (hf_budget_get().calib && il >= 0) {
++        hf_calib_state & s = hf_calib();
++        {
++            std::lock_guard<std::mutex> lock(s.mtx);
++            if (s.n_expert == 0) { s.n_expert = n_expert; s.n_embd = n_embd; s.n_used = n_expert_used; std::atexit(hf_calib_write); }
++        }
++        ggml_tensor * args[3] = { selected_experts, experts, weights };
++        ggml_tensor * d = ggml_custom_4d(ctx0, GGML_TYPE_F32, 1, 1, 1, 1, args, 3, hf_calib_op, 1, (void *) (intptr_t) il);
++        ggml_build_forward_expand(gf, d);
++    }
++
+     if (!weight_before_ffn) {
+         experts = ggml_mul(ctx0, experts, weights);
+         cb(experts, "ffn_moe_weighted", il);
+@@ -2748,7 +2795,7 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+     // Use per-layer n_expert_used to bound the graph even during warmup (avoids
+     // the large-add-nodes issue for uniform arches; for Puzzle the per-layer
+     // value is correct). ref: https://github.com/ggml-org/llama.cpp/pull/14753
+-    const uint32_t n_expert_used_il = hparams.n_expert_used(il);
++    const uint32_t n_expert_used_il = std::min<int64_t>(hparams.n_expert_used(il), n_used_eff);
+     for (uint32_t i = 0; i < n_expert_used_il; ++i) {
+         cur_experts[i] = ggml_view_2d(ctx0, experts, n_embd, n_tokens, experts->nb[2], i*experts->nb[1]);
+ 
+@@ -2769,6 +2816,10 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+         moe_out = ggml_cont(ctx0, moe_out);
+     }
+ 
++    if (hf_wdrop) {
++        moe_out = ggml_add(ctx0, moe_out, ggml_mul_mat(ctx0, hf_mean_get(il, n_expert, n_embd), hf_wdrop));
++    }
++
+     cb(moe_out, "ffn_moe_out", il);
+ 
+     return moe_out;

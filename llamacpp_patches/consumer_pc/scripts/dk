@@ -1,0 +1,8 @@
+#!/bin/bash
+# Copyright 2026 Whitebad Labs
+# SPDX-License-Identifier: MIT (patch for llama.cpp, MIT-licensed like upstream)
+# run a command in the genrig CUDA container: GPU, memory cap (MEM, default 12g), run as uid 1000
+MEM=${MEM:-12g}
+exec docker run --rm -i --gpus all --name "genrig-${NAME:-$$}" --memory=$MEM --memory-swap=$MEM \
+  --user 1000:1000 --ipc=host --network=host -e HOME=/data/pc -e CCACHE_DIR=/data/pc/.ccache \
+  ${DKARGS} -v /data/pc:/data/pc -v /data/models:/data/models:ro -w /data/pc local/genrig-cuda:1 "$@"
