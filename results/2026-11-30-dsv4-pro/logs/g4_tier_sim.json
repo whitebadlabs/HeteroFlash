@@ -1,0 +1,44 @@
+{
+ "L0": {
+  "gpu": 0.334,
+  "ram_static": 0.267,
+  "nvme_static": 0.4,
+  "ram_lru": 0.333,
+  "nvme_lru": 0.333
+ },
+ "L1": {
+  "gpu": 0.324,
+  "ram_static": 0.269,
+  "nvme_static": 0.408,
+  "ram_lru": 0.338,
+  "nvme_lru": 0.339
+ },
+ "L2": {
+  "gpu": 0.322,
+  "ram_static": 0.273,
+  "nvme_static": 0.405,
+  "ram_lru": 0.34,
+  "nvme_lru": 0.338
+ },
+ "L3": {
+  "gpu": 0.411,
+  "ram_static": 0.253,
+  "nvme_static": 0.336,
+  "ram_lru": 0.474,
+  "nvme_lru": 0.115
+ },
+ "L4": {
+  "gpu": 0.448,
+  "ram_static": 0.251,
+  "nvme_static": 0.301,
+  "ram_lru": 0.453,
+  "nvme_lru": 0.098
+ },
+ "L5": {
+  "gpu": 0.401,
+  "ram_static": 0.252,
+  "nvme_static": 0.347,
+  "ram_lru": 0.491,
+  "nvme_lru": 0.108
+ }
+}

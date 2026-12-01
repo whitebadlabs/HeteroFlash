@@ -1,0 +1,164 @@
+{
+ "L0": {
+  "tokens": 32768,
+  "holdout_coverage_by_calib_top": {
+   "10%": 0.218,
+   "18%": 0.334,
+   "25%": 0.416,
+   "35%": 0.518,
+   "44%": 0.6,
+   "50%": 0.652
+  },
+  "oracle_coverage": {
+   "18%": 0.341,
+   "44%": 0.612
+  },
+  "union_per_4tok": 23.22,
+  "reuse_prev1": 0.018,
+  "reuse_prev8": 0.202,
+  "weight_share_by_rank": [
+   0.288,
+   0.216,
+   0.169,
+   0.137,
+   0.11,
+   0.08
+  ],
+  "weights_tensor": "ffn_moe_weights_norm"
+ },
+ "L1": {
+  "tokens": 32768,
+  "holdout_coverage_by_calib_top": {
+   "10%": 0.208,
+   "18%": 0.324,
+   "25%": 0.408,
+   "35%": 0.514,
+   "44%": 0.592,
+   "50%": 0.644
+  },
+  "oracle_coverage": {
+   "18%": 0.335,
+   "44%": 0.609
+  },
+  "union_per_4tok": 23.27,
+  "reuse_prev1": 0.016,
+  "reuse_prev8": 0.198,
+  "weight_share_by_rank": [
+   0.251,
+   0.204,
+   0.174,
+   0.147,
+   0.125,
+   0.099
+  ],
+  "weights_tensor": "ffn_moe_weights_norm"
+ },
+ "L2": {
+  "tokens": 32768,
+  "holdout_coverage_by_calib_top": {
+   "10%": 0.21,
+   "18%": 0.322,
+   "25%": 0.411,
+   "35%": 0.513,
+   "44%": 0.595,
+   "50%": 0.652
+  },
+  "oracle_coverage": {
+   "18%": 0.331,
+   "44%": 0.61
+  },
+  "union_per_4tok": 23.3,
+  "reuse_prev1": 0.015,
+  "reuse_prev8": 0.197,
+  "weight_share_by_rank": [
+   0.227,
+   0.192,
+   0.172,
+   0.155,
+   0.138,
+   0.116
+  ],
+  "weights_tensor": "ffn_moe_weights_norm"
+ },
+ "L3": {
+  "tokens": 32768,
+  "holdout_coverage_by_calib_top": {
+   "10%": 0.291,
+   "18%": 0.411,
+   "25%": 0.503,
+   "35%": 0.594,
+   "44%": 0.664,
+   "50%": 0.713
+  },
+  "oracle_coverage": {
+   "18%": 0.474,
+   "44%": 0.751
+  },
+  "union_per_4tok": 18.47,
+  "reuse_prev1": 0.246,
+  "reuse_prev8": 0.508,
+  "weight_share_by_rank": [
+   0.304,
+   0.188,
+   0.147,
+   0.128,
+   0.119,
+   0.113
+  ],
+  "weights_tensor": "ffn_moe_weights_norm"
+ },
+ "L4": {
+  "tokens": 32768,
+  "holdout_coverage_by_calib_top": {
+   "10%": 0.331,
+   "18%": 0.448,
+   "25%": 0.539,
+   "35%": 0.635,
+   "44%": 0.699,
+   "50%": 0.739
+  },
+  "oracle_coverage": {
+   "18%": 0.512,
+   "44%": 0.774
+  },
+  "union_per_4tok": 18.57,
+  "reuse_prev1": 0.238,
+  "reuse_prev8": 0.509,
+  "weight_share_by_rank": [
+   0.332,
+   0.194,
+   0.142,
+   0.12,
+   0.109,
+   0.102
+  ],
+  "weights_tensor": "ffn_moe_weights_norm"
+ },
+ "L5": {
+  "tokens": 32768,
+  "holdout_coverage_by_calib_top": {
+   "10%": 0.27,
+   "18%": 0.401,
+   "25%": 0.486,
+   "35%": 0.581,
+   "44%": 0.653,
+   "50%": 0.702
+  },
+  "oracle_coverage": {
+   "18%": 0.448,
+   "44%": 0.727
+  },
+  "union_per_4tok": 16.84,
+  "reuse_prev1": 0.335,
+  "reuse_prev8": 0.572,
+  "weight_share_by_rank": [
+   0.276,
+   0.188,
+   0.153,
+   0.136,
+   0.126,
+   0.12
+  ],
+  "weights_tensor": "ffn_moe_weights_norm"
+ }
+}

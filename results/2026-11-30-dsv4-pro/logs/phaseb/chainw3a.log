@@ -1,0 +1,8 @@
+00:23:02 w3a start
+00:28:58 done w3base SUMMARY {"load_s": 122.525799036026, "decode_tps_median": 3.9508892695192426, "decode_tps_mean": 3.943594109042138, "decode_tps_mean_last4": 4.111742308767774, "ttft_ms_median": 50251.523} vram=184602
+00:34:34 done w3ov SUMMARY {"load_s": 122.55517077445984, "decode_tps_median": 4.711423789261823, "decode_tps_mean": 4.708993213934765, "decode_tps_mean_last4": 4.885976000714859, "ttft_ms_median": 49530.033} vram=184602
+00:40:13 done w3r190 SUMMARY {"load_s": 129.35104155540466, "decode_tps_median": 5.0024607849648595, "decode_tps_mean": 4.92576975268414, "decode_tps_mean_last4": 5.096308608133357, "ttft_ms_median": 49491.845} vram=184762
+00:46:12 done w3seed SUMMARY {"load_s": 153.68364310264587, "decode_tps_median": 4.995289017325682, "decode_tps_mean": 4.977863867965563, "decode_tps_mean_last4": 5.102420606044, "ttft_ms_median": 49369.692} vram=184762
+00:51:50 done w3adm SUMMARY {"load_s": 132.0903980731964, "decode_tps_median": 5.157473013796789, "decode_tps_mean": 5.104827525136693, "decode_tps_mean_last4": 5.268385753674605, "ttft_ms_median": 49464.751} vram=184774
+00:59:11 done w3pg SUMMARY {"load_s": 151.25492906570435, "decode_tps_median": 4.174470113192089, "decode_tps_mean": 4.217204152162807, "decode_tps_mean_last4": 4.379152597216627, "ttft_ms_median": 49590.755} vram=184770
+00:59:11 w3a end

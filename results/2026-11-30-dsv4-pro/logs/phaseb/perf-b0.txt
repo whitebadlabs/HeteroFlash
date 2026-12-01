@@ -1,0 +1,40 @@
+    58.47%  [kernel.kallsyms]         [k] native_queued_spin_lock_slowpath
+    24.51%  libgomp.so.1.0.0          [.] 0x0000000000026c70
+     4.77%  libggml-cpu.so.1.1.1      [.] ggml_vec_dot_mxfp4_q8_0
+                                             0x71e0c14a3dba
+                                             0x71e0c153758c
+     3.52%  libgomp.so.1.0.0          [.] 0x0000000000026a80
+                                  0x71e0c153758c
+     1.08%  [kernel.kallsyms]         [k] xas_load
+     0.42%  [kernel.kallsyms]         [k] xas_find_conflict
+     0.27%  [kernel.kallsyms]         [k] __filemap_add_folio
+     0.26%  [kernel.kallsyms]         [k] __rcu_read_unlock
+     0.22%  [kernel.kallsyms]         [k] read_pages
+     0.22%  libgomp.so.1.0.0          [.] 0x0000000000026c72
+     0.22%  [kernel.kallsyms]         [k] _raw_spin_lock_irq
+     0.21%  [kernel.kallsyms]         [k] page_counter_uncharge
+     0.19%  [kernel.kallsyms]         [k] kernel_init_pages
+     0.19%  [kernel.kallsyms]         [k] __rcu_read_lock
+     0.18%  libgomp.so.1.0.0          [.] 0x0000000000026c76
+     0.16%  [kernel.kallsyms]         [k] get_page_from_freelist
+     0.16%  [kernel.kallsyms]         [k] mod_node_page_state
+     0.15%  [kernel.kallsyms]         [k] up_read
+     0.14%  [kernel.kallsyms]         [k] uncharge_batch
+     0.13%  [kernel.kallsyms]         [k] folio_unlock
+     0.12%  [kernel.kallsyms]         [k] xa_load
+     0.11%  libgomp.so.1.0.0          [.] 0x0000000000026c7b
+     0.11%  [kernel.kallsyms]         [k] __alloc_frozen_pages_noprof
+     0.10%  [kernel.kallsyms]         [k] get_pte_pfn.isra.0
+     0.10%  [kernel.kallsyms]         [k] mod_memcg_lruvec_state
+     0.09%  [kernel.kallsyms]         [k] __free_frozen_pages
+     0.09%  [kernel.kallsyms]         [k] workingset_update_node
+     0.09%  [kernel.kallsyms]         [k] down_read_trylock
+     0.09%  [kernel.kallsyms]         [k] rmqueue_bulk
+     0.09%  [kernel.kallsyms]         [k] free_frozen_page_commit.isra.0
+     0.07%  [kernel.kallsyms]         [k] lru_add
+     0.07%  [kernel.kallsyms]         [k] set_pte_range
+     0.07%  [kernel.kallsyms]         [k] propagate_protected_usage
+     0.07%  [kernel.kallsyms]         [k] invalid_folio_referenced_vma
+     0.07%  [kernel.kallsyms]         [k] lruvec_stat_mod_folio
+     0.07%  [kernel.kallsyms]         [k] _raw_spin_lock
+     0.06%  [kernel.kallsyms]         [k] lru_gen_look_around

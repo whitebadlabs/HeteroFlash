@@ -1,0 +1,4 @@
+ready after 156 s
+{"prompt": 0, "n": 48, "tps": 0.8439782787285672, "pp_ms": 170569.378, "draft_n": null, "draft_acc": null, "text": "We need answer user. Need explain difference food chain vs food web, with two concrete examples of each. Need be clear. Could provide definitions, compare linear vs interconnected. Examples: food chain: grassland: grass -> grasshopper -> frog -> || "}
+{"prompt": 1, "n": 48, "tps": 0.772243428610975, "pp_ms": 70400.934, "draft_n": null, "draft_acc": null, "text": "We need answer math. Need solve. Need be careful. User asks \"A train leaves at 9:40 and travels 210 km at 84 km/h. A second train leaves at 10:05 on the same track at || "}
+SUMMARY {"load_s": 156.08527898788452, "decode_tps_median": 0.8439782787285672, "ttft_ms_median": null}

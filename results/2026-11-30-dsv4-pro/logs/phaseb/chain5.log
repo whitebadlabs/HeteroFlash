@@ -1,0 +1,6 @@
+21:08:07 chain5 start
+21:17:41 done sp2 SUMMARY {"load_s": 117.06125545501709, "decode_tps_median": 0.506279208674825, "ttft_ms_median": null, "draft_accept": 0.6888888888888889} vram=164110
+21:26:19 done nosp2 SUMMARY {"load_s": 156.08527898788452, "decode_tps_median": 0.8439782787285672, "ttft_ms_median": null} vram=153138
+21:34:22 done sp2k4u4 SUMMARY {"load_s": 126.07911086082458, "decode_tps_median": 0.8023180778753143, "ttft_ms_median": null, "draft_accept": 0.7045454545454546} vram=164118
+21:41:10 done sp2k4 SUMMARY {"load_s": 120.07821941375732, "decode_tps_median": 1.0620074756739843, "ttft_ms_median": null, "draft_accept": 0.625} vram=164110
+21:41:10 chain5 end

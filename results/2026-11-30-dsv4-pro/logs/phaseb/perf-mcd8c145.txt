@@ -1,0 +1,40 @@
+    14.81%  [vdso]                    [.] 0x0000000000000a06
+                       0x7f38b028cd1d
+                       0x7f38b0346d53
+                       0x7f38b134ff95
+                       0x7f38b0257290
+                       0x7f38b04071b2
+                       0x7f38e1e13a03
+    14.56%  libcuda.so.615.71.09      [.] 0x000000000028cd10
+                       0x7f38b1344cc8
+                       0x7f38b028cd1d
+                       0x7f38b0346d53
+                       0x7f38b134ff95
+                       0x7f38b0257290
+                       0x7f38b04071b2
+                       0x7f38e1e13a03
+     6.93%  [kernel.kallsyms]         [k] noop_dirty_folio
+                                  0x7f38e84ac7c2
+     2.09%  [kernel.kallsyms]         [k] gup_fast_pte_range
+                       0x7f38e84ac7c2
+     1.76%  [kernel.kallsyms]         [k] bio_split_io_at
+                                  0x7f38e84ac7c2
+     1.52%  [kernel.kallsyms]         [k] blk_map_iter_next
+                                  0x7f38e84ac7c2
+     1.32%  [kernel.kallsyms]         [k] mod_node_page_state
+                       0x7f38e84ac7c2
+     1.18%  libcuda.so.615.71.09      [.] 0x000000000027f277
+                       0x7f38b037dcf4
+                       0x7f38b028cd5b
+                       0x7f38b0346d53
+                       0x7f38b134ff95
+                       0x7f38b0257290
+                       0x7f38b04071b2
+                       0x7f38e1e13a03
+     1.17%  libcuda.so.615.71.09      [.] 0x000000000027f280
+     0.92%  libcuda.so.615.71.09      [.] 0x000000000027f12a
+     0.90%  [kernel.kallsyms]         [k] gup_fast_folio_allowed
+                       0x7f38e84ac7c2
+     0.89%  libcuda.so.615.71.09      [.] 0x000000000027f28b
+     0.89%  libcuda.so.615.71.09      [.] 0x000000000027f185
+     0.88%  [kernel.kallsyms]         [k] bio_set_pages_dirty

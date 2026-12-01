@@ -1,0 +1,43 @@
+0.00.001.030 I srv  llama_server: initializing ...
+0.00.161.704 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.161.848 I srv  init_listene: The UI is disabled
+0.00.161.850 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.161.922 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.165.006 I srv    load_model: loading model '/data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf'
+hf_budget: K=4 slice=1 union_T=1 renorm=0 mean=- calib=-
+0.00.480.377 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+0.00.490.466 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.03.681.500 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+1.54.884.843 I cmn          init: llama threadpool init, n_threads = 32
+1.54.885.126 I common_speculative_init_result: loading draft model '/data/dsv4/gguf/dsv4pro-0813-dspark.gguf'
+1.59.369.383 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+1.59.369.409 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'
+1.59.369.410 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00
+1.59.369.411 I common_speculative_impl_draft_dflash: - block_size=5, mask_token_id=128799, n_extract=3
+1.59.369.413 I common_speculative_impl_draft_dspark: - sample_from_anchor=true, has_markov_context=false
+1.59.369.555 I init: DFlash target features via device buffer
+1.59.483.539 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+1.59.483.818 I srv  server_run_i: model loaded
+1.59.484.280 I srv  server_on_li: listening on http://127.0.0.1:18290
+2.00.002.159 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2.00.002.249 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+2.05.010.687 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =      1, progress = 0.04, t =   5.01 s / 0.20 tokens per second
+3.53.084.300 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     19, progress = 0.83, t = 113.06 s / 0.17 tokens per second
+5.21.254.748 I slot print_timing: id  0 | task 0 | prompt eval time =  121526.82 ms /    23 tokens ( 5283.77 ms per token,     0.19 tokens per second)
+5.21.254.753 I slot print_timing: id  0 | task 0 |        eval time =   79725.52 ms /    48 tokens ( 1696.29 ms per token,     0.59 tokens per second)
+5.21.254.753 I slot print_timing: id  0 | task 0 |       total time =  201252.34 ms /    71 tokens
+5.21.254.758 I slot print_timing: id  0 | task 0 |    graphs reused =         16
+5.21.254.759 I slot print_timing: id  0 | task 0 |   graph reallocs =          3    /     0        (same size) / (changed size)
+5.21.254.848 I slot print_timing: id  0 | task 0 | draft acceptance = 0.50000 (   27 accepted /    54 generated), mean len =  2.42
+5.21.255.239 I slot      release: id  0 | task 0 | stop processing: n_tokens = 70, truncated = 0
+5.21.277.674 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 70, t_last = 252778426315
+5.21.283.287 I slot launch_slot_: id  0 | task 24 | processing task, is_child = 0
+5.44.640.631 I slot print_timing: id  0 | task 24 | prompt processing, n_tokens =     49, progress = 0.92, t =  23.35 s / 2.10 tokens per second
+6.43.863.971 I slot print_timing: id  0 | task 24 | prompt eval time =   38324.84 ms /    53 tokens (  723.11 ms per token,     1.38 tokens per second)
+6.43.863.974 I slot print_timing: id  0 | task 24 |        eval time =   44255.81 ms /    48 tokens (  941.61 ms per token,     1.06 tokens per second)
+6.43.863.974 I slot print_timing: id  0 | task 24 |       total time =   82580.65 ms /   101 tokens
+6.43.863.975 I slot print_timing: id  0 | task 24 |    graphs reused =         29
+6.43.863.982 I slot print_timing: id  0 | task 24 |   graph reallocs =          4    /     0        (same size) / (changed size)
+6.43.863.985 I slot print_timing: id  0 | task 24 | draft acceptance = 0.78571 (   33 accepted /    42 generated), mean len =  3.36
+6.43.864.199 I slot      release: id  0 | task 24 | stop processing: n_tokens = 100, truncated = 0
+6.45.378.275 I srv    operator(): operator(): cleaning up before exit...

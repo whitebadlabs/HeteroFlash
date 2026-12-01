@@ -1,0 +1,9 @@
+22:47:38 w2d start
+22:56:35 kl mcallstock rc=0 537s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 2.647469 ± 0.058388;Mean PPL(Q)/PPL(base) : 1.001908 ± 0.005987;Mean PPL(Q)-PPL(base) : 0.005041 ± 0.015809;Mean KLD: 0.077367 ± 0.003363;Same top p: 92.904 ± 0.284 %;
+22:59:46 prof mcd8r150 rc=0 PROF {"tokens": 93, "s": 20.922653675079346, "tok_s": 4.4449428568791385, "ms_per_tok": 224.9747706997779, "md0_GB_per_tok": 2.2723959246451613, "md0_GBps": 10.100670033252776, "majflt_per_tok": 16.666666666666668, "cpu_cores_busy": 0.7422576620143336, "text": "We need answer detailed. Need explain modern CPU out-of-order execution covering reorder buffer, register renaming, branch prediction. Nee
+23:00:19 w2d start
+23:00:19 skip mcallstock
+23:03:07 prof mcd8r150 rc=0 PROF {"tokens": 93, "s": 20.93311071395874, "tok_s": 4.442722406182336, "ms_per_tok": 225.08721197805096, "md0_GB_per_tok": 2.272544701935484, "md0_GBps": 10.09628526633973, "majflt_per_tok": 64.04301075268818, "cpu_cores_busy": 0.7371097497569183, "text": "We need answer detailed. Need explain modern CPU out-of-order execution covering reorder buffer, register renaming, branch prediction. Need li
+23:10:13 done mcd8r150 SUMMARY {"load_s": 121.48618197441101, "decode_tps_median": 3.7563449261330755, "ttft_ms_median": 156548.024} vram=169640
+23:16:22 done mcd8r150k4 SUMMARY {"load_s": 121.74918985366821, "decode_tps_median": 5.996317495570379, "ttft_ms_median": 154142.206} vram=169688
+23:16:22 w2d end

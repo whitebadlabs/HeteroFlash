@@ -1,0 +1,40 @@
+    16.12%  libcuda.so.615.71.09      [.] 0x000000000028cd10
+                       0x780d86aa8ccc
+                       0x780d87b44bb8
+                       0x780d87b45008
+                       0x780d86a8cd1d
+                       0x780d86b46d53
+                       0x780d87b4ff95
+                       0x780d86a57290
+                       0x780d86c071b2
+                       0x780db8613a03
+    14.71%  [vdso]                    [.] 0x0000000000000a06
+     3.41%  [kernel.kallsyms]         [k] noop_dirty_folio
+                       0x780dbecac7c2
+     2.14%  [kernel.kallsyms]         [k] bio_split_io_at
+                                  0x780dbecac7c2
+     1.70%  [kernel.kallsyms]         [k] gup_fast_pte_range
+                       0x780dbecac7c2
+     1.06%  libcuda.so.615.71.09      [.] 0x000000000027f280
+     1.03%  [kernel.kallsyms]         [k] blk_map_iter_next
+     1.00%  libcuda.so.615.71.09      [.] 0x000000000027f287
+     0.97%  libcuda.so.615.71.09      [.] 0x000000000027f114
+     0.97%  [kernel.kallsyms]         [k] try_get_folio
+     0.94%  libcuda.so.615.71.09      [.] 0x000000000027f11f
+     0.92%  libcuda.so.615.71.09      [.] 0x000000000027f28b
+     0.91%  [kernel.kallsyms]         [k] gup_fast_folio_allowed
+                       0x780dbecac7c2
+     0.90%  libcuda.so.615.71.09      [.] 0x000000000027f138
+     0.88%  [kernel.kallsyms]         [k] bio_set_pages_dirty
+                       0x780dbecac7c2
+     0.85%  libcuda.so.615.71.09      [.] 0x000000000027f277
+     0.83%  libcuda.so.615.71.09      [.] 0x000000000027f270
+     0.82%  libcuda.so.615.71.09      [.] 0x000000000027f100
+     0.81%  libcuda.so.615.71.09      [.] 0x000000000027f1a1
+     0.81%  libcuda.so.615.71.09      [.] 0x000000000027f198
+     0.78%  libcuda.so.615.71.09      [.] 0x000000000027f194
+     0.77%  libcuda.so.615.71.09      [.] 0x000000000027f18d
+     0.77%  libcuda.so.615.71.09      [.] 0x000000000027f12a
+     0.75%  libcuda.so.615.71.09      [.] 0x000000000027f19c
+     0.73%  libcuda.so.615.71.09      [.] 0x000000000027f181
+     0.71%  libcuda.so.615.71.09      [.] 0x000000000027f178

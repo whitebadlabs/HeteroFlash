@@ -1,0 +1,7 @@
+ready after 99 s
+{"prompt": 0, "n": 48, "tps": 1.23747393340147, "pp_ms": 29266.427, "draft_n": null, "draft_acc": null, "text": "We need answer user asks: \"Explain the difference between a food chain and a food web, with two concrete examples of each.\"\n\nNeed produce clear explanation. Need include difference: food chain linear single pathway energy flow; food web interconnected multiple chains || "}
+{"prompt": 1, "n": 48, "tps": 1.3583790295410734, "pp_ms": 39727.486, "draft_n": null, "draft_acc": null, "text": "We need answer math. Need solve. User asks \"A train leaves at 9:40 and travels 210 km at 84 km/h. A second train leaves at 10:05 on the same track at 105 km/h || "}
+{"prompt": 2, "n": 48, "tps": 1.3007474869973683, "pp_ms": 26110.788, "draft_n": null, "draft_acc": null, "text": "We need answer user asks: \"Write a Python function that returns the n-th prime number, with a docstring and two unit tests.\"\n\nWe need provide code. Likely include function nth_prime(n) and tests using unittest or simple asserts || "}
+{"prompt": 3, "n": 48, "tps": 1.2267256859184472, "pp_ms": 32487.603, "draft_n": null, "draft_acc": null, "text": "Hmm, the user wants a short story, around 300 words, about a lighthouse keeper finding a message in a bottle. The core elements are clear: a lighthouse keeper, a message in a bottle, and a narrative arc within a || "}
+{"prompt_n": 2048, "prompt_ms": 123938.672}
+SUMMARY {"load_s": 99.05055546760559, "decode_tps_median": 1.3007474869973683, "ttft_ms_median": 123938.672}

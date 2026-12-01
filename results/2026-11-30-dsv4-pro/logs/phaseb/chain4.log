@@ -1,0 +1,4 @@
+20:49:04 chain4 start
+20:59:37 done mc0k4 SUMMARY {"load_s": 99.04656410217285, "decode_tps_median": 2.5952426441436414, "ttft_ms_median": 374214.671} vram=167560
+21:07:59 done mc0ub SUMMARY {"load_s": 99.05055546760559, "decode_tps_median": 1.3007474869973683, "ttft_ms_median": 123938.672} vram=169020
+21:07:59 chain4 end

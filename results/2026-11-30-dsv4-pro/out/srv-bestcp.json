@@ -1,0 +1,54 @@
+{
+ "load_s": 133.14828395843506,
+ "decode": [
+  {
+   "prompt": 0,
+   "n": 48,
+   "tps": 3.440051791077604,
+   "pp_ms": 8627.449,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user asks: \"Explain the difference between a food chain and a food web, with two concrete examples of each.\"\n\nNeed produce clear explanation. Need include difference: food chain linear single pathway energy flow; food web interconnected multiple chains || "
+  },
+  {
+   "prompt": 1,
+   "n": 48,
+   "tps": 3.6583431317254167,
+   "pp_ms": 19165.426,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer math. Need solve. User asks \"A train leaves at 9:40 and travels 210 km at 84 km/h. A second train leaves at 10:05 on the same track at 105 km/h || "
+  },
+  {
+   "prompt": 2,
+   "n": 48,
+   "tps": 3.8978310477668416,
+   "pp_ms": 7050.455,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user asks: \"Write a Python function that returns the n-th prime number, with a docstring and two unit tests.\"\n\nWe need provide code. Likely include function nth_prime(n) and tests using unittest or simple asserts || "
+  },
+  {
+   "prompt": 3,
+   "n": 48,
+   "tps": 3.863041216184006,
+   "pp_ms": 7936.565,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "Hmm, the user wants a short story, around 300 words, about a lighthouse keeper finding a message in a bottle. The core elements are clear: a lighthouse keeper, a message in a bottle, and a narrative arc within a || "
+  }
+ ],
+ "ttft": [
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 50620.02
+  }
+ ],
+ "decode_tps_median": 3.863041216184006,
+ "ttft_ms_median": 50620.02,
+ "tag": "bestcp",
+ "env": "HF_MC_PAR=16 HF_MC_DIO=1 HF_MC_RAM_GIB=150 HF_CP_DIO=1",
+ "args": "-m /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf -c 4096 -t 32 -nr --no-warmup -fit off -ngl 99 -cmoe --moe-cache-cpu-share 0 --moe-cache-mib 145000 -b 2048 -ub 2048",
+ "vram_mib_max": 184602,
+ "wall_s": 290
+}

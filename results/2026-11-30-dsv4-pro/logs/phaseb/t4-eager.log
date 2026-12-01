@@ -1,0 +1,168 @@
+Running as unit: dsv4-t4e.service; invocation ID: 43540918387f4de28e9d7091af5e7c93
+INFO:hf-to-gguf:Loading model: trunc4
+INFO:hf-to-gguf:Model architecture: DeepseekV4ForCausalLM
+INFO:hf-to-gguf:gguf: loading model weight map from 'model.safetensors.index.json'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00001-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00002-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00003-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00004-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00005-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00063-of-00066.safetensors'
+INFO:hf-to-gguf:heuristics detected bfloat16 tensor dtype, setting --outtype bf16
+INFO:gguf.gguf_writer:gguf: This GGUF file is for Little Endian only
+INFO:hf-to-gguf:Exporting model...
+INFO:hf-to-gguf:blk.0.ffn_gate_tid2eid.weight: converted hash routing table to I32, shape = {6, 129280}
+INFO:hf-to-gguf:blk.1.ffn_gate_tid2eid.weight: converted hash routing table to I32, shape = {6, 129280}
+INFO:hf-to-gguf:blk.2.ffn_gate_tid2eid.weight: converted hash routing table to I32, shape = {6, 129280}
+INFO:hf-to-gguf:blk.0.ffn_gate_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.0.ffn_down_exps.weight: repacked routed experts to MXFP4, shape = {3072, 7168, 384}
+INFO:hf-to-gguf:blk.0.ffn_up_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.1.ffn_gate_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.1.ffn_down_exps.weight: repacked routed experts to MXFP4, shape = {3072, 7168, 384}
+INFO:hf-to-gguf:blk.1.ffn_up_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.2.ffn_gate_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.2.ffn_down_exps.weight: repacked routed experts to MXFP4, shape = {3072, 7168, 384}
+INFO:hf-to-gguf:blk.2.ffn_up_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.3.ffn_gate_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.3.ffn_down_exps.weight: repacked routed experts to MXFP4, shape = {3072, 7168, 384}
+INFO:hf-to-gguf:blk.3.ffn_up_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:token_embd.weight,                   torch.bfloat16 --> BF16, shape = {7168, 129280}
+INFO:hf-to-gguf:blk.0.attn_sinks.weight,             torch.float32 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.0.attn_compressor_ape.weight,    torch.float32 --> F32, shape = {512, 128}
+INFO:hf-to-gguf:blk.0.attn_compressor_norm.weight,   torch.bfloat16 --> F32, shape = {512}
+INFO:hf-to-gguf:blk.0.attn_compressor_gate.weight,   torch.bfloat16 --> BF16, shape = {7168, 512}
+INFO:hf-to-gguf:blk.0.attn_compressor_kv.weight,     torch.bfloat16 --> BF16, shape = {7168, 512}
+INFO:hf-to-gguf:blk.0.attn_kv_a_norm.weight,         torch.bfloat16 --> F32, shape = {512}
+INFO:hf-to-gguf:blk.0.attn_q_a_norm.weight,          torch.bfloat16 --> F32, shape = {1536}
+INFO:hf-to-gguf:blk.0.attn_kv.weight,                torch.float32 --> Q8_0, shape = {7168, 512}
+INFO:hf-to-gguf:blk.0.attn_output_a.weight,          torch.float32 --> Q8_0, shape = {4096, 16384}
+INFO:hf-to-gguf:blk.0.attn_output_b.weight,          torch.float32 --> Q8_0, shape = {16384, 7168}
+INFO:hf-to-gguf:blk.0.attn_q_a.weight,               torch.float32 --> Q8_0, shape = {7168, 1536}
+INFO:hf-to-gguf:blk.0.attn_q_b.weight,               torch.float32 --> Q8_0, shape = {1536, 65536}
+INFO:hf-to-gguf:blk.0.attn_norm.weight,              torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.0.ffn_gate_inp.weight,           torch.bfloat16 --> BF16, shape = {7168, 384}
+INFO:hf-to-gguf:blk.0.ffn_gate_shexp.weight,         torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.0.ffn_down_shexp.weight,         torch.float32 --> Q8_0, shape = {3072, 7168}
+INFO:hf-to-gguf:blk.0.ffn_up_shexp.weight,           torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.0.ffn_norm.weight,               torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.0.hc_attn_base.weight,           torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.0.hc_attn_fn.weight,             torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.0.hc_attn_scale.weight,          torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:blk.0.hc_ffn_base.weight,            torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.0.hc_ffn_fn.weight,              torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.0.hc_ffn_scale.weight,           torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:blk.1.attn_sinks.weight,             torch.float32 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.1.attn_compressor_ape.weight,    torch.float32 --> F32, shape = {512, 128}
+INFO:hf-to-gguf:blk.1.attn_compressor_norm.weight,   torch.bfloat16 --> F32, shape = {512}
+INFO:hf-to-gguf:blk.1.attn_compressor_gate.weight,   torch.bfloat16 --> BF16, shape = {7168, 512}
+INFO:hf-to-gguf:blk.1.attn_compressor_kv.weight,     torch.bfloat16 --> BF16, shape = {7168, 512}
+INFO:hf-to-gguf:blk.1.attn_kv_a_norm.weight,         torch.bfloat16 --> F32, shape = {512}
+INFO:hf-to-gguf:blk.1.attn_q_a_norm.weight,          torch.bfloat16 --> F32, shape = {1536}
+INFO:hf-to-gguf:blk.1.attn_kv.weight,                torch.float32 --> Q8_0, shape = {7168, 512}
+INFO:hf-to-gguf:blk.1.attn_output_a.weight,          torch.float32 --> Q8_0, shape = {4096, 16384}
+INFO:hf-to-gguf:blk.1.attn_output_b.weight,          torch.float32 --> Q8_0, shape = {16384, 7168}
+INFO:hf-to-gguf:blk.1.attn_q_a.weight,               torch.float32 --> Q8_0, shape = {7168, 1536}
+INFO:hf-to-gguf:blk.1.attn_q_b.weight,               torch.float32 --> Q8_0, shape = {1536, 65536}
+INFO:hf-to-gguf:blk.1.attn_norm.weight,              torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.1.ffn_gate_inp.weight,           torch.bfloat16 --> BF16, shape = {7168, 384}
+INFO:hf-to-gguf:blk.1.ffn_gate_shexp.weight,         torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.1.ffn_down_shexp.weight,         torch.float32 --> Q8_0, shape = {3072, 7168}
+INFO:hf-to-gguf:blk.1.ffn_up_shexp.weight,           torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.1.ffn_norm.weight,               torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.1.hc_attn_base.weight,           torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.1.hc_attn_fn.weight,             torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.1.hc_attn_scale.weight,          torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:blk.1.hc_ffn_base.weight,            torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.1.hc_ffn_fn.weight,              torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.1.hc_ffn_scale.weight,           torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:blk.2.attn_sinks.weight,             torch.float32 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.2.attn_compressor_ape.weight,    torch.float32 --> F32, shape = {1024, 4}
+INFO:hf-to-gguf:blk.2.attn_compressor_norm.weight,   torch.bfloat16 --> F32, shape = {512}
+INFO:hf-to-gguf:blk.2.attn_compressor_gate.weight,   torch.bfloat16 --> BF16, shape = {7168, 1024}
+INFO:hf-to-gguf:blk.2.attn_compressor_kv.weight,     torch.bfloat16 --> BF16, shape = {7168, 1024}
+INFO:hf-to-gguf:blk.2.indexer_compressor_ape.weight, torch.float32 --> F32, shape = {256, 4}
+INFO:hf-to-gguf:blk.2.indexer_compressor_norm.weight, torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.2.indexer_compressor_gate.weight, torch.bfloat16 --> BF16, shape = {7168, 256}
+INFO:hf-to-gguf:blk.2.indexer_compressor_kv.weight,  torch.bfloat16 --> BF16, shape = {7168, 256}
+INFO:hf-to-gguf:blk.2.indexer.proj.weight,           torch.bfloat16 --> BF16, shape = {7168, 64}
+INFO:hf-to-gguf:blk.2.indexer.attn_q_b.weight,       torch.float32 --> Q8_0, shape = {1536, 8192}
+INFO:hf-to-gguf:blk.2.attn_kv_a_norm.weight,         torch.bfloat16 --> F32, shape = {512}
+INFO:hf-to-gguf:blk.2.attn_q_a_norm.weight,          torch.bfloat16 --> F32, shape = {1536}
+INFO:hf-to-gguf:blk.2.attn_kv.weight,                torch.float32 --> Q8_0, shape = {7168, 512}
+INFO:hf-to-gguf:blk.2.attn_output_a.weight,          torch.float32 --> Q8_0, shape = {4096, 16384}
+INFO:hf-to-gguf:blk.2.attn_output_b.weight,          torch.float32 --> Q8_0, shape = {16384, 7168}
+INFO:hf-to-gguf:blk.2.attn_q_a.weight,               torch.float32 --> Q8_0, shape = {7168, 1536}
+INFO:hf-to-gguf:blk.2.attn_q_b.weight,               torch.float32 --> Q8_0, shape = {1536, 65536}
+INFO:hf-to-gguf:blk.2.attn_norm.weight,              torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.2.ffn_gate_inp.weight,           torch.bfloat16 --> BF16, shape = {7168, 384}
+INFO:hf-to-gguf:blk.2.ffn_gate_shexp.weight,         torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.2.ffn_down_shexp.weight,         torch.float32 --> Q8_0, shape = {3072, 7168}
+INFO:hf-to-gguf:blk.2.ffn_up_shexp.weight,           torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.2.ffn_norm.weight,               torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.2.hc_attn_base.weight,           torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.2.hc_attn_fn.weight,             torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.2.hc_attn_scale.weight,          torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:blk.2.hc_ffn_base.weight,            torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.2.hc_ffn_fn.weight,              torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.2.hc_ffn_scale.weight,           torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:blk.3.attn_sinks.weight,             torch.float32 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.3.attn_compressor_ape.weight,    torch.float32 --> F32, shape = {512, 128}
+INFO:hf-to-gguf:blk.3.attn_compressor_norm.weight,   torch.bfloat16 --> F32, shape = {512}
+INFO:hf-to-gguf:blk.3.attn_compressor_gate.weight,   torch.bfloat16 --> BF16, shape = {7168, 512}
+INFO:hf-to-gguf:blk.3.attn_compressor_kv.weight,     torch.bfloat16 --> BF16, shape = {7168, 512}
+INFO:hf-to-gguf:blk.3.attn_kv_a_norm.weight,         torch.bfloat16 --> F32, shape = {512}
+INFO:hf-to-gguf:blk.3.attn_q_a_norm.weight,          torch.bfloat16 --> F32, shape = {1536}
+INFO:hf-to-gguf:blk.3.attn_kv.weight,                torch.float32 --> Q8_0, shape = {7168, 512}
+INFO:hf-to-gguf:blk.3.attn_output_a.weight,          torch.float32 --> Q8_0, shape = {4096, 16384}
+INFO:hf-to-gguf:blk.3.attn_output_b.weight,          torch.float32 --> Q8_0, shape = {16384, 7168}
+INFO:hf-to-gguf:blk.3.attn_q_a.weight,               torch.float32 --> Q8_0, shape = {7168, 1536}
+INFO:hf-to-gguf:blk.3.attn_q_b.weight,               torch.float32 --> Q8_0, shape = {1536, 65536}
+INFO:hf-to-gguf:blk.3.attn_norm.weight,              torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.3.exp_probs_b.bias,              torch.float32 --> F32, shape = {384}
+INFO:hf-to-gguf:blk.3.ffn_gate_inp.weight,           torch.bfloat16 --> BF16, shape = {7168, 384}
+INFO:hf-to-gguf:blk.3.ffn_gate_shexp.weight,         torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.3.ffn_down_shexp.weight,         torch.float32 --> Q8_0, shape = {3072, 7168}
+INFO:hf-to-gguf:blk.3.ffn_up_shexp.weight,           torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.3.ffn_norm.weight,               torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.3.hc_attn_base.weight,           torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.3.hc_attn_fn.weight,             torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.3.hc_attn_scale.weight,          torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:blk.3.hc_ffn_base.weight,            torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.3.hc_ffn_fn.weight,              torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.3.hc_ffn_scale.weight,           torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:output_hc_base.weight,               torch.float32 --> F32, shape = {4}
+INFO:hf-to-gguf:output_hc_fn.weight,                 torch.float32 --> F32, shape = {28672, 4}
+INFO:hf-to-gguf:output_hc_scale.weight,              torch.float32 --> F32, shape = {1}
+INFO:hf-to-gguf:output.weight,                       torch.bfloat16 --> BF16, shape = {7168, 129280}
+INFO:hf-to-gguf:output_norm.weight,                  torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:Set meta model
+INFO:hf-to-gguf:Set model parameters
+INFO:hf-to-gguf:gguf: context length = 1048576
+INFO:hf-to-gguf:gguf: embedding length = 7168
+INFO:hf-to-gguf:gguf: head count = 128
+INFO:hf-to-gguf:gguf: key-value head count = 1
+INFO:hf-to-gguf:gguf: rope scaling type = YARN
+INFO:hf-to-gguf:gguf: rope theta = 10000
+INFO:hf-to-gguf:gguf: rms norm epsilon = 1e-06
+INFO:hf-to-gguf:gguf: expert count = 384
+INFO:hf-to-gguf:gguf: experts used count = 6
+INFO:hf-to-gguf:gguf: expert score gating function = sqrtsoftplus
+INFO:hf-to-gguf:gguf: file type = 38
+INFO:hf-to-gguf:Set model quantization version
+INFO:hf-to-gguf:Set model tokenizer
+INFO:gguf.vocab:Adding 127741 merge(s).
+INFO:gguf.vocab:Setting special token type bos to 0
+INFO:gguf.vocab:Setting special token type eos to 1
+INFO:gguf.vocab:Setting special token type pad to 1
+INFO:gguf.vocab:Setting add_bos_token to False
+INFO:gguf.vocab:Setting add_eos_token to False
+INFO:gguf.vocab:Setting clean_spaces to False
+INFO:gguf.gguf_writer:Writing the following files:
+INFO:gguf.gguf_writer:/data/dsv4/gguf/t4-eager.gguf: n_tensors = 124, total_size = 59.3G
+INFO:hf-to-gguf:Model successfully exported to /data/dsv4/gguf/t4-eager.gguf
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 28.092s
+             CPU time consumed: 2min 52.258s
+                   Memory peak: 16G (swap: 0B)
+CONVERT_RC=0

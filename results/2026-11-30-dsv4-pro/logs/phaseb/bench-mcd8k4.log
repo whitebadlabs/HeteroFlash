@@ -1,0 +1,7 @@
+ready after 96 s
+{"prompt": 0, "n": 48, "tps": 5.380985817209743, "pp_ms": 6120.457, "draft_n": null, "draft_acc": null, "text": "We need answer user. Need explain difference food chain vs food web, with two concrete examples of each. Need be clear. Food chain linear sequence of energy transfer one organism per trophic level. Food web interconnected network of multiple chains showing feeding relationships || "}
+{"prompt": 1, "n": 48, "tps": 5.433476387903509, "pp_ms": 26421.145, "draft_n": null, "draft_acc": null, "text": "We need answer math. Need solve. Need think carefully. Problem: Train leaves at 9:40 travels 210 km at 84 km/h. Second train leaves at 10:05 same track at 105 km/h. When || "}
+{"prompt": 2, "n": 48, "tps": 5.3831601692877875, "pp_ms": 4439.677, "draft_n": null, "draft_acc": null, "text": "We need answer user asks: \"Write a Python function that returns the n-th prime number, with a docstring and two unit tests.\" Need provide code. Likely include function nth_prime(n), docstring, and two unit tests maybe || "}
+{"prompt": 3, "n": 48, "tps": 4.768680443215365, "pp_ms": 5403.51, "draft_n": null, "draft_acc": null, "text": "Hmm, the user wants a short story around 300 words about a lighthouse keeper finding a message in a bottle. I need to create a narrative that's concise but evocative, fitting the word limit. The core elements are the keeper, || "}
+{"prompt_n": 2048, "prompt_ms": 104262.283}
+SUMMARY {"load_s": 96.33277416229248, "decode_tps_median": 5.3831601692877875, "ttft_ms_median": 104262.283}

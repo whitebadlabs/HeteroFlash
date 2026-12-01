@@ -1,0 +1,44 @@
+0.00.161.859 I srv  llama_server: initializing ...
+0.00.161.872 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.162.016 I srv  init_listene: The UI is disabled
+0.00.162.017 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.162.091 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.165.157 I srv    load_model: loading model '/data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf'
+0.00.367.156 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+1.32.355.294 I cmn          init: llama threadpool init, n_threads = 32
+hf_mc: stat=610 par=8 stage=2048 MiB
+hf_mc: staging 2048 MiB for CUDA0 (pinned)
+hf_mc: O_DIRECT /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf fd=61
+hf_mc: staging 2048 MiB for CUDA1 (pinned)
+1.34.100.212 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+1.34.113.862 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+1.34.114.056 I srv  server_run_i: model loaded
+1.34.114.443 I srv  server_on_li: listening on http://127.0.0.1:18290
+1.35.054.180 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+1.35.054.255 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+1.39.653.383 I slot print_timing: id  0 | task 0 | prompt eval time =     784.67 ms /     1 tokens (  784.67 ms per token,     1.27 tokens per second)
+1.39.653.386 I slot print_timing: id  0 | task 0 |        eval time =    3814.38 ms /     8 tokens (  544.91 ms per token,     1.84 tokens per second)
+1.39.653.387 I slot print_timing: id  0 | task 0 |       total time =    4599.05 ms /     9 tokens
+1.39.653.392 I slot print_timing: id  0 | task 0 |    graphs reused =          7
+1.39.653.393 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.39.653.482 I slot      release: id  0 | task 0 | stop processing: n_tokens = 8, truncated = 0
+1.39.676.916 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 8, t_last = 254883166213
+1.39.682.144 I slot launch_slot_: id  0 | task 9 | processing task, is_child = 0
+hf_mc: 610 cb (610 small) wall 7.30 s | in callback 4.31 s: sync 0.01 plan 0.000 fetch+upload 4.30 | 70150.5 MiB uploaded, hits 1565 misses 2096 (42.7%)
+1.48.119.320 I slot print_timing: id  0 | task 9 | prompt processing, n_tokens =     26, progress = 0.87, t =   8.44 s / 3.08 tokens per second
+hf_mc: 1220 cb (549 small) wall 12.10 s | in callback 8.40 s: sync 0.01 plan 0.001 fetch+upload 8.40 | 161285.9 MiB uploaded, hits 3149 misses 4819 (39.5%)
+hf_mc: 1830 cb (610 small) wall 3.25 s | in callback 2.03 s: sync 0.00 plan 0.000 fetch+upload 2.03 | 37451.5 MiB uploaded, hits 2541 misses 1119 (69.4%)
+hf_mc: 2440 cb (610 small) wall 2.97 s | in callback 1.84 s: sync 0.00 plan 0.000 fetch+upload 1.84 | 33468.8 MiB uploaded, hits 2660 misses 1000 (72.7%)
+hf_mc: 3050 cb (610 small) wall 2.36 s | in callback 1.42 s: sync 0.00 plan 0.000 fetch+upload 1.41 | 25335.8 MiB uploaded, hits 2903 misses 757 (79.3%)
+hf_mc: 3660 cb (610 small) wall 2.45 s | in callback 1.49 s: sync 0.00 plan 0.000 fetch+upload 1.48 | 26339.9 MiB uploaded, hits 2873 misses 787 (78.5%)
+hf_mc: 4270 cb (610 small) wall 1.92 s | in callback 1.11 s: sync 0.00 plan 0.000 fetch+upload 1.11 | 19478.8 MiB uploaded, hits 3078 misses 582 (84.1%)
+hf_mc: 4880 cb (610 small) wall 2.24 s | in callback 1.33 s: sync 0.00 plan 0.000 fetch+upload 1.33 | 23729.3 MiB uploaded, hits 2951 misses 709 (80.6%)
+hf_mc: 5490 cb (610 small) wall 2.65 s | in callback 1.62 s: sync 0.00 plan 0.000 fetch+upload 1.61 | 29318.6 MiB uploaded, hits 2784 misses 876 (76.1%)
+hf_mc: 6100 cb (610 small) wall 2.55 s | in callback 1.54 s: sync 0.00 plan 0.000 fetch+upload 1.54 | 27779.1 MiB uploaded, hits 2830 misses 830 (77.3%)
+2.14.194.083 I slot print_timing: id  0 | task 9 | prompt eval time =    9611.38 ms /    30 tokens (  320.38 ms per token,     3.12 tokens per second)
+2.14.194.086 I slot print_timing: id  0 | task 9 |        eval time =   24900.53 ms /    96 tokens (  262.11 ms per token,     3.82 tokens per second)
+2.14.194.087 I slot print_timing: id  0 | task 9 |       total time =   34511.92 ms /   126 tokens
+2.14.194.088 I slot print_timing: id  0 | task 9 |    graphs reused =        101
+2.14.194.088 I slot print_timing: id  0 | task 9 |   graph reallocs =          1    /     0        (same size) / (changed size)
+2.14.194.295 I slot      release: id  0 | task 9 | stop processing: n_tokens = 125, truncated = 0
+2.31.907.893 I srv    operator(): operator(): cleaning up before exit...

@@ -1,0 +1,40 @@
+    14.40%  libcuda.so.615.71.09      [.] 0x000000000028cd10
+                       0x7731ab6a8ccc
+                       0x7731ac744bb8
+                       0x7731ac745008
+                       0x7731ab68cd1d
+                       0x7731ab746d53
+                       0x7731ac74ff95
+                       0x7731ab657290
+                       0x7731ab8071b2
+                       0x7731dd213a03
+    14.28%  [vdso]                    [.] 0x0000000000000a06
+     4.15%  [kernel.kallsyms]         [k] noop_dirty_folio
+                       0x7731e38ac7c2
+     2.84%  [kernel.kallsyms]         [k] bio_split_io_at
+                                  0x7731e38ac7c2
+     2.58%  [kernel.kallsyms]         [k] gup_fast_pte_range
+                                  0x7731e38ac7c2
+     2.09%  [kernel.kallsyms]         [k] blk_map_iter_next
+                                             0x7731e38ac7c2
+     1.69%  [kernel.kallsyms]         [k] mod_node_page_state
+                       0x7731e38ac7c2
+     1.52%  [kernel.kallsyms]         [k] gup_fast_folio_allowed
+                       0x7731e38ac7c2
+     1.26%  [kernel.kallsyms]         [k] try_grab_folio_fast
+                       0x7731e38ac7c2
+     1.03%  [kernel.kallsyms]         [k] amdv1_map_range
+     0.96%  libcuda.so.615.71.09      [.] 0x000000000027f280
+     0.87%  libcuda.so.615.71.09      [.] 0x000000000027f191
+     0.85%  [kernel.kallsyms]         [k] __map_range_leaf
+     0.78%  libcuda.so.615.71.09      [.] 0x000000000027f114
+     0.76%  libcuda.so.615.71.09      [.] 0x000000000027f277
+     0.74%  libcuda.so.615.71.09      [.] 0x000000000027f103
+     0.74%  [kernel.kallsyms]         [k] __rcu_read_lock
+     0.74%  libcuda.so.615.71.09      [.] 0x000000000027f28b
+     0.74%  [kernel.kallsyms]         [k] try_get_folio
+                       0x7731e38ac7c2
+     0.73%  libcuda.so.615.71.09      [.] 0x000000000027f109
+     0.72%  libcuda.so.615.71.09      [.] 0x000000000027f18d
+     0.71%  libcuda.so.615.71.09      [.] 0x000000000027f270
+     0.70%  libcuda.so.615.71.09      [.] 0x000000000027f17e

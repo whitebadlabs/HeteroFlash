@@ -1,0 +1,57 @@
+2026-11-30T17:19:20Z WINDOW START; deadman armed +6h30m; es before: 17:19:20Z es: es: 1 windows (created Sat Nov 28 23:07:36 2026)  | pid 124931 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 24634452 kB
+2026-11-30T17:19:22Z es stopped
+2026-11-30T17:31:24Z chain1 launched (b0 speed, KL ref/ctl, trace, K-cuts)
+2026-11-30T17:49:03Z chain1 relaunched (kl path fix)
+2026-11-30T17:54:40Z chain2 queued (waits for chain1 end)
+2026-11-30T18:34:02Z chain3 queued (repeats)
+2026-11-30T20:08:04Z chain4 queued
+2026-11-30T20:20:06Z chain5 queued (dspark fixed)
+2026-11-30T21:41:18Z restore_es start (manual-end)
+21:42:56Z v6 start ok=1: 21:42:56Z es: es: 1 windows (created Mon Nov 30 21:41:23 2026)  | pid 1315974 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 239589436 kB
+indexed 129 expert tensors, 175.3 GB mapped
+prefaulted in 92 s
+dense pack: 35 linears, 2.06 GB
+late lane listening on 47202 (item 32 rows, main-thread polling, preemptible single region)
+listening on 47201
+2026-11-30T21:42:56Z restore_es es_swap rc=0; 21:42:56Z es: es: 1 windows (created Mon Nov 30 21:41:23 2026)  | pid 1315974 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 239589908 kB
+2026-11-30T21:52:14Z WINDOW 2 START; deadman +6h30m; es before: 21:52:14Z es: es: 1 windows (created Mon Nov 30 21:41:23 2026)  | pid 1315974 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 184034756 kB
+2026-11-30T21:52:16Z es stopped (w2)
+2026-11-30T21:52:24Z chainw2a launched
+2026-11-30T22:10:23Z chainw2b (O_DIRECT) launched
+2026-11-30T22:16:13Z chainw2c launched
+2026-11-30T22:22:06Z chainw2d (RAM tier) queued
+2026-11-30T23:00:19Z w2d relaunched after RAM-tier race fix
+2026-12-01T00:14:46Z restore_es start (manual-end-w2)
+00:16:23Z v6 start ok=1: 00:16:23Z es: es: 1 windows (created Tue Dec  1 00:14:51 2026)  | pid 1376693 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 250716444 kB
+indexed 129 expert tensors, 175.3 GB mapped
+prefaulted in 92 s
+dense pack: 35 linears, 2.06 GB
+late lane listening on 47202 (item 32 rows, main-thread polling, preemptible single region)
+listening on 47201
+2026-12-01T00:16:23Z restore_es es_swap rc=0; 00:16:23Z es: es: 1 windows (created Tue Dec  1 00:14:51 2026)  | pid 1376693 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 250717088 kB
+2026-12-01T00:22:49Z WINDOW 3 START; deadman +6h30m; es before: 00:22:49Z es: es: 1 windows (created Tue Dec  1 00:14:51 2026)  | pid 1376693 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 184262128 kB
+2026-12-01T00:22:51Z es stopped (w3)
+2026-12-01T00:23:02Z chainw3a launched
+2026-12-01T02:39:49Z restore_es start (manual-end-w3)
+02:41:27Z v6 start ok=1: 02:41:27Z es: es: 1 windows (created Tue Dec  1 02:39:54 2026)  | pid 1602558 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 215903672 kB
+indexed 129 expert tensors, 175.3 GB mapped
+prefaulted in 92 s
+dense pack: 35 linears, 2.06 GB
+late lane listening on 47202 (item 32 rows, main-thread polling, preemptible single region)
+listening on 47201
+2026-12-01T02:41:27Z restore_es es_swap rc=0; 02:41:27Z es: es: 1 windows (created Tue Dec  1 02:39:54 2026)  | pid 1602558 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 215903672 kB
+2026-12-01T12:40:14Z WINDOW odirect-pr START; deadman +3h50m; es before: 12:40:14Z es: es: 1 windows (created Tue Dec  1 02:39:54 2026)  | pid 1602558 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 186994324 kB
+2026-12-01T12:40:17Z es stopped (odirect-pr)
+2026-12-01T12:40:22Z chain odirect launched
+2026-12-01T13:01:33Z chain killed during D-pr16 (KL args bug); chain2 launched
+2026-12-01T13:46:43Z chain2 replaced by chain3 (KL control)
+2026-12-01T14:30:25Z restore_es start (manual-end-odirect)
+2026-12-01T14:34:58Z restore_es start (manual-end-odirect-retry)
+14:36:37Z v6 start ok=1: 14:36:37Z es: es: 1 windows (created Tue Dec  1 14:35:03 2026)  | pid 1745183 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 173815304 kB
+indexed 129 expert tensors, 175.3 GB mapped
+prefaulted in 92 s
+dense pack: 35 linears, 2.06 GB
+late lane listening on 47202 (item 32 rows, main-thread polling, preemptible single region)
+listening on 47201
+2026-12-01T14:36:37Z restore_es es_swap rc=0; 14:36:37Z es: es: 1 windows (created Tue Dec  1 14:35:03 2026)  | pid 1745183 bin /data/ws/dualrt/expert_server_gguf_v6 | ports: $WS_IP:47201 $WS_IP:47202  | Cached: 173815304 kB
+2026-12-01T14:36:41Z WINDOW odirect-pr END; es restored (restore_es retried outside tmux); deadman cancelled

@@ -1,0 +1,2 @@
+Running as unit: dsv4-srv.service; invocation ID: 3b99874048d24730b7dbab4d971628e2
+done b0-first SUMMARY {"load_s": 153.0831334590912, "decode_tps_median": 0.7991432977617466, "ttft_ms_median": null} vram=187462

@@ -1,0 +1,27 @@
+{
+ "load_s": 124.2983136177063,
+ "decode": [
+  {
+   "prompt": 0,
+   "n": 16,
+   "tps": 3.1385480658174454,
+   "pp_ms": 8612.325,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user asks: \"Explain the difference between a food chain and a || "
+  }
+ ],
+ "ttft": [
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 50561.529
+  }
+ ],
+ "decode_tps_median": 3.1385480658174454,
+ "ttft_ms_median": 50561.529,
+ "tag": "bestcp4k",
+ "env": "HF_MC_PAR=16 HF_MC_DIO=1 HF_MC_RAM_GIB=150 HF_CP_DIO=1",
+ "args": "-m /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf -c 4096 -t 32 -nr --no-warmup -fit off -ngl 99 -cmoe --moe-cache-cpu-share 0 --moe-cache-mib 145000 -b 2048 -ub 2048 -b 4096 -ub 4096",
+ "vram_mib_max": 186262,
+ "wall_s": 200
+}

@@ -1,0 +1,167 @@
+0.00.260.338 I srv  llama_server: initializing ...
+0.00.260.351 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.260.482 I srv  init_listene: The UI is disabled
+0.00.260.484 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.260.555 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.263.547 I srv    load_model: loading model '/data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf'
+0.00.467.456 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+1.33.842.050 I cmn          init: llama threadpool init, n_threads = 32
+hf_mc: stat=610 par=8 stage=2048 MiB
+hf_mc: staging 2048 MiB for CUDA0 (pinned)
+hf_mc: RAM tier 17433 slots x 11702272 B = 190.0 GiB pinned
+hf_mc: 23424 expert ranks from /data/dsv4/out/calib.bin.counts.csv
+hf_mc: O_DIRECT /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf fd=61
+hf_mc: RAM tier seeded with 5229 experts (ranks 4000..) in 8.0 s
+hf_mc: staging 2048 MiB for CUDA1 (pinned)
+2.33.528.690 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+2.33.540.473 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+2.33.540.882 I srv  server_run_i: model loaded
+2.33.541.589 I srv  server_on_li: listening on http://127.0.0.1:18290
+2.35.142.597 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2.35.142.693 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+2.42.533.936 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     19, progress = 0.83, t =   7.39 s / 2.57 tokens per second
+hf_mc: RAM tier hits 1179 misses 1581 (42.7%), bypassed 777, miss-cut dropped 926 of 3598 picks
+hf_mc: 610 cb (549 small) wall 70.00 s | in callback 65.17 s: sync 0.01 plan 0.003 fetch+upload 65.16 | 132670.1 MiB uploaded, hits 2367 misses 3964 (37.4%)
+hf_mc: RAM tier hits 1920 misses 2364 (44.8%), bypassed 1173, miss-cut dropped 1480 of 6524 picks
+hf_mc: 1220 cb (610 small) wall 1.20 s | in callback 0.55 s: sync 0.00 plan 0.000 fetch+upload 0.54 | 17002.1 MiB uploaded, hits 2598 misses 508 (83.6%)
+hf_mc: RAM tier hits 2526 misses 3039 (45.4%), bypassed 1485, miss-cut dropped 1940 of 9544 picks
+hf_mc: 1830 cb (610 small) wall 1.08 s | in callback 0.46 s: sync 0.00 plan 0.000 fetch+upload 0.46 | 14291.2 MiB uploaded, hits 2773 misses 427 (86.7%)
+hf_mc: 2440 cb (610 small) wall 1.05 s | in callback 0.47 s: sync 0.00 plan 0.000 fetch+upload 0.47 | 12684.7 MiB uploaded, hits 2847 misses 379 (88.3%)
+hf_mc: 3050 cb (610 small) wall 0.91 s | in callback 0.36 s: sync 0.00 plan 0.000 fetch+upload 0.36 | 10241.4 MiB uploaded, hits 2920 misses 306 (90.5%)
+2.48.286.138 I slot print_timing: id  0 | task 0 | prompt eval time =    7883.69 ms /    23 tokens (  342.77 ms per token,     2.92 tokens per second)
+2.48.286.141 I slot print_timing: id  0 | task 0 |        eval time =    5259.65 ms /    48 tokens (  111.91 ms per token,     8.94 tokens per second)
+2.48.286.141 I slot print_timing: id  0 | task 0 |       total time =   13143.34 ms /    71 tokens
+2.48.286.146 I slot print_timing: id  0 | task 0 |    graphs reused =         46
+2.48.286.146 I slot print_timing: id  0 | task 0 |   graph reallocs =          1    /     0        (same size) / (changed size)
+2.48.286.218 I slot      release: id  0 | task 0 | stop processing: n_tokens = 70, truncated = 0
+2.48.299.844 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 70, t_last = 265240172988
+2.48.305.708 I slot launch_slot_: id  0 | task 51 | processing task, is_child = 0
+3.05.369.089 I slot print_timing: id  0 | task 51 | prompt processing, n_tokens =     49, progress = 0.92, t =  17.06 s / 2.87 tokens per second
+hf_mc: RAM tier hits 4185 misses 5223 (44.5%), bypassed 2709, miss-cut dropped 3519 of 19449 picks
+hf_mc: 3660 cb (610 small) wall 18.15 s | in callback 0.64 s: sync 0.00 plan 0.001 fetch+upload 0.63 | 19947.4 MiB uploaded, hits 3001 misses 596 (83.4%)
+hf_mc: RAM tier hits 4770 misses 6099 (43.9%), bypassed 3153, miss-cut dropped 4117 of 22331 picks
+hf_mc: 4270 cb (610 small) wall 1.20 s | in callback 0.58 s: sync 0.00 plan 0.000 fetch+upload 0.57 | 16299.3 MiB uploaded, hits 2575 misses 487 (84.1%)
+hf_mc: RAM tier hits 5643 misses 7491 (43.0%), bypassed 3678, miss-cut dropped 4878 of 25050 picks
+hf_mc: 4880 cb (610 small) wall 1.66 s | in callback 0.92 s: sync 0.00 plan 0.000 fetch+upload 0.91 | 25268.9 MiB uploaded, hits 2144 misses 755 (74.0%)
+hf_mc: RAM tier hits 6135 misses 8091 (43.1%), bypassed 3969, miss-cut dropped 5492 of 27916 picks
+hf_mc: 5490 cb (610 small) wall 1.00 s | in callback 0.41 s: sync 0.00 plan 0.000 fetch+upload 0.41 | 12182.6 MiB uploaded, hits 2682 misses 364 (88.0%)
+hf_mc: RAM tier hits 6654 misses 8628 (43.5%), bypassed 4194, miss-cut dropped 5943 of 30945 picks
+hf_mc: 6100 cb (610 small) wall 0.96 s | in callback 0.37 s: sync 0.00 plan 0.000 fetch+upload 0.37 | 11781.0 MiB uploaded, hits 2857 misses 352 (89.0%)
+3.11.119.255 I slot print_timing: id  0 | task 51 | prompt eval time =   17359.83 ms /    53 tokens (  327.54 ms per token,     3.05 tokens per second)
+3.11.119.257 I slot print_timing: id  0 | task 51 |        eval time =    5453.71 ms /    48 tokens (  116.04 ms per token,     8.62 tokens per second)
+3.11.119.258 I slot print_timing: id  0 | task 51 |       total time =   22813.54 ms /   101 tokens
+3.11.119.259 I slot print_timing: id  0 | task 51 |    graphs reused =         92
+3.11.119.259 I slot print_timing: id  0 | task 51 |   graph reallocs =          1    /     0        (same size) / (changed size)
+3.11.119.512 I slot      release: id  0 | task 51 | stop processing: n_tokens = 100, truncated = 0
+3.11.129.334 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 100, t_last = 265263006285
+3.11.134.903 I slot launch_slot_: id  0 | task 102 | processing task, is_child = 0
+3.16.261.606 I slot print_timing: id  0 | task 102 | prompt processing, n_tokens =     21, progress = 0.84, t =   5.13 s / 4.10 tokens per second
+hf_mc: RAM tier hits 7629 misses 9327 (45.0%), bypassed 4665, miss-cut dropped 6441 of 34623 picks
+hf_mc: 6710 cb (549 small) wall 6.27 s | in callback 3.92 s: sync 0.00 plan 0.001 fetch+upload 3.91 | 89863.6 MiB uploaded, hits 3756 misses 2685 (58.3%)
+hf_mc: 7320 cb (610 small) wall 1.31 s | in callback 0.67 s: sync 0.00 plan 0.001 fetch+upload 0.66 | 19010.2 MiB uploaded, hits 2498 misses 568 (81.5%)
+hf_mc: RAM tier hits 8796 misses 11103 (44.2%), bypassed 5691, miss-cut dropped 7626 of 40398 picks
+hf_mc: 7930 cb (610 small) wall 1.09 s | in callback 0.50 s: sync 0.00 plan 0.000 fetch+upload 0.50 | 13822.6 MiB uploaded, hits 2656 misses 413 (86.5%)
+hf_mc: RAM tier hits 9276 misses 11796 (44.0%), bypassed 6105, miss-cut dropped 8060 of 43444 picks
+hf_mc: 8540 cb (610 small) wall 1.05 s | in callback 0.46 s: sync 0.00 plan 0.001 fetch+upload 0.46 | 13086.3 MiB uploaded, hits 2835 misses 391 (87.9%)
+hf_mc: 9150 cb (610 small) wall 1.00 s | in callback 0.44 s: sync 0.00 plan 0.000 fetch+upload 0.43 | 11814.5 MiB uploaded, hits 2774 misses 353 (88.7%)
+3.21.840.495 I slot print_timing: id  0 | task 102 | prompt eval time =    5470.23 ms /    25 tokens (  218.81 ms per token,     4.57 tokens per second)
+3.21.840.498 I slot print_timing: id  0 | task 102 |        eval time =    5235.35 ms /    48 tokens (  111.39 ms per token,     8.98 tokens per second)
+3.21.840.498 I slot print_timing: id  0 | task 102 |       total time =   10705.58 ms /    73 tokens
+3.21.840.499 I slot print_timing: id  0 | task 102 |    graphs reused =        138
+3.21.840.500 I slot print_timing: id  0 | task 102 |   graph reallocs =          2    /     0        (same size) / (changed size)
+3.21.840.521 I slot      release: id  0 | task 102 | stop processing: n_tokens = 72, truncated = 0
+3.21.850.309 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.154 (> 0.100 thold), f_keep = 0.056
+3.21.856.198 I slot launch_slot_: id  0 | task 153 | processing task, is_child = 0
+3.28.082.726 I slot print_timing: id  0 | task 153 | prompt processing, n_tokens =     22, progress = 0.85, t =   6.23 s / 3.53 tokens per second
+hf_mc: RAM tier hits 11178 misses 13575 (45.2%), bypassed 7248, miss-cut dropped 9229 of 49931 picks
+hf_mc: 9760 cb (549 small) wall 7.64 s | in callback 4.72 s: sync 0.01 plan 0.002 fetch+upload 4.72 | 113860.7 MiB uploaded, hits 3528 misses 3402 (50.9%)
+hf_mc: RAM tier hits 11970 misses 14391 (45.4%), bypassed 7620, miss-cut dropped 9747 of 52893 picks
+hf_mc: 10370 cb (610 small) wall 1.21 s | in callback 0.55 s: sync 0.00 plan 0.000 fetch+upload 0.54 | 17939.2 MiB uploaded, hits 2606 misses 536 (82.9%)
+hf_mc: 10980 cb (610 small) wall 1.32 s | in callback 0.66 s: sync 0.00 plan 0.000 fetch+upload 0.66 | 18240.5 MiB uploaded, hits 2515 misses 545 (82.2%)
+hf_mc: 11590 cb (610 small) wall 1.28 s | in callback 0.59 s: sync 0.00 plan 0.000 fetch+upload 0.59 | 18776.0 MiB uploaded, hits 2558 misses 561 (82.0%)
+hf_mc: 12200 cb (610 small) wall 1.07 s | in callback 0.47 s: sync 0.00 plan 0.000 fetch+upload 0.46 | 13923.0 MiB uploaded, hits 2727 misses 416 (86.8%)
+3.34.356.419 I slot print_timing: id  0 | task 153 | prompt eval time =    6649.88 ms /    26 tokens (  255.76 ms per token,     3.91 tokens per second)
+3.34.356.421 I slot print_timing: id  0 | task 153 |        eval time =    5850.33 ms /    48 tokens (  124.48 ms per token,     8.03 tokens per second)
+3.34.356.422 I slot print_timing: id  0 | task 153 |       total time =   12500.21 ms /    74 tokens
+3.34.356.423 I slot print_timing: id  0 | task 153 |    graphs reused =        184
+3.34.356.423 I slot print_timing: id  0 | task 153 |   graph reallocs =          3    /     0        (same size) / (changed size)
+3.34.356.518 I slot      release: id  0 | task 153 | stop processing: n_tokens = 73, truncated = 0
+3.34.364.553 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 73, t_last = 265286243289
+3.34.370.254 I slot launch_slot_: id  0 | task 204 | processing task, is_child = 0
+3.39.483.578 I slot print_timing: id  0 | task 204 | prompt processing, n_tokens =     19, progress = 0.83, t =   5.11 s / 3.72 tokens per second
+hf_mc: RAM tier hits 15486 misses 17733 (46.6%), bypassed 9558, miss-cut dropped 11893 of 65363 picks
+hf_mc: 12810 cb (549 small) wall 6.27 s | in callback 3.72 s: sync 0.00 plan 0.001 fetch+upload 3.71 | 93746.0 MiB uploaded, hits 3635 misses 2801 (56.5%)
+hf_mc: 13420 cb (610 small) wall 1.30 s | in callback 0.64 s: sync 0.00 plan 0.000 fetch+upload 0.63 | 18240.5 MiB uploaded, hits 2524 misses 545 (82.2%)
+hf_mc: RAM tier hits 17082 misses 19401 (46.8%), bypassed 10359, miss-cut dropped 13001 of 71215 picks
+hf_mc: 14030 cb (610 small) wall 1.16 s | in callback 0.47 s: sync 0.00 plan 0.000 fetch+upload 0.47 | 18173.5 MiB uploaded, hits 2600 misses 543 (82.7%)
+hf_mc: RAM tier hits 17814 misses 20235 (46.8%), bypassed 10728, miss-cut dropped 13618 of 74078 picks
+hf_mc: 14640 cb (610 small) wall 1.21 s | in callback 0.56 s: sync 0.00 plan 0.000 fetch+upload 0.55 | 17470.7 MiB uploaded, hits 2521 misses 522 (82.8%)
+hf_mc: RAM tier hits 18369 misses 20904 (46.8%), bypassed 11094, miss-cut dropped 14170 of 77006 picks
+hf_mc: 15250 cb (610 small) wall 1.04 s | in callback 0.44 s: sync 0.00 plan 0.000 fetch+upload 0.44 | 13655.2 MiB uploaded, hits 2700 misses 408 (86.9%)
+3.45.335.746 I slot print_timing: id  0 | task 204 | prompt eval time =    5486.89 ms /    23 tokens (  238.56 ms per token,     4.19 tokens per second)
+3.45.335.749 I slot print_timing: id  0 | task 204 |        eval time =    5478.59 ms /    48 tokens (  116.57 ms per token,     8.58 tokens per second)
+3.45.335.797 I slot print_timing: id  0 | task 204 |       total time =   10965.48 ms /    71 tokens
+3.45.335.806 I slot print_timing: id  0 | task 204 |    graphs reused =        230
+3.45.335.806 I slot print_timing: id  0 | task 204 |   graph reallocs =          4    /     0        (same size) / (changed size)
+3.45.335.860 I slot      release: id  0 | task 204 | stop processing: n_tokens = 70, truncated = 0
+3.45.343.479 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 70, t_last = 265297222630
+3.45.348.471 I slot launch_slot_: id  0 | task 255 | processing task, is_child = 0
+3.51.963.350 I slot print_timing: id  0 | task 255 | prompt processing, n_tokens =     23, progress = 0.85, t =   6.61 s / 3.48 tokens per second
+hf_mc: RAM tier hits 19845 misses 21726 (47.7%), bypassed 11724, miss-cut dropped 14682 of 80670 picks
+hf_mc: 15860 cb (549 small) wall 7.73 s | in callback 4.88 s: sync 0.00 plan 0.002 fetch+upload 4.87 | 115199.4 MiB uploaded, hits 3817 misses 3442 (52.6%)
+hf_mc: RAM tier hits 20700 misses 22533 (47.9%), bypassed 12270, miss-cut dropped 15208 of 83624 picks
+hf_mc: 16470 cb (610 small) wall 1.23 s | in callback 0.54 s: sync 0.00 plan 0.001 fetch+upload 0.54 | 18541.7 MiB uploaded, hits 2580 misses 554 (82.3%)
+hf_mc: 17080 cb (610 small) wall 1.37 s | in callback 0.67 s: sync 0.00 plan 0.000 fetch+upload 0.67 | 20449.4 MiB uploaded, hits 2411 misses 611 (79.8%)
+hf_mc: RAM tier hits 22242 misses 24234 (47.9%), bypassed 13326, miss-cut dropped 16320 of 89472 picks
+hf_mc: 17690 cb (610 small) wall 1.08 s | in callback 0.45 s: sync 0.00 plan 0.000 fetch+upload 0.45 | 15730.3 MiB uploaded, hits 2716 misses 470 (85.2%)
+hf_mc: RAM tier hits 23034 misses 24777 (48.2%), bypassed 13677, miss-cut dropped 16732 of 92540 picks
+hf_mc: 18300 cb (610 small) wall 1.02 s | in callback 0.37 s: sync 0.00 plan 0.000 fetch+upload 0.37 | 14893.6 MiB uploaded, hits 2803 misses 445 (86.3%)
+3.57.753.279 I slot print_timing: id  0 | task 255 | prompt eval time =    6975.34 ms /    27 tokens (  258.35 ms per token,     3.87 tokens per second)
+3.57.753.281 I slot print_timing: id  0 | task 255 |        eval time =    5429.46 ms /    48 tokens (  115.52 ms per token,     8.66 tokens per second)
+3.57.753.282 I slot print_timing: id  0 | task 255 |       total time =   12404.80 ms /    75 tokens
+3.57.753.283 I slot print_timing: id  0 | task 255 |    graphs reused =        276
+3.57.753.283 I slot print_timing: id  0 | task 255 |   graph reallocs =          5    /     0        (same size) / (changed size)
+3.57.753.295 I slot      release: id  0 | task 255 | stop processing: n_tokens = 74, truncated = 0
+3.57.758.932 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 74, t_last = 265309640065
+3.57.764.107 I slot launch_slot_: id  0 | task 306 | processing task, is_child = 0
+4.03.907.723 I slot print_timing: id  0 | task 306 | prompt processing, n_tokens =     24, progress = 0.86, t =   6.14 s / 3.91 tokens per second
+hf_mc: 18910 cb (549 small) wall 7.11 s | in callback 4.44 s: sync 0.00 plan 0.001 fetch+upload 4.44 | 104087.8 MiB uploaded, hits 3815 misses 3110 (55.1%)
+hf_mc: 19520 cb (610 small) wall 1.23 s | in callback 0.55 s: sync 0.00 plan 0.000 fetch+upload 0.54 | 17972.7 MiB uploaded, hits 2598 misses 537 (82.9%)
+hf_mc: RAM tier hits 25656 misses 26970 (48.8%), bypassed 15204, miss-cut dropped 18275 of 102133 picks
+hf_mc: 20130 cb (610 small) wall 1.07 s | in callback 0.46 s: sync 0.00 plan 0.000 fetch+upload 0.45 | 14358.1 MiB uploaded, hits 2678 misses 429 (86.2%)
+hf_mc: RAM tier hits 26400 misses 27564 (48.9%), bypassed 15645, miss-cut dropped 18661 of 105227 picks
+hf_mc: 20740 cb (610 small) wall 1.04 s | in callback 0.40 s: sync 0.00 plan 0.000 fetch+upload 0.40 | 14927.1 MiB uploaded, hits 2828 misses 446 (86.4%)
+hf_mc: 21350 cb (610 small) wall 0.99 s | in callback 0.39 s: sync 0.00 plan 0.000 fetch+upload 0.38 | 13320.6 MiB uploaded, hits 2842 misses 398 (87.7%)
+4.09.186.241 I slot print_timing: id  0 | task 306 | prompt eval time =    6501.14 ms /    28 tokens (  232.18 ms per token,     4.31 tokens per second)
+4.09.186.244 I slot print_timing: id  0 | task 306 |        eval time =    4920.99 ms /    48 tokens (  104.70 ms per token,     9.55 tokens per second)
+4.09.186.244 I slot print_timing: id  0 | task 306 |       total time =   11422.12 ms /    76 tokens
+4.09.186.245 I slot print_timing: id  0 | task 306 |    graphs reused =        322
+4.09.186.246 I slot print_timing: id  0 | task 306 |   graph reallocs =          6    /     0        (same size) / (changed size)
+4.09.186.257 I slot      release: id  0 | task 306 | stop processing: n_tokens = 75, truncated = 0
+4.09.191.490 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 75, t_last = 265321073027
+4.09.197.190 I slot launch_slot_: id  0 | task 357 | processing task, is_child = 0
+4.14.674.679 I slot print_timing: id  0 | task 357 | prompt processing, n_tokens =     20, progress = 0.83, t =   5.48 s / 3.65 tokens per second
+hf_mc: RAM tier hits 28404 misses 28893 (49.6%), bypassed 16737, miss-cut dropped 19561 of 111983 picks
+hf_mc: 21960 cb (549 small) wall 6.56 s | in callback 3.93 s: sync 0.00 plan 0.001 fetch+upload 3.92 | 97193.2 MiB uploaded, hits 3881 misses 2904 (57.2%)
+hf_mc: RAM tier hits 29202 misses 29739 (49.5%), bypassed 17289, miss-cut dropped 20181 of 114843 picks
+hf_mc: 22570 cb (610 small) wall 1.24 s | in callback 0.57 s: sync 0.00 plan 0.000 fetch+upload 0.56 | 18340.9 MiB uploaded, hits 2492 misses 548 (82.0%)
+hf_mc: RAM tier hits 29916 misses 30492 (49.5%), bypassed 17790, miss-cut dropped 20802 of 117702 picks
+hf_mc: 23180 cb (610 small) wall 1.15 s | in callback 0.51 s: sync 0.00 plan 0.000 fetch+upload 0.50 | 16366.2 MiB uploaded, hits 2550 misses 489 (83.9%)
+hf_mc: 23790 cb (610 small) wall 0.95 s | in callback 0.31 s: sync 0.00 plan 0.000 fetch+upload 0.30 | 14157.3 MiB uploaded, hits 2865 misses 423 (87.1%)
+hf_mc: 24400 cb (610 small) wall 1.24 s | in callback 0.53 s: sync 0.00 plan 0.000 fetch+upload 0.52 | 19445.3 MiB uploaded, hits 2458 misses 581 (80.9%)
+4.20.327.404 I slot print_timing: id  0 | task 357 | prompt eval time =    5821.86 ms /    24 tokens (  242.58 ms per token,     4.12 tokens per second)
+4.20.327.407 I slot print_timing: id  0 | task 357 |        eval time =    5308.34 ms /    48 tokens (  112.94 ms per token,     8.85 tokens per second)
+4.20.327.407 I slot print_timing: id  0 | task 357 |       total time =   11130.20 ms /    72 tokens
+4.20.327.408 I slot print_timing: id  0 | task 357 |    graphs reused =        368
+4.20.327.409 I slot print_timing: id  0 | task 357 |   graph reallocs =          7    /     0        (same size) / (changed size)
+4.20.327.472 I slot      release: id  0 | task 357 | stop processing: n_tokens = 71, truncated = 0
+4.20.494.642 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 71, t_last = 265332214250
+4.20.499.882 I slot launch_slot_: id  0 | task 408 | processing task, is_child = 0
+5.08.783.110 I slot print_timing: id  0 | task 408 | prompt processing, n_tokens =   2044, progress = 1.00, t =  48.28 s / 42.33 tokens per second
+5.09.323.850 I slot print_timing: id  0 | task 408 | prompt eval time =   48823.94 ms /  2048 tokens (   23.84 ms per token,    41.95 tokens per second)
+5.09.323.853 I slot print_timing: id  0 | task 408 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token,     0.00 tokens per second)
+5.09.323.853 I slot print_timing: id  0 | task 408 |       total time =   48823.94 ms /  2049 tokens
+5.09.323.854 I slot print_timing: id  0 | task 408 |    graphs reused =        368
+5.09.323.855 I slot print_timing: id  0 | task 408 |   graph reallocs =          7    /     0        (same size) / (changed size)
+5.09.329.290 I slot      release: id  0 | task 408 | stop processing: n_tokens = 2048, truncated = 0
+5.12.453.151 I srv    operator(): operator(): cleaning up before exit...

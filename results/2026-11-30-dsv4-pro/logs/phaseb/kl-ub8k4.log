@@ -1,0 +1,282 @@
+Running as unit: dsv4-kl.service; invocation ID: b47c540a9da44d18af50c13db16a2529
+0.00.456.968 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+hf_budget: K=4 slice=1 union_T=1 renorm=0 mean=- calib=-
+1.32.573.000 I cmn          init: llama threadpool init, n_threads = 32
+hf_mc: stat=610 par=8 stage=2048 MiB
+hf_mc: staging 2048 MiB for CUDA0 (pinned)
+hf_mc: RAM tier 17433 slots x 11702272 B = 190.0 GiB pinned
+hf_mc: 23424 expert ranks from /data/dsv4/out/calib.bin.counts.csv
+hf_mc: O_DIRECT /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf fd=59
+hf_mc: RAM tier seeded with 5229 experts (ranks 4000..) in 8.0 s
+hf_mc: staging 2048 MiB for CUDA1 (pinned)
+2.26.981.974 I 
+2.26.982.474 I system_info: n_threads = 32 (n_threads_batch = 32) / 64 | CUDA : ARCHS = 1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | NATIVE_FP8 = 1 | BLACKWELL_NATIVE_FP4 = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+2.26.991.869 I kl_divergence: computing over 16 chunks, n_ctx=512, batch_size=512, n_seq=1
+hf_mc: RAM tier hits 4661 misses 13279 (26.0%), bypassed 5718, miss-cut dropped 0 of 0 picks
+hf_mc: 610 cb (610 small) wall 62.22 s | in callback 60.75 s: sync 0.01 plan 0.003 fetch+upload 60.74 | 200143.1 MiB uploaded, hits 5707 misses 5980 (48.8%)
+hf_mc: RAM tier hits 8900 misses 21175 (29.6%), bypassed 9969, miss-cut dropped 0 of 0 picks
+hf_mc: 1220 cb (610 small) wall 5.81 s | in callback 4.41 s: sync 0.01 plan 0.001 fetch+upload 4.40 | 135381.1 MiB uploaded, hits 8779 misses 4045 (68.5%)
+hf_mc: RAM tier hits 13720 misses 28064 (32.8%), bypassed 13830, miss-cut dropped 0 of 0 picks
+hf_mc: 1830 cb (610 small) wall 5.48 s | in callback 3.91 s: sync 0.00 plan 0.001 fetch+upload 3.90 | 130628.5 MiB uploaded, hits 9174 misses 3903 (70.2%)
+hf_mc: RAM tier hits 18956 misses 34228 (35.6%), bypassed 17667, miss-cut dropped 0 of 0 picks
+hf_mc: 2440 cb (610 small) wall 5.20 s | in callback 3.53 s: sync 0.01 plan 0.001 fetch+upload 3.52 | 127181.2 MiB uploaded, hits 9065 misses 3800 (70.5%)
+hf_mc: RAM tier hits 23789 misses 40003 (37.3%), bypassed 21681, miss-cut dropped 0 of 0 picks
+hf_mc: 3050 cb (610 small) wall 4.95 s | in callback 3.33 s: sync 0.00 plan 0.001 fetch+upload 3.32 | 118345.5 MiB uploaded, hits 8748 misses 3536 (71.2%)
+hf_mc: RAM tier hits 28698 misses 45171 (38.8%), bypassed 25356, miss-cut dropped 0 of 0 picks
+hf_mc: 3660 cb (610 small) wall 4.70 s | in callback 3.02 s: sync 0.00 plan 0.001 fetch+upload 3.01 | 112421.5 MiB uploaded, hits 9080 misses 3359 (73.0%)
+3.03.357.485 I kl_divergence: 36.37 seconds per pass - ETA 9.68 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+   1       4.8698 ±    0.5817       0.02268 ±    0.01662       0.04330 ±    0.00293     5.772 ±  0.580 %    90.196 ±  1.866 %
+hf_mc: RAM tier hits 34251 misses 52059 (39.7%), bypassed 29733, miss-cut dropped 0 of 0 picks
+hf_mc: 4270 cb (610 small) wall 5.62 s | in callback 3.90 s: sync 0.01 plan 0.001 fetch+upload 3.89 | 138794.9 MiB uploaded, hits 8412 misses 4147 (67.0%)
+hf_mc: RAM tier hits 38839 misses 60452 (39.1%), bypassed 34599, miss-cut dropped 0 of 0 picks
+hf_mc: 4880 cb (610 small) wall 6.12 s | in callback 4.69 s: sync 0.01 plan 0.001 fetch+upload 4.68 | 144819.3 MiB uploaded, hits 6893 misses 4327 (61.4%)
+hf_mc: RAM tier hits 44146 misses 67847 (39.4%), bypassed 39243, miss-cut dropped 0 of 0 picks
+hf_mc: 5490 cb (610 small) wall 5.75 s | in callback 4.17 s: sync 0.00 plan 0.001 fetch+upload 4.17 | 141706.7 MiB uploaded, hits 7393 misses 4234 (63.6%)
+hf_mc: RAM tier hits 48388 misses 73454 (39.7%), bypassed 42747, miss-cut dropped 0 of 0 picks
+hf_mc: 6100 cb (610 small) wall 4.72 s | in callback 3.23 s: sync 0.00 plan 0.001 fetch+upload 3.22 | 109877.9 MiB uploaded, hits 7873 misses 3283 (70.6%)
+hf_mc: RAM tier hits 51947 misses 78079 (40.0%), bypassed 45864, miss-cut dropped 0 of 0 picks
+hf_mc: 6710 cb (610 small) wall 4.15 s | in callback 2.71 s: sync 0.00 plan 0.001 fetch+upload 2.70 | 91302.8 MiB uploaded, hits 8373 misses 2728 (75.4%)
+hf_mc: RAM tier hits 56459 misses 83572 (40.3%), bypassed 49569, miss-cut dropped 0 of 0 picks
+hf_mc: 7320 cb (610 small) wall 4.76 s | in callback 3.18 s: sync 0.00 plan 0.001 fetch+upload 3.18 | 111618.3 MiB uploaded, hits 8525 misses 3335 (71.9%)
+   2       3.2454 ±    0.2464       0.02543 ±    0.01476       0.03945 ±    0.00441     5.878 ±  0.375 %    92.353 ±  1.178 %
+hf_mc: RAM tier hits 62264 misses 91996 (40.4%), bypassed 54333, miss-cut dropped 0 of 0 picks
+hf_mc: 7930 cb (610 small) wall 6.30 s | in callback 4.70 s: sync 0.00 plan 0.001 fetch+upload 4.69 | 158742.3 MiB uploaded, hits 7369 misses 4743 (60.8%)
+hf_mc: RAM tier hits 68529 misses 99507 (40.8%), bypassed 58836, miss-cut dropped 0 of 0 picks
+hf_mc: 8540 cb (610 small) wall 5.95 s | in callback 4.23 s: sync 0.01 plan 0.001 fetch+upload 4.23 | 153688.5 MiB uploaded, hits 7253 misses 4592 (61.2%)
+hf_mc: RAM tier hits 72885 misses 105879 (40.8%), bypassed 62538, miss-cut dropped 0 of 0 picks
+hf_mc: 9150 cb (610 small) wall 5.11 s | in callback 3.60 s: sync 0.01 plan 0.001 fetch+upload 3.60 | 119684.2 MiB uploaded, hits 7579 misses 3576 (67.9%)
+hf_mc: RAM tier hits 78039 misses 112059 (41.1%), bypassed 66174, miss-cut dropped 0 of 0 picks
+hf_mc: 9760 cb (610 small) wall 5.16 s | in callback 3.53 s: sync 0.00 plan 0.001 fetch+upload 3.52 | 126444.9 MiB uploaded, hits 8121 misses 3778 (68.2%)
+hf_mc: RAM tier hits 82623 misses 119124 (41.0%), bypassed 70284, miss-cut dropped 0 of 0 picks
+hf_mc: 10370 cb (610 small) wall 5.52 s | in callback 4.00 s: sync 0.01 plan 0.001 fetch+upload 3.99 | 129959.2 MiB uploaded, hits 8180 misses 3883 (67.8%)
+hf_mc: RAM tier hits 87108 misses 126264 (40.8%), bypassed 75198, miss-cut dropped 0 of 0 picks
+hf_mc: 10980 cb (610 small) wall 5.50 s | in callback 4.02 s: sync 0.00 plan 0.001 fetch+upload 4.01 | 129691.4 MiB uploaded, hits 8203 misses 3875 (67.9%)
+hf_mc: RAM tier hits 92434 misses 132959 (41.0%), bypassed 79047, miss-cut dropped 0 of 0 picks
+hf_mc: 11590 cb (610 small) wall 5.44 s | in callback 3.82 s: sync 0.00 plan 0.001 fetch+upload 3.81 | 134109.3 MiB uploaded, hits 7629 misses 4007 (65.6%)
+   3       3.2598 ±    0.2165       0.02682 ±    0.01232       0.04372 ±    0.00351     5.906 ±  0.321 %    93.203 ±  0.911 %
+hf_mc: RAM tier hits 97768 misses 142391 (40.7%), bypassed 83718, miss-cut dropped 0 of 0 picks
+hf_mc: 12200 cb (610 small) wall 6.68 s | in callback 5.22 s: sync 0.01 plan 0.001 fetch+upload 5.21 | 164733.2 MiB uploaded, hits 6609 misses 4922 (57.3%)
+hf_mc: RAM tier hits 102949 misses 149561 (40.8%), bypassed 88047, miss-cut dropped 0 of 0 picks
+hf_mc: 12810 cb (610 small) wall 5.60 s | in callback 4.05 s: sync 0.00 plan 0.001 fetch+upload 4.04 | 137790.8 MiB uploaded, hits 7848 misses 4117 (65.6%)
+hf_mc: RAM tier hits 107164 misses 155567 (40.8%), bypassed 92061, miss-cut dropped 0 of 0 picks
+hf_mc: 13420 cb (610 small) wall 4.94 s | in callback 3.43 s: sync 0.00 plan 0.001 fetch+upload 3.43 | 114028.0 MiB uploaded, hits 8398 misses 3407 (71.1%)
+hf_mc: RAM tier hits 111982 misses 161276 (41.0%), bypassed 95778, miss-cut dropped 0 of 0 picks
+hf_mc: 14030 cb (610 small) wall 4.90 s | in callback 3.27 s: sync 0.00 plan 0.001 fetch+upload 3.27 | 117441.8 MiB uploaded, hits 8665 misses 3509 (71.2%)
+hf_mc: RAM tier hits 116821 misses 166832 (41.2%), bypassed 99744, miss-cut dropped 0 of 0 picks
+hf_mc: 14640 cb (610 small) wall 4.84 s | in callback 3.20 s: sync 0.00 plan 0.001 fetch+upload 3.20 | 115969.2 MiB uploaded, hits 8274 misses 3465 (70.5%)
+hf_mc: RAM tier hits 121705 misses 171497 (41.5%), bypassed 102990, miss-cut dropped 0 of 0 picks
+hf_mc: 15250 cb (610 small) wall 4.40 s | in callback 2.73 s: sync 0.00 plan 0.001 fetch+upload 2.73 | 106531.0 MiB uploaded, hits 8094 misses 3183 (71.8%)
+   4       3.8923 ±    0.2417       0.01832 ±    0.01116       0.04766 ±    0.00373     6.261 ±  0.636 %    92.157 ±  0.842 %
+hf_mc: RAM tier hits 127420 misses 179045 (41.6%), bypassed 107868, miss-cut dropped 0 of 0 picks
+hf_mc: 15860 cb (610 small) wall 5.93 s | in callback 4.25 s: sync 0.01 plan 0.001 fetch+upload 4.25 | 147965.3 MiB uploaded, hits 7440 misses 4421 (62.7%)
+hf_mc: RAM tier hits 131698 misses 184430 (41.7%), bypassed 111408, miss-cut dropped 0 of 0 picks
+hf_mc: 16470 cb (610 small) wall 4.65 s | in callback 3.11 s: sync 0.00 plan 0.001 fetch+upload 3.10 | 107802.8 MiB uploaded, hits 8379 misses 3221 (72.2%)
+hf_mc: RAM tier hits 136405 misses 190445 (41.7%), bypassed 115422, miss-cut dropped 0 of 0 picks
+hf_mc: 17080 cb (610 small) wall 5.04 s | in callback 3.45 s: sync 0.01 plan 0.001 fetch+upload 3.44 | 119617.3 MiB uploaded, hits 8666 misses 3574 (70.8%)
+hf_mc: RAM tier hits 142407 misses 199908 (41.6%), bypassed 120051, miss-cut dropped 0 of 0 picks
+hf_mc: 17690 cb (610 small) wall 6.80 s | in callback 5.23 s: sync 0.01 plan 0.001 fetch+upload 5.22 | 172531.4 MiB uploaded, hits 5782 misses 5155 (52.9%)
+hf_mc: RAM tier hits 146961 misses 206463 (41.6%), bypassed 123516, miss-cut dropped 0 of 0 picks
+hf_mc: 18300 cb (610 small) wall 5.24 s | in callback 3.73 s: sync 0.00 plan 0.001 fetch+upload 3.72 | 123934.8 MiB uploaded, hits 7292 misses 3703 (66.3%)
+hf_mc: RAM tier hits 152478 misses 213264 (41.7%), bypassed 127260, miss-cut dropped 0 of 0 picks
+hf_mc: 18910 cb (610 small) wall 5.49 s | in callback 3.88 s: sync 0.01 plan 0.001 fetch+upload 3.87 | 137422.7 MiB uploaded, hits 7207 misses 4106 (63.7%)
+hf_mc: RAM tier hits 158412 misses 221985 (41.6%), bypassed 132840, miss-cut dropped 0 of 0 picks
+hf_mc: 19520 cb (610 small) wall 6.51 s | in callback 4.87 s: sync 0.01 plan 0.001 fetch+upload 4.87 | 163494.8 MiB uploaded, hits 8575 misses 4885 (63.7%)
+   5       3.9569 ±    0.2351       0.02046 ±    0.01380       0.08147 ±    0.00671     7.645 ±  0.680 %    90.353 ±  0.827 %
+hf_mc: RAM tier hits 163874 misses 230539 (41.5%), bypassed 137139, miss-cut dropped 0 of 0 picks
+hf_mc: 20130 cb (610 small) wall 6.32 s | in callback 4.76 s: sync 0.01 plan 0.001 fetch+upload 4.76 | 156366.0 MiB uploaded, hits 6801 misses 4672 (59.3%)
+hf_mc: RAM tier hits 168977 misses 238816 (41.4%), bypassed 140913, miss-cut dropped 0 of 0 picks
+hf_mc: 20740 cb (610 small) wall 6.14 s | in callback 4.61 s: sync 0.01 plan 0.001 fetch+upload 4.60 | 149270.6 MiB uploaded, hits 7955 misses 4460 (64.1%)
+hf_mc: RAM tier hits 174002 misses 246754 (41.4%), bypassed 145485, miss-cut dropped 0 of 0 picks
+hf_mc: 21350 cb (610 small) wall 5.97 s | in callback 4.45 s: sync 0.00 plan 0.001 fetch+upload 4.44 | 144618.5 MiB uploaded, hits 8583 misses 4321 (66.5%)
+hf_mc: RAM tier hits 179057 misses 254146 (41.3%), bypassed 150375, miss-cut dropped 0 of 0 picks
+hf_mc: 21960 cb (610 small) wall 5.72 s | in callback 4.17 s: sync 0.01 plan 0.001 fetch+upload 4.16 | 138861.8 MiB uploaded, hits 8898 misses 4149 (68.2%)
+hf_mc: RAM tier hits 184301 misses 261871 (41.3%), bypassed 155622, miss-cut dropped 0 of 0 picks
+hf_mc: 22570 cb (610 small) wall 5.92 s | in callback 4.36 s: sync 0.00 plan 0.001 fetch+upload 4.35 | 144685.4 MiB uploaded, hits 8128 misses 4323 (65.3%)
+hf_mc: RAM tier hits 189149 misses 268285 (41.4%), bypassed 160233, miss-cut dropped 0 of 0 picks
+hf_mc: 23180 cb (610 small) wall 5.23 s | in callback 3.67 s: sync 0.01 plan 0.001 fetch+upload 3.66 | 125641.7 MiB uploaded, hits 8330 misses 3754 (68.9%)
+   6       3.6963 ±    0.1949       0.01337 ±    0.01172       0.07019 ±    0.00564     7.244 ±  0.600 %    91.111 ±  0.728 %
+hf_mc: RAM tier hits 194030 misses 275314 (41.3%), bypassed 164892, miss-cut dropped 0 of 0 picks
+hf_mc: 23790 cb (610 small) wall 5.54 s | in callback 3.98 s: sync 0.00 plan 0.001 fetch+upload 3.98 | 132870.9 MiB uploaded, hits 8063 misses 3970 (67.0%)
+hf_mc: RAM tier hits 198410 misses 280699 (41.4%), bypassed 168228, miss-cut dropped 0 of 0 picks
+hf_mc: 24400 cb (610 small) wall 4.67 s | in callback 3.11 s: sync 0.00 plan 0.001 fetch+upload 3.10 | 108940.8 MiB uploaded, hits 9218 misses 3255 (73.9%)
+hf_mc: RAM tier hits 203387 misses 286723 (41.5%), bypassed 172296, miss-cut dropped 0 of 0 picks
+hf_mc: 25010 cb (610 small) wall 5.07 s | in callback 3.45 s: sync 0.00 plan 0.001 fetch+upload 3.44 | 122729.9 MiB uploaded, hits 9423 misses 3667 (72.0%)
+hf_mc: RAM tier hits 208433 misses 291934 (41.7%), bypassed 175908, miss-cut dropped 0 of 0 picks
+hf_mc: 25620 cb (610 small) wall 4.76 s | in callback 3.03 s: sync 0.00 plan 0.001 fetch+upload 3.03 | 114429.7 MiB uploaded, hits 9432 misses 3419 (73.4%)
+hf_mc: RAM tier hits 213260 misses 298276 (41.7%), bypassed 180588, miss-cut dropped 0 of 0 picks
+hf_mc: 26230 cb (610 small) wall 5.20 s | in callback 3.61 s: sync 0.00 plan 0.001 fetch+upload 3.61 | 124604.2 MiB uploaded, hits 8889 misses 3723 (70.5%)
+hf_mc: RAM tier hits 218664 misses 304206 (41.8%), bypassed 184317, miss-cut dropped 0 of 0 picks
+hf_mc: 26840 cb (610 small) wall 5.10 s | in callback 3.41 s: sync 0.00 plan 0.001 fetch+upload 3.41 | 126444.9 MiB uploaded, hits 8704 misses 3778 (69.7%)
+   7       3.5384 ±    0.1675       0.01070 ±    0.01044       0.06566 ±    0.00486     7.179 ±  0.524 %    91.204 ±  0.671 %
+hf_mc: RAM tier hits 224820 misses 311937 (41.9%), bypassed 189105, miss-cut dropped 0 of 0 picks
+hf_mc: 27450 cb (610 small) wall 6.08 s | in callback 4.35 s: sync 0.00 plan 0.001 fetch+upload 4.34 | 154926.8 MiB uploaded, hits 7981 misses 4629 (63.3%)
+hf_mc: RAM tier hits 229299 misses 317517 (41.9%), bypassed 192741, miss-cut dropped 0 of 0 picks
+hf_mc: 28060 cb (610 small) wall 4.79 s | in callback 3.21 s: sync 0.00 plan 0.001 fetch+upload 3.20 | 112220.7 MiB uploaded, hits 9052 misses 3353 (73.0%)
+hf_mc: RAM tier hits 234033 misses 323637 (42.0%), bypassed 196767, miss-cut dropped 0 of 0 picks
+hf_mc: 28670 cb (610 small) wall 5.09 s | in callback 3.51 s: sync 0.00 plan 0.001 fetch+upload 3.50 | 121089.9 MiB uploaded, hits 9034 misses 3618 (71.4%)
+hf_mc: RAM tier hits 239074 misses 329732 (42.0%), bypassed 201105, miss-cut dropped 0 of 0 picks
+hf_mc: 29280 cb (610 small) wall 5.14 s | in callback 3.49 s: sync 0.00 plan 0.001 fetch+upload 3.49 | 124236.0 MiB uploaded, hits 9413 misses 3712 (71.7%)
+hf_mc: RAM tier hits 244330 misses 335561 (42.1%), bypassed 205149, miss-cut dropped 0 of 0 picks
+hf_mc: 29890 cb (610 small) wall 5.05 s | in callback 3.35 s: sync 0.00 plan 0.001 fetch+upload 3.34 | 123667.0 MiB uploaded, hits 9180 misses 3695 (71.3%)
+hf_mc: RAM tier hits 249958 misses 341942 (42.2%), bypassed 209325, miss-cut dropped 0 of 0 picks
+hf_mc: 30500 cb (610 small) wall 5.37 s | in callback 3.66 s: sync 0.00 plan 0.001 fetch+upload 3.65 | 133975.4 MiB uploaded, hits 8831 misses 4003 (68.8%)
+hf_mc: RAM tier hits 255256 misses 348344 (42.3%), bypassed 212583, miss-cut dropped 0 of 0 picks
+hf_mc: 31110 cb (610 small) wall 5.31 s | in callback 3.66 s: sync 0.00 plan 0.001 fetch+upload 3.65 | 130528.1 MiB uploaded, hits 7328 misses 3900 (65.3%)
+   8       3.4422 ±    0.1488       0.01159 ±    0.00935       0.06084 ±    0.00428     6.951 ±  0.475 %    91.324 ±  0.623 %
+hf_mc: RAM tier hits 260444 misses 355219 (42.3%), bypassed 216852, miss-cut dropped 0 of 0 picks
+hf_mc: 31720 cb (610 small) wall 5.52 s | in callback 3.89 s: sync 0.00 plan 0.001 fetch+upload 3.88 | 134577.8 MiB uploaded, hits 7077 misses 4021 (63.8%)
+hf_mc: RAM tier hits 264662 misses 361579 (42.3%), bypassed 221076, miss-cut dropped 0 of 0 picks
+hf_mc: 32330 cb (610 small) wall 5.08 s | in callback 3.62 s: sync 0.00 plan 0.001 fetch+upload 3.62 | 118010.8 MiB uploaded, hits 8289 misses 3526 (70.2%)
+hf_mc: RAM tier hits 269873 misses 368002 (42.3%), bypassed 225114, miss-cut dropped 0 of 0 picks
+hf_mc: 32940 cb (610 small) wall 5.31 s | in callback 3.67 s: sync 0.00 plan 0.001 fetch+upload 3.66 | 129791.8 MiB uploaded, hits 7948 misses 3878 (67.2%)
+hf_mc: RAM tier hits 274595 misses 374287 (42.3%), bypassed 229338, miss-cut dropped 0 of 0 picks
+hf_mc: 33550 cb (610 small) wall 5.17 s | in callback 3.59 s: sync 0.00 plan 0.001 fetch+upload 3.59 | 122796.8 MiB uploaded, hits 8043 misses 3669 (68.7%)
+hf_mc: RAM tier hits 279734 misses 380335 (42.4%), bypassed 233313, miss-cut dropped 0 of 0 picks
+hf_mc: 34160 cb (610 small) wall 5.11 s | in callback 3.48 s: sync 0.00 plan 0.001 fetch+upload 3.47 | 124805.0 MiB uploaded, hits 7945 misses 3729 (68.1%)
+hf_mc: RAM tier hits 284746 misses 388487 (42.3%), bypassed 237186, miss-cut dropped 0 of 0 picks
+hf_mc: 34770 cb (610 small) wall 6.09 s | in callback 4.57 s: sync 0.00 plan 0.001 fetch+upload 4.57 | 146860.9 MiB uploaded, hits 6638 misses 4388 (60.2%)
+   9       3.3642 ±    0.1388       0.00794 ±    0.00899       0.06604 ±    0.00468     7.384 ±  0.492 %    91.329 ±  0.588 %
+hf_mc: RAM tier hits 288670 misses 395252 (42.2%), bypassed 240888, miss-cut dropped 0 of 0 picks
+hf_mc: 35380 cb (610 small) wall 5.28 s | in callback 3.84 s: sync 0.00 plan 0.001 fetch+upload 3.83 | 119249.2 MiB uploaded, hits 7620 misses 3563 (68.1%)
+hf_mc: RAM tier hits 292282 misses 400181 (42.2%), bypassed 243786, miss-cut dropped 0 of 0 picks
+hf_mc: 35990 cb (610 small) wall 4.35 s | in callback 2.87 s: sync 0.00 plan 0.001 fetch+upload 2.86 | 95285.5 MiB uploaded, hits 9150 misses 2847 (76.3%)
+hf_mc: RAM tier hits 296446 misses 406517 (42.2%), bypassed 247227, miss-cut dropped 0 of 0 picks
+hf_mc: 36600 cb (610 small) wall 5.07 s | in callback 3.60 s: sync 0.00 plan 0.001 fetch+upload 3.59 | 117140.6 MiB uploaded, hits 7603 misses 3500 (68.5%)
+hf_mc: RAM tier hits 300880 misses 412367 (42.2%), bypassed 250584, miss-cut dropped 0 of 0 picks
+hf_mc: 37210 cb (610 small) wall 4.86 s | in callback 3.35 s: sync 0.00 plan 0.001 fetch+upload 3.34 | 114730.9 MiB uploaded, hits 7508 misses 3428 (68.7%)
+hf_mc: RAM tier hits 305380 misses 417512 (42.2%), bypassed 253503, miss-cut dropped 0 of 0 picks
+hf_mc: 37820 cb (610 small) wall 4.58 s | in callback 2.99 s: sync 0.00 plan 0.001 fetch+upload 2.98 | 107602.0 MiB uploaded, hits 7973 misses 3215 (71.3%)
+hf_mc: RAM tier hits 309778 misses 422984 (42.3%), bypassed 256758, miss-cut dropped 0 of 0 picks
+hf_mc: 38430 cb (610 small) wall 4.71 s | in callback 3.16 s: sync 0.00 plan 0.001 fetch+upload 3.15 | 110112.2 MiB uploaded, hits 7264 misses 3290 (68.8%)
+hf_mc: RAM tier hits 314435 misses 428749 (42.3%), bypassed 260280, miss-cut dropped 0 of 0 picks
+hf_mc: 39040 cb (610 small) wall 4.89 s | in callback 3.32 s: sync 0.00 plan 0.001 fetch+upload 3.31 | 116270.4 MiB uploaded, hits 7423 misses 3474 (68.1%)
+  10       3.1077 ±    0.1193       0.00202 ±    0.00893       0.07343 ±    0.00504     8.016 ±  0.491 %    91.608 ±  0.549 %
+hf_mc: RAM tier hits 318041 misses 434290 (42.3%), bypassed 263403, miss-cut dropped 0 of 0 picks
+hf_mc: 39650 cb (610 small) wall 4.62 s | in callback 3.19 s: sync 0.00 plan 0.001 fetch+upload 3.18 | 102046.2 MiB uploaded, hits 7604 misses 3049 (71.4%)
+hf_mc: RAM tier hits 322415 misses 439009 (42.3%), bypassed 266169, miss-cut dropped 0 of 0 picks
+hf_mc: 40260 cb (610 small) wall 4.35 s | in callback 2.76 s: sync 0.00 plan 0.001 fetch+upload 2.75 | 101443.8 MiB uploaded, hits 7538 misses 3031 (71.3%)
+hf_mc: RAM tier hits 326081 misses 444757 (42.3%), bypassed 269895, miss-cut dropped 0 of 0 picks
+hf_mc: 40870 cb (610 small) wall 4.70 s | in callback 3.29 s: sync 0.01 plan 0.001 fetch+upload 3.29 | 105024.9 MiB uploaded, hits 7719 misses 3138 (71.1%)
+hf_mc: RAM tier hits 329021 misses 449161 (42.3%), bypassed 272535, miss-cut dropped 0 of 0 picks
+hf_mc: 41480 cb (610 small) wall 3.97 s | in callback 2.58 s: sync 0.00 plan 0.001 fetch+upload 2.58 | 81931.5 MiB uploaded, hits 8915 misses 2448 (78.5%)
+hf_mc: 42090 cb (610 small) wall 4.13 s | in callback 2.73 s: sync 0.00 plan 0.001 fetch+upload 2.72 | 87955.9 MiB uploaded, hits 8509 misses 2628 (76.4%)
+hf_mc: RAM tier hits 335885 misses 459955 (42.2%), bypassed 278811, miss-cut dropped 0 of 0 picks
+hf_mc: 42700 cb (610 small) wall 4.91 s | in callback 3.52 s: sync 0.00 plan 0.001 fetch+upload 3.51 | 109041.2 MiB uploaded, hits 7926 misses 3258 (70.9%)
+  11       2.8815 ±    0.1033       0.00512 ±    0.00859       0.07109 ±    0.00478     8.327 ±  0.499 %    92.086 ±  0.510 %
+hf_mc: RAM tier hits 340407 misses 467241 (42.1%), bypassed 282396, miss-cut dropped 0 of 0 picks
+hf_mc: 43310 cb (610 small) wall 5.54 s | in callback 4.07 s: sync 0.00 plan 0.001 fetch+upload 4.06 | 131733.0 MiB uploaded, hits 7986 misses 3936 (67.0%)
+hf_mc: RAM tier hits 344202 misses 473163 (42.1%), bypassed 285099, miss-cut dropped 0 of 0 picks
+hf_mc: 43920 cb (610 small) wall 4.80 s | in callback 3.38 s: sync 0.00 plan 0.001 fetch+upload 3.38 | 108405.3 MiB uploaded, hits 7579 misses 3239 (70.1%)
+hf_mc: RAM tier hits 348996 misses 479553 (42.1%), bypassed 288690, miss-cut dropped 0 of 0 picks
+hf_mc: 44530 cb (610 small) wall 5.20 s | in callback 3.63 s: sync 0.00 plan 0.001 fetch+upload 3.62 | 124771.5 MiB uploaded, hits 7140 misses 3728 (65.7%)
+hf_mc: RAM tier hits 354082 misses 484820 (42.2%), bypassed 291984, miss-cut dropped 0 of 0 picks
+hf_mc: 45140 cb (610 small) wall 4.71 s | in callback 3.04 s: sync 0.00 plan 0.001 fetch+upload 3.03 | 115500.7 MiB uploaded, hits 7731 misses 3451 (69.1%)
+hf_mc: RAM tier hits 359464 misses 491063 (42.3%), bypassed 295584, miss-cut dropped 0 of 0 picks
+hf_mc: 45750 cb (610 small) wall 5.23 s | in callback 3.58 s: sync 0.01 plan 0.001 fetch+upload 3.58 | 129691.4 MiB uploaded, hits 7305 misses 3875 (65.3%)
+hf_mc: RAM tier hits 363445 misses 496799 (42.2%), bypassed 299358, miss-cut dropped 0 of 0 picks
+hf_mc: 46360 cb (610 small) wall 4.80 s | in callback 3.30 s: sync 0.00 plan 0.001 fetch+upload 3.29 | 108405.3 MiB uploaded, hits 9193 misses 3239 (73.9%)
+  12       2.6681 ±    0.0890       0.00621 ±    0.00801       0.06887 ±    0.00450     8.415 ±  0.478 %    92.549 ±  0.475 %
+hf_mc: RAM tier hits 368218 misses 503483 (42.2%), bypassed 303999, miss-cut dropped 0 of 0 picks
+hf_mc: 46970 cb (610 small) wall 5.39 s | in callback 3.79 s: sync 0.00 plan 0.001 fetch+upload 3.79 | 127817.2 MiB uploaded, hits 9095 misses 3819 (70.4%)
+hf_mc: RAM tier hits 372493 misses 509588 (42.2%), bypassed 307296, miss-cut dropped 0 of 0 picks
+hf_mc: 47580 cb (610 small) wall 4.97 s | in callback 3.47 s: sync 0.00 plan 0.001 fetch+upload 3.47 | 115801.9 MiB uploaded, hits 7743 misses 3460 (69.1%)
+hf_mc: RAM tier hits 376191 misses 515979 (42.2%), bypassed 310005, miss-cut dropped 0 of 0 picks
+hf_mc: 48190 cb (610 small) wall 5.04 s | in callback 3.64 s: sync 0.00 plan 0.001 fetch+upload 3.63 | 112555.4 MiB uploaded, hits 7189 misses 3363 (68.1%)
+hf_mc: RAM tier hits 380163 misses 520623 (42.2%), bypassed 312720, miss-cut dropped 0 of 0 picks
+hf_mc: 48800 cb (610 small) wall 4.26 s | in callback 2.73 s: sync 0.00 plan 0.001 fetch+upload 2.72 | 96122.2 MiB uploaded, hits 8271 misses 2872 (74.2%)
+hf_mc: RAM tier hits 384396 misses 526629 (42.2%), bypassed 316263, miss-cut dropped 0 of 0 picks
+hf_mc: 49410 cb (610 small) wall 4.93 s | in callback 3.43 s: sync 0.00 plan 0.001 fetch+upload 3.42 | 114228.8 MiB uploaded, hits 7626 misses 3413 (69.1%)
+hf_mc: RAM tier hits 388363 misses 533642 (42.1%), bypassed 319431, miss-cut dropped 0 of 0 picks
+hf_mc: 50020 cb (610 small) wall 5.36 s | in callback 3.98 s: sync 0.00 plan 0.001 fetch+upload 3.97 | 122495.6 MiB uploaded, hits 7127 misses 3660 (66.1%)
+hf_mc: RAM tier hits 392124 misses 539889 (42.1%), bypassed 322638, miss-cut dropped 0 of 0 picks
+hf_mc: 50630 cb (610 small) wall 4.98 s | in callback 3.56 s: sync 0.00 plan 0.001 fetch+upload 3.56 | 111651.8 MiB uploaded, hits 7547 misses 3336 (69.3%)
+  13       2.5364 ±    0.0795      -0.00128 ±    0.00817       0.07415 ±    0.00497     9.045 ±  0.493 %    92.670 ±  0.453 %
+hf_mc: RAM tier hits 395783 misses 547999 (41.9%), bypassed 326904, miss-cut dropped 0 of 0 picks
+hf_mc: 51240 cb (610 small) wall 5.89 s | in callback 4.54 s: sync 0.00 plan 0.001 fetch+upload 4.53 | 131297.9 MiB uploaded, hits 7875 misses 3923 (66.7%)
+hf_mc: RAM tier hits 400487 misses 555277 (41.9%), bypassed 330531, miss-cut dropped 0 of 0 picks
+hf_mc: 51850 cb (610 small) wall 5.57 s | in callback 4.10 s: sync 0.00 plan 0.001 fetch+upload 4.09 | 133674.2 MiB uploaded, hits 7401 misses 3994 (64.9%)
+hf_mc: RAM tier hits 404093 misses 562207 (41.8%), bypassed 333486, miss-cut dropped 0 of 0 picks
+hf_mc: 52460 cb (610 small) wall 5.28 s | in callback 3.92 s: sync 0.00 plan 0.001 fetch+upload 3.91 | 117542.2 MiB uploaded, hits 7381 misses 3512 (67.8%)
+hf_mc: RAM tier hits 406891 misses 567920 (41.7%), bypassed 336495, miss-cut dropped 0 of 0 picks
+hf_mc: 53070 cb (610 small) wall 4.63 s | in callback 3.29 s: sync 0.01 plan 0.001 fetch+upload 3.28 | 94950.8 MiB uploaded, hits 9490 misses 2837 (77.0%)
+hf_mc: RAM tier hits 410731 misses 572831 (41.8%), bypassed 339573, miss-cut dropped 0 of 0 picks
+hf_mc: 53680 cb (610 small) wall 4.36 s | in callback 2.88 s: sync 0.00 plan 0.001 fetch+upload 2.87 | 97628.3 MiB uploaded, hits 7854 misses 2917 (72.9%)
+hf_mc: RAM tier hits 414573 misses 577848 (41.8%), bypassed 342081, miss-cut dropped 0 of 0 picks
+hf_mc: 54290 cb (610 small) wall 4.42 s | in callback 2.93 s: sync 0.00 plan 0.001 fetch+upload 2.92 | 98833.2 MiB uploaded, hits 8152 misses 2953 (73.4%)
+  14       2.3960 ±    0.0706      -0.00088 ±    0.00771       0.07074 ±    0.00464     8.947 ±  0.470 %    93.053 ±  0.426 %
+hf_mc: RAM tier hits 418573 misses 583901 (41.8%), bypassed 345726, miss-cut dropped 0 of 0 picks
+hf_mc: 54900 cb (610 small) wall 4.94 s | in callback 3.45 s: sync 0.00 plan 0.001 fetch+upload 3.44 | 112153.8 MiB uploaded, hits 7749 misses 3351 (69.8%)
+hf_mc: RAM tier hits 422467 misses 589835 (41.7%), bypassed 348486, miss-cut dropped 0 of 0 picks
+hf_mc: 55510 cb (610 small) wall 4.80 s | in callback 3.39 s: sync 0.00 plan 0.001 fetch+upload 3.39 | 109643.6 MiB uploaded, hits 7552 misses 3276 (69.7%)
+hf_mc: RAM tier hits 426244 misses 595145 (41.7%), bypassed 351135, miss-cut dropped 0 of 0 picks
+hf_mc: 56120 cb (610 small) wall 4.51 s | in callback 3.05 s: sync 0.00 plan 0.001 fetch+upload 3.05 | 101376.8 MiB uploaded, hits 8169 misses 3029 (73.0%)
+hf_mc: RAM tier hits 430603 misses 601715 (41.7%), bypassed 354792, miss-cut dropped 0 of 0 picks
+hf_mc: 56730 cb (610 small) wall 5.21 s | in callback 3.72 s: sync 0.00 plan 0.001 fetch+upload 3.71 | 121926.7 MiB uploaded, hits 7077 misses 3643 (66.0%)
+hf_mc: RAM tier hits 434509 misses 606596 (41.7%), bypassed 357876, miss-cut dropped 0 of 0 picks
+hf_mc: 57340 cb (610 small) wall 4.37 s | in callback 2.85 s: sync 0.00 plan 0.001 fetch+upload 2.84 | 98030.0 MiB uploaded, hits 7846 misses 2929 (72.8%)
+hf_mc: RAM tier hits 438490 misses 613916 (41.7%), bypassed 361131, miss-cut dropped 0 of 0 picks
+hf_mc: 57950 cb (610 small) wall 5.54 s | in callback 4.13 s: sync 0.00 plan 0.001 fetch+upload 4.13 | 126076.8 MiB uploaded, hits 7201 misses 3767 (65.7%)
+hf_mc: RAM tier hits 442000 misses 619388 (41.6%), bypassed 364359, miss-cut dropped 0 of 0 picks
+hf_mc: 58560 cb (610 small) wall 4.60 s | in callback 3.18 s: sync 0.00 plan 0.001 fetch+upload 3.17 | 100205.4 MiB uploaded, hits 8674 misses 2994 (74.3%)
+  15       2.4243 ±    0.0706       0.00172 ±    0.00758       0.07018 ±    0.00439     8.874 ±  0.447 %    93.176 ±  0.408 %
+hf_mc: RAM tier hits 446597 misses 625864 (41.6%), bypassed 367449, miss-cut dropped 0 of 0 picks
+hf_mc: 59170 cb (610 small) wall 5.21 s | in callback 3.67 s: sync 0.00 plan 0.001 fetch+upload 3.66 | 123533.2 MiB uploaded, hits 7238 misses 3691 (66.2%)
+hf_mc: RAM tier hits 449433 misses 630258 (41.6%), bypassed 370338, miss-cut dropped 0 of 0 picks
+hf_mc: 59780 cb (610 small) wall 3.95 s | in callback 2.59 s: sync 0.00 plan 0.001 fetch+upload 2.59 | 80659.7 MiB uploaded, hits 9283 misses 2410 (79.4%)
+hf_mc: RAM tier hits 454054 misses 635819 (41.7%), bypassed 373194, miss-cut dropped 0 of 0 picks
+hf_mc: 60390 cb (610 small) wall 4.80 s | in callback 3.20 s: sync 0.00 plan 0.001 fetch+upload 3.19 | 113592.9 MiB uploaded, hits 7532 misses 3394 (68.9%)
+hf_mc: RAM tier hits 458413 misses 640880 (41.7%), bypassed 376401, miss-cut dropped 0 of 0 picks
+hf_mc: 61000 cb (610 small) wall 4.56 s | in callback 2.96 s: sync 0.01 plan 0.001 fetch+upload 2.95 | 105091.9 MiB uploaded, hits 8670 misses 3140 (73.4%)
+hf_mc: RAM tier hits 462559 misses 645974 (41.7%), bypassed 379731, miss-cut dropped 0 of 0 picks
+hf_mc: 61610 cb (610 small) wall 4.52 s | in callback 2.97 s: sync 0.00 plan 0.001 fetch+upload 2.96 | 103083.8 MiB uploaded, hits 8273 misses 3080 (72.9%)
+hf_mc: RAM tier hits 467620 misses 652124 (41.8%), bypassed 383517, miss-cut dropped 0 of 0 picks
+hf_mc: 62220 cb (610 small) wall 5.16 s | in callback 3.52 s: sync 0.00 plan 0.001 fetch+upload 3.51 | 125072.7 MiB uploaded, hits 8076 misses 3737 (68.4%)
+  16       2.3635 ±    0.0661      -0.00007 ±    0.00740       0.07048 ±    0.00429     8.972 ±  0.436 %    93.235 ±  0.393 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :   2.363504 ±   0.066106
+Mean PPL(base)                :   2.363681 ±   0.066637
+Cor(ln(PPL(Q)), ln(PPL(base))):  96.53%
+Mean ln(PPL(Q)/PPL(base))     :  -0.000075 ±   0.007396
+Mean PPL(Q)/PPL(base)         :   0.999925 ±   0.007396
+Mean PPL(Q)-PPL(base)         :  -0.000177 ±   0.017482
+
+====== KL divergence statistics ======
+Mean    KLD:   0.070482 ±   0.004293
+Maximum KLD:   5.784942
+99.9%   KLD:   3.855641
+99.0%   KLD:   1.204483
+95.0%   KLD:   0.290678
+90.0%   KLD:   0.131389
+Median  KLD:   0.005659
+10.0%   KLD:   0.000028
+ 5.0%   KLD:   0.000008
+ 1.0%   KLD:   0.000000
+ 0.1%   KLD:  -0.000002
+Minimum KLD:  -0.000008
+
+====== Token probability statistics ======
+Mean    Δp: -0.469 ± 0.140 %
+Maximum Δp: 93.028%
+99.9%   Δp: 78.719%
+99.0%   Δp: 24.233%
+95.0%   Δp:  8.353%
+90.0%   Δp:  3.753%
+75.0%   Δp:  0.154%
+Median  Δp: -0.009%
+25.0%   Δp: -0.864%
+10.0%   Δp: -5.373%
+ 5.0%   Δp: -10.440%
+ 1.0%   Δp: -29.963%
+ 0.1%   Δp: -78.815%
+Minimum Δp: -97.996%
+RMS Δp    :  8.972 ± 0.436 %
+Same top p: 93.235 ± 0.393 %
+
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 11min 30.257s
+             CPU time consumed: 14min 17.364s
+                   Memory peak: 240.4G (swap: 324.9M)

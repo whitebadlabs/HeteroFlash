@@ -1,0 +1,36 @@
+{
+ "load_s": 135.11451482772827,
+ "decode": [
+  {
+   "prompt": 0,
+   "n": 48,
+   "tps": 1.3626856202512942,
+   "pp_ms": 84843.065,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user. Need explain difference food chain vs food web, with two concrete examples of each. Need be careful: \"two concrete examples of each\" means two examples of food chains and two examples of food webs? Or two examples || "
+  },
+  {
+   "prompt": 1,
+   "n": 48,
+   "tps": 2.9896729698514384,
+   "pp_ms": 12018.16,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer math. Need solve. Need think thoroughly. User asks \"A train leaves at 9:40 and travels 210 km at 84 km/h. A second train leaves at 10:05 on the same track at || "
+  }
+ ],
+ "ttft": [
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 268773.005
+  }
+ ],
+ "decode_tps_median": 2.9896729698514384,
+ "ttft_ms_median": 268773.005,
+ "tag": "k3",
+ "env": "HF_K=3 HF_SLICE=1",
+ "args": "-m /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf -c 4096 -t 32 -nr --no-warmup",
+ "vram_mib_max": 187600,
+ "wall_s": 558
+}

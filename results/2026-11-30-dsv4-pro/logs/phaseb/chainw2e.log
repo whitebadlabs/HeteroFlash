@@ -1,0 +1,5 @@
+23:16:37 w2e start
+23:25:47 kl mcref rc=0 550s: 9.08.128.405 I Final estimate: PPL = 2.6475 +/- 0.05839;
+23:35:01 kl mcctl rc=0 554s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 2.647469 ± 0.058388;Mean KLD: 0.000000 ± 0.000000;Same top p: 100.000 ± 0.000 %;
+23:44:15 kl mck4own rc=0 554s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 2.691118 ± 0.059199;Mean KLD: 0.131447 ± 0.004779;Same top p: 90.037 ± 0.332 %;
+23:44:15 w2e end

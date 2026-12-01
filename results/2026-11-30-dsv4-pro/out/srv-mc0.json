@@ -1,0 +1,36 @@
+{
+ "load_s": 99.05991983413696,
+ "decode": [
+  {
+   "prompt": 0,
+   "n": 48,
+   "tps": 1.2547913339411685,
+   "pp_ms": 29492.453,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user asks: \"Explain the difference between a food chain and a food web, with two concrete examples of each.\"\n\nNeed produce clear explanation. Need include difference: food chain linear single pathway energy flow; food web interconnected multiple chains || "
+  },
+  {
+   "prompt": 1,
+   "n": 48,
+   "tps": 1.3471668064519429,
+   "pp_ms": 40208.082,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer math. Need solve. User asks \"A train leaves at 9:40 and travels 210 km at 84 km/h. A second train leaves at 10:05 on the same track at 105 km/h || "
+  }
+ ],
+ "ttft": [
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 425549.918
+  }
+ ],
+ "decode_tps_median": 1.3471668064519429,
+ "ttft_ms_median": 425549.918,
+ "tag": "mc0",
+ "env": "",
+ "args": "-m /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf -c 4096 -t 32 -nr --no-warmup -fit off -ngl 99 -cmoe --moe-cache-mib 130000 --moe-cache-cpu-share 0",
+ "vram_mib_max": 167560,
+ "wall_s": 673
+}

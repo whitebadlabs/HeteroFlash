@@ -1,0 +1,5 @@
+ready after 141 s
+{"prompt": 0, "n": 48, "tps": 1.194365532318426, "pp_ms": 108883.388, "draft_n": null, "draft_acc": null, "text": "We need answer user. Need explain difference food chain vs food web, with two concrete examples of each. Need be careful: \"two concrete examples of each\" means two examples of food chains and two examples of food webs. Need explain difference || "}
+{"prompt": 1, "n": 48, "tps": 2.3215176482018585, "pp_ms": 26426.639, "draft_n": null, "draft_acc": null, "text": "We need answer math. Need solve. Need be careful same track catch up. Train leaves 9:40 travels 210 km at 84 km/h. Second leaves 10:05 same track at 105 km/h. When catch || "}
+{"prompt_n": 2048, "prompt_ms": 325795.674}
+SUMMARY {"load_s": 141.07186365127563, "decode_tps_median": 2.3215176482018585, "ttft_ms_median": 325795.674}

@@ -1,0 +1,20 @@
+Running as unit: dsv4-trace.service; invocation ID: 00a32370ab2848e7b2c5525772500514
+hf_budget: K=0 slice=0 union_T=1 renorm=0 mean=- calib=/data/dsv4/out/calib.bin
+0.03.675.746 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+1.53.257.293 I cmn          init: llama threadpool init, n_threads = 32
+hf_budget: route dump /data/dsv4/out/routes_calib.bin
+2.12.857.872 I 
+2.12.858.194 I system_info: n_threads = 32 (n_threads_batch = 32) / 64 | CUDA : ARCHS = 1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | NATIVE_FP8 = 1 | BLACKWELL_NATIVE_FP4 = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+2.12.858.340 I perplexity: tokenizing the input ..
+2.13.175.153 I perplexity: tokenization took 316.804 ms
+2.13.175.391 I perplexity: calculating perplexity over 32 chunks, n_ctx=512, batch_size=4096, n_seq=8
+3.43.974.356 I perplexity: 90.80 seconds per pass - ETA 6.05 minutes
+[1]10.2053,[2]7.7013,[3]6.6625,[4]5.7036,[5]6.5375,[6]6.9352,[7]6.4517,[8]6.9215,[9]6.9288,[10]6.9754,[11]6.9455,[12]7.2614,[13]7.3304,[14]6.7936,[15]6.3316,[16]5.9104,[17]5.7417,[18]5.5353,[19]5.4479,[20]5.1643,[21]5.1162,[22]4.8003,[23]4.7433,[24]4.6414,[25]4.4754,[26]4.4181,[27]4.2956,[28]4.3342,[29]4.4415,[30]4.4359,[31]4.4512,[32]4.4407,
+8.14.853.370 I Final estimate: PPL = 4.4407 +/- 0.11823
+
+hf_budget: wrote calibration /data/dsv4/out/calib.bin
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 8min 16.878s
+             CPU time consumed: 15min 33.880s
+                   Memory peak: 240.8G (swap: 1.9G)

@@ -1,0 +1,5 @@
+00:01:20 w2g start
+00:06:25 kl mcctlcp rc=0 305s: 2.27.618.205 I kl_divergence: 52.33 seconds per pass - ETA 3.48 minutes;chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean KLD: 0.000000 ± 0.000000;Same top p: 100.000 ± 0.000 %;
+00:11:15 done bestcp SUMMARY {"load_s": 133.14828395843506, "decode_tps_median": 3.863041216184006, "ttft_ms_median": 50620.02} vram=184602
+00:14:35 done bestcp4k SUMMARY {"load_s": 124.2983136177063, "decode_tps_median": 3.1385480658174454, "ttft_ms_median": 50561.529} vram=186262
+00:14:35 w2g end

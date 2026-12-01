@@ -1,0 +1,4 @@
+ready after 124 s
+{"prompt": 0, "n": 16, "tps": 3.1385480658174454, "pp_ms": 8612.325, "draft_n": null, "draft_acc": null, "text": "We need answer user asks: \"Explain the difference between a food chain and a || "}
+{"prompt_n": 2048, "prompt_ms": 50561.529}
+SUMMARY {"load_s": 124.2983136177063, "decode_tps_median": 3.1385480658174454, "ttft_ms_median": 50561.529}

@@ -1,0 +1,40 @@
+     8.49%  libcuda.so.615.71.09      [.] 0x000000000028cd10
+                       0x71d8a42a8ccc
+                       0x71d8a5344bb8
+                       0x71d8a5345008
+                       0x71d8a428cd1d
+                       0x71d8a4346d53
+                       0x71d8a534ff95
+                       0x71d8a4257290
+                       0x71d8a44071b2
+                       0x71d8d5e13a03
+     6.93%  [vdso]                    [.] 0x0000000000000a06
+                       0x71d8a42a8ccc
+                       0x71d8a5344bb8
+                       0x71d8a5345008
+                       0x71d8a428cd1d
+                       0x71d8a4346d53
+                       0x71d8a534ff95
+                       0x71d8a4257290
+                       0x71d8a44071b2
+                       0x71d8d5e13a03
+     4.96%  [kernel.kallsyms]         [k] yield_task_fair
+     4.79%  [kernel.kallsyms]         [k] update_curr
+     3.81%  libllama.so.1.1.0         [.] llama_moe_cache::impl::copy(ggml_backend*, ggml_tensor const*, ggml_tensor*, ggml_cgraph*)
+     3.66%  [kernel.kallsyms]         [k] __calc_delta.constprop.0
+     3.24%  [kernel.kallsyms]         [k] entry_SYSCALL_64
+     2.88%  [kernel.kallsyms]         [k] pick_task_fair
+     2.69%  libc.so.6                 [.] __sched_yield
+     2.68%  [kernel.kallsyms]         [k] update_se
+     2.38%  [kernel.kallsyms]         [k] __schedule
+     2.07%  [kernel.kallsyms]         [k] noop_dirty_folio
+                       0x71d8dc4ac7c2
+     1.95%  [kernel.kallsyms]         [k] pick_eevdf
+     1.76%  [kernel.kallsyms]         [k] do_syscall_64
+     1.09%  [kernel.kallsyms]         [k] bio_split_io_at
+                                  0x71d8dc4ac7c2
+     1.03%  [kernel.kallsyms]         [k] native_sched_clock
+     1.01%  [kernel.kallsyms]         [k] do_sched_yield
+     0.90%  [kernel.kallsyms]         [k] mod_node_page_state
+                       0x71d8dc4ac7c2
+     0.79%  [kernel.kallsyms]         [k] update_curr_dl_se

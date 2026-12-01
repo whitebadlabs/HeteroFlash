@@ -1,0 +1,41 @@
+Running as unit: dsv4-t2s.service; invocation ID: 3dce049a1ab94c01820897387c52708f
+INFO:hf-to-gguf:Loading model: trunc2
+INFO:hf-to-gguf:Model architecture: DeepseekV4ForCausalLM
+INFO:hf-to-gguf:gguf: loading model weight map from 'model.safetensors.index.json'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00001-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00002-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00003-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00063-of-00066.safetensors'
+INFO:hf-to-gguf:heuristics detected bfloat16 tensor dtype, setting --outtype bf16
+INFO:gguf.gguf_writer:gguf: This GGUF file is for Little Endian only
+INFO:hf-to-gguf:Exporting model...
+INFO:hf-to-gguf:blk.0.ffn_gate_tid2eid.weight: converted hash routing table to I32, shape = {6, 129280}
+INFO:hf-to-gguf:blk.1.ffn_gate_tid2eid.weight: converted hash routing table to I32, shape = {6, 129280}
+Traceback (most recent call last):
+  File "/data/dsv4/llama.cpp-conv/convert_hf_to_gguf.py", line 342, in <module>
+    main()
+    ~~~~^^
+  File "/data/dsv4/llama.cpp-conv/convert_hf_to_gguf.py", line 336, in main
+    model_instance.write()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/data/dsv4/llama.cpp-conv/conversion/base.py", line 1721, in write
+    self.prepare_tensors()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/data/dsv4/llama.cpp-conv/conversion/deepseek.py", line 959, in prepare_tensors
+    super().prepare_tensors()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/data/dsv4/llama.cpp-conv/conversion/base.py", line 1558, in prepare_tensors
+    for name, data_torch in chain(self.generate_extra_tensors(), self.get_tensors()):
+                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/dsv4/llama.cpp-conv/conversion/deepseek.py", line 812, in generate_extra_tensors
+    consumed.extend(self._write_hash_routing_tensors())
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/data/dsv4/llama.cpp-conv/conversion/deepseek.py", line 794, in _write_hash_routing_tensors
+    raise KeyError(f"Missing hash routing tensor {name}")
+KeyError: 'Missing hash routing tensor layers.2.ffn.gate.tid2eid'
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 1.529s
+             CPU time consumed: 1.510s
+                   Memory peak: 325.6M (swap: 0B)
+CONVERT_RC=1

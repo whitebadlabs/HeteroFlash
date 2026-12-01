@@ -1,0 +1,12 @@
+tensors 1894 file 852163758624 data_end 852163758624 arch deepseek4
+blk.0.ffn_gate_exps expert 0: 11698176 B, equal=True
+blk.30.ffn_down_exps expert 191: 11698176 B, equal=True
+blk.60.ffn_up_exps expert 383: 11698176 B, equal=True
+blk.60.ffn_gate_exps expert 197: 11698176 B, equal=True
+blk.45.ffn_down_exps expert 215: 11698176 B, equal=True
+VERIFY_GGUF OK
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.505s
+             CPU time consumed: 9.433s
+                   Memory peak: 849.4M (swap: 0B)

@@ -1,0 +1,15 @@
+{
+ "tokens": 93,
+ "s": 24.114638090133667,
+ "tok_s": 3.8565787158983027,
+ "ms_per_tok": 259.2971837648781,
+ "md0_GB_per_tok": 2.957347630795699,
+ "md0_GBps": 11.405243928438965,
+ "majflt_per_tok": 46.204301075268816,
+ "cpu_cores_busy": 0.8277130233261302,
+ "text": "We need answer detailed. Need explain modern CPU out-of-order execution covering reorder buffer, register renaming, branch prediction. Need likely educational. Need structure. We can explain pipeline, in-order front-end, rename, dispatch, issue queues, execution units, ROB, retirement, memory orderi",
+ "gpu0_sm_pct": 17.26086956521739,
+ "gpu0_pcie_rx_MBps": 676.695652173913,
+ "gpu1_sm_pct": 21.391304347826086,
+ "gpu1_pcie_rx_MBps": 661.0869565217391
+}

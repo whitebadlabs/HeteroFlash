@@ -1,0 +1,5 @@
+20:23:33 chain3 start
+20:34:27 done b0r SUMMARY {"load_s": 135.06903314590454, "decode_tps_median": 1.1760922074307356, "ttft_ms_median": null} vram=187464
+20:42:26 done k4r SUMMARY {"load_s": 150.08095026016235, "decode_tps_median": 1.723909573093601, "ttft_ms_median": null} vram=187462
+20:49:00 done k3r SUMMARY {"load_s": 141.0841314792633, "decode_tps_median": 2.2964612216626454, "ttft_ms_median": null} vram=187574
+20:49:00 chain3 end

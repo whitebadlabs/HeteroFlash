@@ -1,0 +1,26 @@
+19:44:11 chain2 start
+19:56:38 done mc95 SUMMARY {"load_s": 96.05725073814392, "decode_tps_median": 0.8463251598190529, "ttft_ms_median": 448766.22} vram=167568
+20:07:51 done mc0 SUMMARY {"load_s": 99.05991983413696, "decode_tps_median": 1.3471668064519429, "ttft_ms_median": 425549.918} vram=167560
+20:17:44 done mc95k4 SUMMARY {"load_s": 99.06853604316711, "decode_tps_median": 1.6743771139011066, "ttft_ms_median": 376640.669} vram=167568
+20:19:52 FAIL sp rc=143
+server exited
+2.02.583.758 E llama_model_load: error loading model: unable to allocate CUDA0 buffer
+2.02.583.764 E llama_model_load_from_file_impl: failed to load model
+2.02.583.766 E common_speculative_init_result: failed to load draft model, '/data/dsv4/gguf/dsv4pro-0813-dspark.gguf'
+2.02.583.781 E srv    load_model: failed to load draft model, '/data/dsv4/gguf/dsv4pro-0813-dspark.gguf'
+2.02.586.278 E srv  server_run_i: exiting due to model loading error
+20:21:39 FAIL spk4 rc=143
+server exited
+1.43.107.706 E llama_model_load: error loading model: unable to allocate CUDA0 buffer
+1.43.107.712 E llama_model_load_from_file_impl: failed to load model
+1.43.107.929 E common_speculative_init_result: failed to load draft model, '/data/dsv4/gguf/dsv4pro-0813-dspark.gguf'
+1.43.108.722 E srv    load_model: failed to load draft model, '/data/dsv4/gguf/dsv4pro-0813-dspark.gguf'
+1.43.110.646 E srv  server_run_i: exiting due to model loading error
+20:23:26 FAIL spk4u4 rc=143
+server exited
+1.43.190.108 E llama_model_load: error loading model: unable to allocate CUDA0 buffer
+1.43.190.113 E llama_model_load_from_file_impl: failed to load model
+1.43.190.116 E common_speculative_init_result: failed to load draft model, '/data/dsv4/gguf/dsv4pro-0813-dspark.gguf'
+1.43.190.132 E srv    load_model: failed to load draft model, '/data/dsv4/gguf/dsv4pro-0813-dspark.gguf'
+1.43.192.225 E srv  server_run_i: exiting due to model loading error
+20:23:26 chain2 end

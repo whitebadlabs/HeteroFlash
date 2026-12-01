@@ -1,0 +1,22 @@
+Running as unit: dsv4-kl.service; invocation ID: fb2c378034a646e18215767ec6e98d3c
+0.00.556.378 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+1.33.267.775 I cmn          init: llama threadpool init, n_threads = 32
+hf_mc: stat=0 par=8 stage=2048 MiB
+hf_mc: staging 2048 MiB for CUDA0 (pinned)
+hf_mc: O_DIRECT /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf fd=59
+hf_mc: staging 2048 MiB for CUDA1 (pinned)
+1.35.779.817 I 
+1.35.780.008 I system_info: n_threads = 32 (n_threads_batch = 32) / 64 | CUDA : ARCHS = 1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | NATIVE_FP8 = 1 | BLACKWELL_NATIVE_FP4 = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+1.35.780.287 I perplexity: saving all logits to /data/dsv4/out/kl-mcref.kld.tmp
+1.35.780.297 I perplexity: tokenizing the input ..
+1.36.016.492 I perplexity: tokenization took 236.189 ms
+1.36.016.507 I perplexity: calculating perplexity over 32 chunks, n_ctx=512, batch_size=4096, n_seq=8
+3.23.341.254 I perplexity: 107.31 seconds per pass - ETA 7.15 minutes
+[1]4.7855,[2]3.2029,[3]3.2073,[4]3.9131,[5]3.9944,[6]3.7320,[7]3.5691,[8]3.4671,[9]3.3864,[10]3.1464,[11]2.9073,[12]2.6904,[13]2.5877,[14]2.4438,[15]2.4620,[16]2.3984,[17]2.3476,[18]2.3678,[19]2.3736,[20]2.3532,[21]2.4264,[22]2.3845,[23]2.3763,[24]2.3311,[25]2.3134,[26]2.3780,[27]2.3686,[28]2.3511,[29]2.4491,[30]2.5233,[31]2.5673,[32]2.6475,
+9.08.128.405 I Final estimate: PPL = 2.6475 +/- 0.05839
+
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 9min 9.832s
+             CPU time consumed: 6min 24.987s
+                   Memory peak: 240.6G (swap: 806.4M)

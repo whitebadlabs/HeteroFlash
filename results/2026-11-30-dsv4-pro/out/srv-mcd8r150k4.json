@@ -1,0 +1,54 @@
+{
+ "load_s": 121.74918985366821,
+ "decode": [
+  {
+   "prompt": 0,
+   "n": 48,
+   "tps": 5.366059445663225,
+   "pp_ms": 6101.78,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user. Need explain difference food chain vs food web, with two concrete examples of each. Need be clear. Food chain linear sequence of energy transfer one organism per trophic level. Food web interconnected network of multiple chains showing feeding relationships || "
+  },
+  {
+   "prompt": 1,
+   "n": 48,
+   "tps": 5.996317495570379,
+   "pp_ms": 33107.094,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer math. Need solve. Need think carefully. Problem: Train leaves at 9:40 travels 210 km at 84 km/h. Second train leaves at 10:05 same track at 105 km/h. When || "
+  },
+  {
+   "prompt": 2,
+   "n": 48,
+   "tps": 6.023136018814739,
+   "pp_ms": 4240.166,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user asks: \"Write a Python function that returns the n-th prime number, with a docstring and two unit tests.\" Need provide code. Likely include function nth_prime(n), docstring, and two unit tests maybe || "
+  },
+  {
+   "prompt": 3,
+   "n": 48,
+   "tps": 5.415489613839871,
+   "pp_ms": 5205.297,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "Hmm, the user wants a short story around 300 words about a lighthouse keeper finding a message in a bottle. I need to create a narrative that's concise but evocative, fitting the word limit. The core elements are the keeper, || "
+  }
+ ],
+ "ttft": [
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 154142.206
+  }
+ ],
+ "decode_tps_median": 5.996317495570379,
+ "ttft_ms_median": 154142.206,
+ "tag": "mcd8r150k4",
+ "env": "HF_MC_PAR=8 HF_MC_DIO=1 HF_MC_RAM_GIB=150 HF_K=4 HF_SLICE=1",
+ "args": "-m /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf -c 4096 -t 32 -nr --no-warmup -fit off -ngl 99 -cmoe --moe-cache-cpu-share 0 --moe-cache-mib 130000 -b 2048 -ub 2048",
+ "vram_mib_max": 169688,
+ "wall_s": 369
+}

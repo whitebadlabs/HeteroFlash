@@ -1,0 +1,36 @@
+{
+ "load_s": 96.05725073814392,
+ "decode": [
+  {
+   "prompt": 0,
+   "n": 48,
+   "tps": 0.6846340970883109,
+   "pp_ms": 29281.842,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user. Need explain difference food chain vs food web, with two concrete examples of each. Need be clear. Could provide definitions, differences, examples. Need maybe examples: food chain grassland: grass -> grasshopper -> frog -> || "
+  },
+  {
+   "prompt": 1,
+   "n": 48,
+   "tps": 0.8463251598190529,
+   "pp_ms": 43439.691,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer math. Need solve. Need be careful. User asks train leaves at 9:40 travels 210 km at 84 km/h. Second train leaves at 10:05 same track at 105 km/h. When || "
+  }
+ ],
+ "ttft": [
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 448766.22
+  }
+ ],
+ "decode_tps_median": 0.8463251598190529,
+ "ttft_ms_median": 448766.22,
+ "tag": "mc95",
+ "env": "",
+ "args": "-m /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf -c 4096 -t 32 -nr --no-warmup -fit off -ngl 99 -cmoe --moe-cache-mib 130000 --moe-cache-cpu-share 0.95",
+ "vram_mib_max": 167568,
+ "wall_s": 747
+}

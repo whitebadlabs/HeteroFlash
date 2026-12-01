@@ -1,0 +1,7 @@
+22:16:13 w2c start
+22:21:50 done mcd8 SUMMARY {"load_s": 96.07126712799072, "decode_tps_median": 3.246948835271094, "ttft_ms_median": 109863.689} vram=169036
+22:26:32 done mcd8k4 SUMMARY {"load_s": 96.33277416229248, "decode_tps_median": 5.3831601692877875, "ttft_ms_median": 104262.283} vram=169050
+22:35:35 kl mcall rc=0 543s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 2.647469 ± 0.058388;Mean PPL(Q)/PPL(base) : 1.001908 ± 0.005987;Mean PPL(Q)-PPL(base) : 0.005041 ± 0.015809;Mean KLD: 0.077367 ± 0.003363;Same top p: 92.904 ± 0.284 %;
+22:44:54 kl mck4s rc=0 559s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 2.691118 ± 0.059199;Mean PPL(Q)/PPL(base) : 1.018426 ± 0.007739;Mean PPL(Q)-PPL(base) : 0.048690 ± 0.020321;Mean KLD: 0.134903 ± 0.005044;Same top p: 90.306 ± 0.328 %;
+22:47:34 prof mcd8c145 rc=0 PROF {"tokens": 93, "s": 22.164325714111328, "tok_s": 4.195931841084154, "ms_per_tok": 238.32608294743363, "md0_GB_per_tok": 2.703417872516129, "md0_GBps": 11.343357131046409, "majflt_per_tok": 7.258064516129032, "cpu_cores_busy": 0.7042849036486413, "text": "We need answer detailed. Need explain modern CPU out-of-order execution covering reorder buffer, register renaming, branch prediction. Need 
+22:47:34 w2c end

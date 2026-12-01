@@ -1,0 +1,4 @@
+22:10:23 w2b start
+22:13:09 prof mc0d16 rc=0 PROF {"tokens": 93, "s": 24.114638090133667, "tok_s": 3.8565787158983027, "ms_per_tok": 259.2971837648781, "md0_GB_per_tok": 2.957347630795699, "md0_GBps": 11.405243928438965, "majflt_per_tok": 46.204301075268816, "cpu_cores_busy": 0.8277130233261302, "text": "We need answer detailed. Need explain modern CPU out-of-order execution covering reorder buffer, register renaming, branch prediction. Need
+22:15:42 prof mc0d8 rc=0 PROF {"tokens": 93, "s": 23.868526697158813, "tok_s": 3.896344386060085, "ms_per_tok": 256.6508247006324, "md0_GB_per_tok": 2.958572863311828, "md0_GBps": 11.527618766714752, "majflt_per_tok": 3.236559139784946, "cpu_cores_busy": 0.7243848863976224, "text": "We need answer detailed. Need explain modern CPU out-of-order execution covering reorder buffer, register renaming, branch prediction. Need l
+22:15:42 w2b end

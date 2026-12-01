@@ -1,0 +1,3 @@
+ready after 153 s
+{"prompt": 0, "n": 32, "tps": 0.7991432977617466, "pp_ms": 161873.712, "draft_n": null, "draft_acc": null, "text": "We need answer user. Need explain difference food chain vs food web, with two concrete examples of each. Need be clear. Could provide definitions, compare linear vs || "}
+SUMMARY {"load_s": 153.0831334590912, "decode_tps_median": 0.7991432977617466, "ttft_ms_median": null}

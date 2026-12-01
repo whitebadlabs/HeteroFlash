@@ -1,0 +1,19 @@
+17:31:24 chain1 start
+17:45:41 done b0 SUMMARY {"load_s": 150.06165075302124, "decode_tps_median": 0.8966623366142907, "ttft_ms_median": 382800.202} vram=187490
+17:47:54 kl ref rc=0 133s: 
+17:49:03 chain1 start
+17:49:03 skip b0
+17:57:35 kl ref rc=0 512s: 8.29.977.481 I Final estimate: PPL = 2.6515 +/- 0.05879;
+18:05:47 kl ctl rc=0 492s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 2.651523 ± 0.058789;Mean PPL(Q)/PPL(base) : 1.003442 ± 0.002048;Mean PPL(Q)-PPL(base) : 0.009095 ± 0.005442;Mean KLD: 0.000000 ± 0.000000;Same top p: 100.000 ± 0.000 %;
+18:14:03 trace rc=0 496s 8.14.853.370 I Final estimate: PPL = 4.4407 +/- 0.11823 47981868
+18:22:37 kl k4 rc=0 514s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 2.690866 ± 0.059320;Mean PPL(Q)/PPL(base) : 1.018331 ± 0.007440;Mean PPL(Q)-PPL(base) : 0.048438 ± 0.019548;Mean KLD: 0.132788 ± 0.004882;Same top p: 90.049 ± 0.331 %;
+18:33:45 done k4 SUMMARY {"load_s": 141.07186365127563, "decode_tps_median": 2.3215176482018585, "ttft_ms_median": 325795.674} vram=187488
+18:42:12 kl k4u4 rc=0 507s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 2.639823 ± 0.057471;Mean PPL(Q)/PPL(base) : 0.999014 ± 0.007132;Mean PPL(Q)-PPL(base) : -0.002605 ± 0.018855;Mean KLD: 0.109368 ± 0.004371;Same top p: 91.642 ± 0.306 %;
+18:50:32 kl k5 rc=0 500s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 2.641627 ± 0.058170;Mean PPL(Q)/PPL(base) : 0.999697 ± 0.006496;Mean PPL(Q)-PPL(base) : -0.000801 ± 0.017166;Mean KLD: 0.093153 ± 0.003743;Same top p: 92.230 ± 0.296 %;
+18:59:01 kl k3 rc=0 508s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 2.855698 ± 0.064046;Mean PPL(Q)/PPL(base) : 1.080710 ± 0.009633;Mean PPL(Q)-PPL(base) : 0.213270 ± 0.025266;Mean KLD: 0.198588 ± 0.005857;Same top p: 87.304 ± 0.369 %;
+19:08:19 done k3 SUMMARY {"load_s": 135.11451482772827, "decode_tps_median": 2.9896729698514384, "ttft_ms_median": 268773.005} vram=187600
+19:16:58 kl k4rn rc=0 519s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.085027 ± 0.104211;Mean PPL(Q)/PPL(base) : 1.545937 ± 0.023346;Mean PPL(Q)-PPL(base) : 1.442600 ± 0.066988;Mean KLD: 0.573699 ± 0.011602;Same top p: 75.257 ± 0.478 %;
+19:27:10 done ub2048 SUMMARY {"load_s": 153.12087678909302, "decode_tps_median": 0.9251055235393593, "ttft_ms_median": 140768.044} vram=188968
+19:35:11 kl k2 rc=0 481s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.214377 ± 0.074501;Mean PPL(Q)/PPL(base) : 1.216448 ± 0.013362;Mean PPL(Q)-PPL(base) : 0.571949 ± 0.035987;Mean KLD: 0.328906 ± 0.007853;Same top p: 82.757 ± 0.418 %;
+19:43:42 kl k3u4 rc=0 511s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 2.732871 ± 0.060596;Mean PPL(Q)/PPL(base) : 1.034227 ± 0.008456;Mean PPL(Q)-PPL(base) : 0.090443 ± 0.022155;Mean KLD: 0.149852 ± 0.005008;Same top p: 89.154 ± 0.344 %;
+19:43:42 chain1 end

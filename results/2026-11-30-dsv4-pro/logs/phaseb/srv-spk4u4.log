@@ -1,0 +1,20 @@
+0.00.000.723 I srv  llama_server: initializing ...
+0.00.243.481 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.243.646 I srv  init_listene: The UI is disabled
+0.00.243.647 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.243.725 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.246.825 I srv    load_model: loading model '/data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf'
+hf_budget: K=4 slice=0 union_T=4 renorm=0 mean=- calib=-
+0.00.573.747 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+0.00.584.876 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.03.782.562 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+1.38.714.849 I cmn          init: llama threadpool init, n_threads = 32
+1.38.715.051 I common_speculative_init_result: loading draft model '/data/dsv4/gguf/dsv4pro-0813-dspark.gguf'
+1.43.174.539 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 13233.38 MiB on device 0: cudaMalloc failed: out of memory
+1.43.174.544 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 13876201984
+1.43.190.108 E llama_model_load: error loading model: unable to allocate CUDA0 buffer
+1.43.190.113 E llama_model_load_from_file_impl: failed to load model
+1.43.190.116 E common_speculative_init_result: failed to load draft model, '/data/dsv4/gguf/dsv4pro-0813-dspark.gguf'
+1.43.190.132 E srv    load_model: failed to load draft model, '/data/dsv4/gguf/dsv4pro-0813-dspark.gguf'
+1.43.190.167 I srv    operator(): operator(): cleaning up before exit...
+1.43.192.225 E srv  server_run_i: exiting due to model loading error

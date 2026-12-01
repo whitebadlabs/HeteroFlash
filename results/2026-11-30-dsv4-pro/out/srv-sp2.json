@@ -1,0 +1,32 @@
+{
+ "load_s": 117.06125545501709,
+ "decode": [
+  {
+   "prompt": 0,
+   "n": 48,
+   "tps": 0.42253839581679803,
+   "pp_ms": 178815.64,
+   "draft_n": 54,
+   "draft_acc": 28,
+   "text": "We need answer user. Need explain difference food chain vs food web, with two concrete examples of each. Need be clear. Could define: food chain linear sequence of energy transfer from one organism to another; food web interconnected network of multiple food || "
+  },
+  {
+   "prompt": 1,
+   "n": 48,
+   "tps": 0.506279208674825,
+   "pp_ms": 70305.881,
+   "draft_n": 36,
+   "draft_acc": 34,
+   "text": "We need answer math. Need solve. Need be careful. User asks \"A train leaves at 9:40 and travels 210 km at 84 km/h. A second train leaves at 10:05 on the same track at || "
+  }
+ ],
+ "ttft": [],
+ "decode_tps_median": 0.506279208674825,
+ "ttft_ms_median": null,
+ "draft_accept": 0.6888888888888889,
+ "tag": "sp2",
+ "env": "",
+ "args": "-m /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf -c 4096 -t 32 -nr --no-warmup -fitt 20000 -md /data/dsv4/gguf/dsv4pro-0813-dspark.gguf --spec-type draft-dspark --spec-draft-n-max 3 -cmoed",
+ "vram_mib_max": 164110,
+ "wall_s": 574
+}

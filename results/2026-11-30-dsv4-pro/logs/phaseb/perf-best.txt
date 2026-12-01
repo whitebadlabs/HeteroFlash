@@ -1,0 +1,40 @@
+    15.46%  [vdso]                    [.] 0x0000000000000a06
+                       0x7a52e2c8cd1d
+                       0x7a52e2d46d53
+                       0x7a52e3d4ff95
+                       0x7a52e2c57290
+                       0x7a52e2e071b2
+                       0x7a5314813a03
+    15.03%  libcuda.so.615.71.09      [.] 0x000000000028cd10
+                       0x7a52e2ca8ccc
+                       0x7a52e3d44bb8
+                       0x7a52e3d45008
+                       0x7a52e2c8cd1d
+                       0x7a52e2d46d53
+                       0x7a52e3d4ff95
+                       0x7a52e2c57290
+                       0x7a52e2e071b2
+                       0x7a5314813a03
+     3.60%  [kernel.kallsyms]         [k] noop_dirty_folio
+                       0x7a531aeac7c2
+     1.42%  [kernel.kallsyms]         [k] bio_split_io_at
+                                  0x7a531aeac7c2
+     1.29%  [kernel.kallsyms]         [k] blk_map_iter_next
+                          0x7a531aeac7c2
+     1.21%  [kernel.kallsyms]         [k] gup_fast_pte_range
+                                  0x7a531aeac7c2
+     1.04%  libcuda.so.615.71.09      [.] 0x000000000027f185
+     1.02%  [kernel.kallsyms]         [k] try_grab_folio_fast
+     1.01%  libcuda.so.615.71.09      [.] 0x000000000027f11f
+     0.99%  [kernel.kallsyms]         [k] __rcu_read_unlock
+                       0x7a531aeac7c2
+     0.91%  libcuda.so.615.71.09      [.] 0x000000000027f1a1
+     0.90%  libcuda.so.615.71.09      [.] 0x000000000027f280
+     0.89%  libcuda.so.615.71.09      [.] 0x000000000027f114
+     0.85%  [kernel.kallsyms]         [k] try_get_folio
+     0.85%  [kernel.kallsyms]         [k] get_contig_folio_len
+                       0x7a531aeac7c2
+     0.85%  libcuda.so.615.71.09      [.] 0x000000000027f277
+     0.85%  libcuda.so.615.71.09      [.] 0x000000000027f103
+     0.84%  libcuda.so.615.71.09      [.] 0x000000000027f191
+     0.83%  libcuda.so.615.71.09      [.] 0x000000000027f17e

@@ -1,0 +1,186 @@
+Running as unit: dsv4-dspark.service; invocation ID: 3ca7a38c22c14918a40d0b0bee94517e
+INFO:hf-to-gguf:Loading model: deepseek-v4-pro
+INFO:hf-to-gguf:Model architecture: DeepseekV4ForCausalLM
+INFO:hf-to-gguf:gguf: loading model weight map from 'model.safetensors.index.json'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00001-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00002-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00003-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00004-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00005-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00006-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00007-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00008-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00009-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00010-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00011-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00012-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00013-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00014-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00015-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00016-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00017-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00018-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00019-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00020-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00021-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00022-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00023-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00024-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00025-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00026-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00027-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00028-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00029-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00030-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00031-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00032-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00033-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00034-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00035-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00036-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00037-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00038-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00039-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00040-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00041-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00042-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00043-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00044-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00045-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00046-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00047-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00048-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00049-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00050-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00051-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00052-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00053-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00054-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00055-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00056-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00057-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00058-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00059-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00060-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00061-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00062-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00063-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00064-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00065-of-00066.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00066-of-00066.safetensors'
+INFO:hf-to-gguf:heuristics detected bfloat16 tensor dtype, setting --outtype bf16
+INFO:gguf.gguf_writer:gguf: This GGUF file is for Little Endian only
+INFO:hf-to-gguf:Exporting model...
+INFO:hf-to-gguf:blk.0.ffn_gate_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.0.ffn_down_exps.weight: repacked routed experts to MXFP4, shape = {3072, 7168, 384}
+INFO:hf-to-gguf:blk.0.ffn_up_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.1.ffn_gate_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.1.ffn_down_exps.weight: repacked routed experts to MXFP4, shape = {3072, 7168, 384}
+INFO:hf-to-gguf:blk.1.ffn_up_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.2.ffn_gate_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.2.ffn_down_exps.weight: repacked routed experts to MXFP4, shape = {3072, 7168, 384}
+INFO:hf-to-gguf:blk.2.ffn_up_exps.weight: repacked routed experts to MXFP4, shape = {7168, 3072, 384}
+INFO:hf-to-gguf:blk.0.attn_sinks.weight,               torch.float32 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.0.attn_kv_a_norm.weight,           torch.bfloat16 --> F32, shape = {512}
+INFO:hf-to-gguf:blk.0.attn_q_a_norm.weight,            torch.bfloat16 --> F32, shape = {1536}
+INFO:hf-to-gguf:blk.0.attn_kv.weight,                  torch.float32 --> Q8_0, shape = {7168, 512}
+INFO:hf-to-gguf:blk.0.attn_output_a.weight,            torch.float32 --> Q8_0, shape = {4096, 16384}
+INFO:hf-to-gguf:blk.0.attn_output_b.weight,            torch.float32 --> Q8_0, shape = {16384, 7168}
+INFO:hf-to-gguf:blk.0.attn_q_a.weight,                 torch.float32 --> Q8_0, shape = {7168, 1536}
+INFO:hf-to-gguf:blk.0.attn_q_b.weight,                 torch.float32 --> Q8_0, shape = {1536, 65536}
+INFO:hf-to-gguf:blk.0.attn_norm.weight,                torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.0.exp_probs_b.bias,                torch.float32 --> F32, shape = {384}
+INFO:hf-to-gguf:blk.0.ffn_gate_inp.weight,             torch.bfloat16 --> BF16, shape = {7168, 384}
+INFO:hf-to-gguf:blk.0.ffn_gate_shexp.weight,           torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.0.ffn_down_shexp.weight,           torch.float32 --> Q8_0, shape = {3072, 7168}
+INFO:hf-to-gguf:blk.0.ffn_up_shexp.weight,             torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.0.ffn_norm.weight,                 torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.0.hc_attn_base.weight,             torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.0.hc_attn_fn.weight,               torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.0.hc_attn_scale.weight,            torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:blk.0.hc_ffn_base.weight,              torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.0.hc_ffn_fn.weight,                torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.0.hc_ffn_scale.weight,             torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:enc.output_norm.weight,                torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:fc.weight,                             torch.float32 --> Q8_0, shape = {21504, 7168}
+INFO:hf-to-gguf:blk.1.attn_sinks.weight,               torch.float32 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.1.attn_kv_a_norm.weight,           torch.bfloat16 --> F32, shape = {512}
+INFO:hf-to-gguf:blk.1.attn_q_a_norm.weight,            torch.bfloat16 --> F32, shape = {1536}
+INFO:hf-to-gguf:blk.1.attn_kv.weight,                  torch.float32 --> Q8_0, shape = {7168, 512}
+INFO:hf-to-gguf:blk.1.attn_output_a.weight,            torch.float32 --> Q8_0, shape = {4096, 16384}
+INFO:hf-to-gguf:blk.1.attn_output_b.weight,            torch.float32 --> Q8_0, shape = {16384, 7168}
+INFO:hf-to-gguf:blk.1.attn_q_a.weight,                 torch.float32 --> Q8_0, shape = {7168, 1536}
+INFO:hf-to-gguf:blk.1.attn_q_b.weight,                 torch.float32 --> Q8_0, shape = {1536, 65536}
+INFO:hf-to-gguf:blk.1.attn_norm.weight,                torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.1.exp_probs_b.bias,                torch.float32 --> F32, shape = {384}
+INFO:hf-to-gguf:blk.1.ffn_gate_inp.weight,             torch.bfloat16 --> BF16, shape = {7168, 384}
+INFO:hf-to-gguf:blk.1.ffn_gate_shexp.weight,           torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.1.ffn_down_shexp.weight,           torch.float32 --> Q8_0, shape = {3072, 7168}
+INFO:hf-to-gguf:blk.1.ffn_up_shexp.weight,             torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.1.ffn_norm.weight,                 torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.1.hc_attn_base.weight,             torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.1.hc_attn_fn.weight,               torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.1.hc_attn_scale.weight,            torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:blk.1.hc_ffn_base.weight,              torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.1.hc_ffn_fn.weight,                torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.1.hc_ffn_scale.weight,             torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:blk.2.attn_sinks.weight,               torch.float32 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.2.attn_kv_a_norm.weight,           torch.bfloat16 --> F32, shape = {512}
+INFO:hf-to-gguf:blk.2.attn_q_a_norm.weight,            torch.bfloat16 --> F32, shape = {1536}
+INFO:hf-to-gguf:blk.2.attn_kv.weight,                  torch.float32 --> Q8_0, shape = {7168, 512}
+INFO:hf-to-gguf:blk.2.attn_output_a.weight,            torch.float32 --> Q8_0, shape = {4096, 16384}
+INFO:hf-to-gguf:blk.2.attn_output_b.weight,            torch.float32 --> Q8_0, shape = {16384, 7168}
+INFO:hf-to-gguf:blk.2.attn_q_a.weight,                 torch.float32 --> Q8_0, shape = {7168, 1536}
+INFO:hf-to-gguf:blk.2.attn_q_b.weight,                 torch.float32 --> Q8_0, shape = {1536, 65536}
+INFO:hf-to-gguf:blk.2.attn_norm.weight,                torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:conf_proj.weight,                      torch.bfloat16 --> BF16, shape = {7680, 1}
+INFO:hf-to-gguf:blk.2.exp_probs_b.bias,                torch.float32 --> F32, shape = {384}
+INFO:hf-to-gguf:blk.2.ffn_gate_inp.weight,             torch.bfloat16 --> BF16, shape = {7168, 384}
+INFO:hf-to-gguf:blk.2.ffn_gate_shexp.weight,           torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.2.ffn_down_shexp.weight,           torch.float32 --> Q8_0, shape = {3072, 7168}
+INFO:hf-to-gguf:blk.2.ffn_up_shexp.weight,             torch.float32 --> Q8_0, shape = {7168, 3072}
+INFO:hf-to-gguf:blk.2.ffn_norm.weight,                 torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:blk.2.hc_attn_base.weight,             torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.2.hc_attn_fn.weight,               torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.2.hc_attn_scale.weight,            torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:blk.2.hc_ffn_base.weight,              torch.float32 --> F32, shape = {24}
+INFO:hf-to-gguf:blk.2.hc_ffn_fn.weight,                torch.float32 --> F32, shape = {28672, 24}
+INFO:hf-to-gguf:blk.2.hc_ffn_scale.weight,             torch.float32 --> F32, shape = {3}
+INFO:hf-to-gguf:output_hc_base.weight,                 torch.float32 --> F32, shape = {4}
+INFO:hf-to-gguf:output_hc_fn.weight,                   torch.float32 --> F32, shape = {28672, 4}
+INFO:hf-to-gguf:output_hc_scale.weight,                torch.float32 --> F32, shape = {1}
+INFO:hf-to-gguf:markov_w1.weight,                      torch.bfloat16 --> BF16, shape = {512, 129280}
+INFO:hf-to-gguf:markov_w2.weight,                      torch.bfloat16 --> BF16, shape = {512, 129280}
+INFO:hf-to-gguf:output_norm.weight,                    torch.bfloat16 --> F32, shape = {7168}
+INFO:hf-to-gguf:Set meta model
+INFO:hf-to-gguf:Set model parameters
+INFO:hf-to-gguf:gguf: context length = 1048576
+INFO:hf-to-gguf:gguf: embedding length = 7168
+INFO:hf-to-gguf:gguf: head count = 128
+INFO:hf-to-gguf:gguf: key-value head count = 1
+INFO:hf-to-gguf:gguf: rope scaling type = YARN
+INFO:hf-to-gguf:gguf: rope theta = 10000
+INFO:hf-to-gguf:gguf: rms norm epsilon = 1e-06
+INFO:hf-to-gguf:gguf: expert count = 384
+INFO:hf-to-gguf:gguf: experts used count = 6
+INFO:hf-to-gguf:gguf: expert score gating function = sqrtsoftplus
+INFO:hf-to-gguf:gguf: file type = 38
+INFO:hf-to-gguf:Set model quantization version
+INFO:hf-to-gguf:Set model tokenizer
+INFO:gguf.vocab:Adding 127741 merge(s).
+INFO:gguf.vocab:Setting special token type bos to 0
+INFO:gguf.vocab:Setting special token type eos to 1
+INFO:gguf.vocab:Setting special token type pad to 1
+INFO:gguf.vocab:Setting add_bos_token to False
+INFO:gguf.vocab:Setting add_eos_token to False
+INFO:gguf.vocab:Setting clean_spaces to False
+INFO:gguf.gguf_writer:Writing the following files:
+INFO:gguf.gguf_writer:/data/dsv4/gguf/dsv4pro-0813-dspark.gguf: n_tensors = 81, total_size = 42.1G
+Writing:   0%|          | 0.00/42.1G [00:00<?, ?byte/s]Writing:  11%|█         | 4.49G/42.1G [00:04<00:35, 1.05Gbyte/s]Writing:  21%|██▏       | 8.98G/42.1G [00:08<00:30, 1.10Gbyte/s]Writing:  32%|███▏      | 13.5G/42.1G [00:14<00:32, 891Mbyte/s] Writing:  43%|████▎     | 18.0G/42.1G [00:18<00:25, 951Mbyte/s]Writing:  53%|█████▎    | 22.5G/42.1G [00:23<00:20, 950Mbyte/s]Writing:  64%|██████▍   | 27.0G/42.1G [00:28<00:16, 923Mbyte/s]Writing:  75%|███████▍  | 31.4G/42.1G [00:33<00:11, 936Mbyte/s]Writing:  85%|████████▌ | 35.9G/42.1G [00:36<00:06, 1.00Gbyte/s]Writing:  96%|█████████▌| 40.4G/42.1G [00:42<00:01, 933Mbyte/s] Writing:  97%|█████████▋| 40.6G/42.1G [00:43<00:01, 877Mbyte/s]Writing:  97%|█████████▋| 40.7G/42.1G [00:43<00:01, 838Mbyte/s]Writing:  97%|█████████▋| 40.8G/42.1G [00:44<00:01, 809Mbyte/s]Writing:  97%|█████████▋| 41.0G/42.1G [00:44<00:01, 736Mbyte/s]Writing:  98%|█████████▊| 41.1G/42.1G [00:45<00:01, 694Mbyte/s]Writing:  98%|█████████▊| 41.2G/42.1G [00:45<00:01, 624Mbyte/s]Writing:  98%|█████████▊| 41.3G/42.1G [00:46<00:01, 547Mbyte/s]Writing:  98%|█████████▊| 41.4G/42.1G [00:46<00:01, 518Mbyte/s]Writing:  98%|█████████▊| 41.4G/42.1G [00:46<00:01, 502Mbyte/s]Writing:  99%|█████████▊| 41.5G/42.1G [00:46<00:01, 447Mbyte/s]Writing:  99%|█████████▉| 41.6G/42.1G [00:47<00:01, 378Mbyte/s]Writing:  99%|█████████▉| 41.7G/42.1G [00:47<00:01, 329Mbyte/s]Writing:  99%|█████████▉| 41.7G/42.1G [00:48<00:00, 322Mbyte/s]Writing:  99%|█████████▉| 41.8G/42.1G [00:48<00:00, 304Mbyte/s]Writing: 100%|█████████▉| 41.9G/42.1G [00:48<00:00, 384Mbyte/s]Writing: 100%|█████████▉| 42.1G/42.1G [00:48<00:00, 447Mbyte/s]Writing: 100%|██████████| 42.1G/42.1G [00:48<00:00, 863Mbyte/s]
+INFO:hf-to-gguf:Model successfully exported to /data/dsv4/gguf/dsv4pro-0813-dspark.gguf
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 53.270s
+             CPU time consumed: 2min 20.170s
+                   Memory peak: 20G (swap: 0B)
+CONVERT_RC=0

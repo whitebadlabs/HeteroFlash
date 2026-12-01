@@ -1,0 +1,18 @@
+Running as unit: dsv4-kl.service
+0.03.891.411 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+1.52.308.276 I cmn          init: llama threadpool init, n_threads = 32
+2.11.870.377 I 
+2.11.871.411 I system_info: n_threads = 32 (n_threads_batch = 32) / 64 | CUDA : ARCHS = 1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | NATIVE_FP8 = 1 | BLACKWELL_NATIVE_FP4 = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+2.11.873.597 I perplexity: saving all logits to /data/dsv4/out/kl-ref.kld.tmp
+2.11.875.185 I perplexity: tokenizing the input ..
+2.12.346.645 I perplexity: tokenization took 471.453 ms
+2.12.346.783 I perplexity: calculating perplexity over 32 chunks, n_ctx=512, batch_size=4096, n_seq=8
+3.42.429.402 I perplexity: 90.06 seconds per pass - ETA 6.00 minutes
+[1]4.7868,[2]3.2165,[3]3.1761,[4]3.8916,[5]3.9505,[6]3.7029,[7]3.5461,[8]3.4471,[9]3.3641,[10]3.1269,[11]2.8879,[12]2.6681,[13]2.5620,[14]2.4232,[15]2.4473,[16]2.3933,[17]2.3510,[18]2.3743,[19]2.3775,[20]2.3538,[21]2.4352,[22]2.3919,[23]2.3817,[24]2.3378,[25]2.3203,[26]2.3766,[27]2.3656,[28]2.3498,[29]2.4484,[30]2.5254,[31]2.5723,[32]2.6515,
+8.29.977.481 I Final estimate: PPL = 2.6515 +/- 0.05879
+
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 8min 31.524s
+             CPU time consumed: 15min 43.086s
+                   Memory peak: 240.6G (swap: 812.6M)

@@ -1,0 +1,5 @@
+23:44:28 w2f start
+23:51:54 done best SUMMARY {"load_s": 130.72065997123718, "decode_tps_median": 3.901863970229608, "ttft_ms_median": 156759.728} vram=184602
+23:58:10 done bestk4 SUMMARY {"load_s": 122.77494311332703, "decode_tps_median": 6.1722744844607735, "ttft_ms_median": 162198.775} vram=184650
+00:01:18 prof best rc=0 PROF {"tokens": 93, "s": 19.895929098129272, "tok_s": 4.674323050776472, "ms_per_tok": 213.934721485261, "md0_GB_per_tok": 2.161981417978495, "md0_GBps": 10.10579957740728, "majflt_per_tok": 53.215053763440864, "cpu_cores_busy": 0.7323106112883143, "text": "We need answer detailed. Need explain modern CPU out-of-order execution covering reorder buffer, register renaming, branch prediction. Need li
+00:01:18 w2f end

@@ -1,0 +1,22 @@
+0.00.000.669 I srv  llama_server: initializing ...
+0.00.404.467 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.404.614 I srv  init_listene: The UI is disabled
+0.00.404.616 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.404.692 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.407.691 I srv    load_model: loading model '/data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf'
+0.03.964.364 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+1.55.295.257 I cmn          init: llama threadpool init, n_threads = 32
+2.30.313.987 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+2.30.329.071 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+2.30.329.248 I srv  server_run_i: model loaded
+2.30.329.791 I srv  server_on_li: listening on http://127.0.0.1:18290
+2.33.089.399 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2.33.089.451 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+5.04.330.875 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     19, progress = 0.83, t = 151.24 s / 0.13 tokens per second
+5.53.754.754 I slot print_timing: id  0 | task 0 | prompt eval time =  161873.71 ms /    23 tokens ( 7037.99 ms per token,     0.14 tokens per second)
+5.53.754.757 I slot print_timing: id  0 | task 0 |        eval time =   38791.54 ms /    32 tokens ( 1251.34 ms per token,     0.80 tokens per second)
+5.53.754.758 I slot print_timing: id  0 | task 0 |       total time =  200665.25 ms /    55 tokens
+5.53.754.854 I slot print_timing: id  0 | task 0 |    graphs reused =         30
+5.53.754.857 I slot print_timing: id  0 | task 0 |   graph reallocs =          2    /     0        (same size) / (changed size)
+5.53.756.058 I slot      release: id  0 | task 0 | stop processing: n_tokens = 54, truncated = 0
+5.55.395.877 I srv    operator(): operator(): cleaning up before exit...

@@ -1,0 +1,92 @@
+{
+ "load_s": 135.09075784683228,
+ "decode": [
+  {
+   "prompt": 0,
+   "n": 48,
+   "tps": 7.05832564801812,
+   "pp_ms": 7819.884,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user. Need explain difference food chain vs food web, with two concrete examples of each. Need be clear. Could define: food chain linear sequence of energy transfer from one organism to another, single path. Food web interconnected network || "
+  },
+  {
+   "prompt": 1,
+   "n": 48,
+   "tps": 6.621287834848739,
+   "pp_ms": 17640.924,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer math. Need solve. Need be careful. User asks \"A train leaves at 9:40 and travels 210 km at 84 km/h. A second train leaves at 10:05 on the same track at || "
+  },
+  {
+   "prompt": 2,
+   "n": 48,
+   "tps": 7.136532959925634,
+   "pp_ms": 6001.992,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user asks: \"Write a Python function that returns the n-th prime number, with a docstring and two unit tests.\" Need provide code. Likely include function nth_prime(n) with docstring, and two unit tests || "
+  },
+  {
+   "prompt": 3,
+   "n": 48,
+   "tps": 6.7274436329684235,
+   "pp_ms": 6854.458,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "Hmm, the user wants a short story, around 300 words, about a lighthouse keeper finding a message in a bottle. The core elements are clear: a lighthouse keeper, a message in a bottle, and a narrative arc within a || "
+  },
+  {
+   "prompt": 4,
+   "n": 48,
+   "tps": 7.205535445638605,
+   "pp_ms": 5682.408,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer five bullet points summarizing causes and consequences of 1929 stock market crash. Need concise. Causes: speculation, buying on margin, overvalued stocks, weak banking regulation, economic imbalances (overproduction, uneven wealth distribution), || "
+  },
+  {
+   "prompt": 5,
+   "n": 48,
+   "tps": 7.31054754912338,
+   "pp_ms": 7192.283,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer in French translation and explain idioms. Need translate phrase: \"The early bird catches the worm, but the second mouse gets the cheese.\" Need explain idioms. Need likely provide French translation and explanation of idioms in French? User says || "
+  },
+  {
+   "prompt": 6,
+   "n": 48,
+   "tps": 7.620028417842151,
+   "pp_ms": 6633.067,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer SQL query. Need understand schema? User asks \"Write a SQL query that returns, for each customer, their three most recent orders and the total amount of those orders.\" Need infer tables. Likely customers, orders, order || "
+  },
+  {
+   "prompt": 7,
+   "n": 48,
+   "tps": 7.562956382177749,
+   "pp_ms": 6032.039,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user. Need explain main differences TCP vs UDP, one application each and why. Need concise but thorough. Let's craft. Key differences: connection-oriented vs connectionless, reliability/acknowledgments/retransmissions, || "
+  }
+ ],
+ "ttft": [
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 49077.112
+  }
+ ],
+ "decode_tps_median": 7.205535445638605,
+ "decode_tps_mean": 7.15533223381785,
+ "decode_tps_mean_last4": 7.4247669486954715,
+ "ttft_ms_median": 49077.112,
+ "tag": "w3mk4",
+ "env": "HF_MC_PAR=8 HF_MC_DIO=1 HF_CP_DIO=1 HF_MC_STAT=610 HF_MC_RAM_GIB=190 HF_MC_OVERLAP=1 HF_MC_RAM_SEED=/data/dsv4/out/calib.bin.counts.csv HF_MC_RAM_SEED_SKIP=4000 HF_MC_RAM_ADMIT=12000 HF_MISS_K=4",
+ "args": "-m /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf -c 4096 -t 32 -nr --no-warmup -fit off -ngl 99 -cmoe --moe-cache-cpu-share 0 --moe-cache-mib 145000 -b 2048 -ub 2048",
+ "vram_mib_max": 184794,
+ "wall_s": 318
+}

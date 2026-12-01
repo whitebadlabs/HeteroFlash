@@ -1,0 +1,40 @@
+    15.31%  libcuda.so.615.71.09      [.] 0x000000000028cd10
+                       0x7aeef6ca8ccc
+                       0x7aeef7d44bb8
+                       0x7aeef7d45008
+                       0x7aeef6c8cd1d
+                       0x7aeef6d46d53
+                       0x7aeef7d4ff95
+                       0x7aeef6c57290
+                       0x7aeef6e071b2
+                       0x7aef28813a03
+    15.28%  [vdso]                    [.] 0x0000000000000a06
+                       0x7aeef6d7dcf4
+                       0x7aeef6c8cd5b
+                       0x7aeef6d46d53
+                       0x7aeef7d4ff95
+                       0x7aeef6c57290
+                       0x7aeef6e071b2
+                       0x7aef28813a03
+     2.97%  [kernel.kallsyms]         [k] noop_dirty_folio
+                       0x7aef2eeac7c2
+     2.44%  [kernel.kallsyms]         [k] bio_split_io_at
+                                  0x7aef2eeac7c2
+     2.15%  [kernel.kallsyms]         [k] gup_fast_pte_range
+                       0x7aef2eeac7c2
+     1.69%  [kernel.kallsyms]         [k] mod_node_page_state
+                       0x7aef2eeac7c2
+     1.56%  [kernel.kallsyms]         [k] gup_fast_folio_allowed
+                       0x7aef2eeac7c2
+     1.14%  [kernel.kallsyms]         [k] blk_map_iter_next
+     1.04%  [kernel.kallsyms]         [k] native_queued_spin_lock_slowpath
+     1.02%  libcuda.so.615.71.09      [.] 0x000000000027f189
+     0.94%  libcuda.so.615.71.09      [.] 0x000000000027f133
+     0.91%  libcuda.so.615.71.09      [.] 0x000000000027f100
+     0.87%  libcuda.so.615.71.09      [.] 0x000000000027f280
+     0.83%  [kernel.kallsyms]         [k] try_grab_folio_fast
+     0.79%  [kernel.kallsyms]         [k] nvme_pci_setup_data_prp
+     0.79%  libcuda.so.615.71.09      [.] 0x000000000027f28b
+     0.78%  libcuda.so.615.71.09      [.] 0x000000000027f12a
+     0.78%  [kernel.kallsyms]         [k] try_get_folio
+                       0x7aef2eeac7c2

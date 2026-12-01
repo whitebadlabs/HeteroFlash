@@ -1,0 +1,4 @@
+ready after 120 s
+{"prompt": 0, "n": 48, "tps": 0.5895226300365568, "pp_ms": 121526.815, "draft_n": 54, "draft_acc": 27, "text": "We need answer user. Need explain difference food chain vs food web, with two concrete examples of each. Need be clear. Food chain linear sequence of energy transfer one organism per trophic level. Food web interconnected network of multiple chains showing feeding relationships || "}
+{"prompt": 1, "n": 48, "tps": 1.0620074756739843, "pp_ms": 38324.838, "draft_n": 42, "draft_acc": 33, "text": "We need answer math. Need solve. Need think carefully. Problem: Train leaves at 9:40 travels 210 km at 84 km/h. Second train leaves at 10:05 same track at 105 km/h. When || "}
+SUMMARY {"load_s": 120.07821941375732, "decode_tps_median": 1.0620074756739843, "ttft_ms_median": null, "draft_accept": 0.625}

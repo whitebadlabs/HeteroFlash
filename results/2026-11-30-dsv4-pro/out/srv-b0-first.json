@@ -1,0 +1,22 @@
+{
+ "load_s": 153.0831334590912,
+ "decode": [
+  {
+   "prompt": 0,
+   "n": 32,
+   "tps": 0.7991432977617466,
+   "pp_ms": 161873.712,
+   "draft_n": null,
+   "draft_acc": null,
+   "text": "We need answer user. Need explain difference food chain vs food web, with two concrete examples of each. Need be clear. Could provide definitions, compare linear vs || "
+  }
+ ],
+ "ttft": [],
+ "decode_tps_median": 0.7991432977617466,
+ "ttft_ms_median": null,
+ "tag": "b0-first",
+ "env": "",
+ "args": "-m /data/dsv4/gguf/dsv4pro-0813-mxfp4.gguf -c 4096 -t 32 -nr --no-warmup",
+ "vram_mib_max": 187462,
+ "wall_s": 358
+}
