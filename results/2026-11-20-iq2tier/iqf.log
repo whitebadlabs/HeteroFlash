@@ -1,0 +1,15 @@
+23:52:17Z started iqf (agree)
+00:02:49Z healthy; mem used 111 GiB
+resident pool live; cuda free 83.5 / 130.7 GB
+00:02:53Z tier load: iq2 loaded from policy_K5_deploy_rel_20GB.csv: 3082 experts 20.0 GB in 20 s; cuda free 62.5 / 130.7 GB
+00:03:17Z cov: cov N 112 W 0 layers all: 0 IQ2 experts in use in 0 s; cuda free 62.5 / 130.7 GB
+00:03:30Z pass ref: drop [5 0 0 1 1 0 0 0] cov [cov 112 0]
+00:39:15Z ref logits files: 41
+{"tokens": 41943, "chunks_scored": 41, "chunk_ids": null, "chunks_total": 41, "kld_mean": 0.066038116812706, "kld_p99": 0.8700944185256958, "dnll_mean": 0.01901666261255741, "dnll_se": 0.0021359977835147884, "same_top": 0.9206542372703552}
+00:40:03Z cov: mean table /out/expert_mean_imx5_x64.npy; cov from policy_K5_deploy_rel_20GB.csv: 3082 IQ2 experts in use, 0 not loaded in 0 s; cuda free 33.2 / 130.7 GB
+00:40:13Z pass k5d3_p20: drop [5 0 0 1 1 3 1 1] cov [mean /out/expert_mean_imx5_x64.npy; covcsv /out/iq2t_policy/policy_K5_deploy_rel_20GB.csv]
+01:19:44Z k5d3_p20 logits files: 41
+{"tokens": 41943, "chunks_scored": 41, "chunk_ids": null, "chunks_total": 41, "kld_mean": 0.052566103637218475, "kld_p99": 0.7276491522789001, "dnll_mean": 0.020356129854917526, "dnll_se": 0.0019189496070634881, "same_top": 0.9298333525657654}
+{"files": [41, 41], "tokens": 41943, "kld_mean": 0.03626633435487747, "kld_se": 0.000576972690851044, "kld_p99": 0.4560123383998871, "same_top": 0.9406813979148865}
+01:21:50Z DONE iqf
+01:21:50Z IQF_CHAIN_DONE

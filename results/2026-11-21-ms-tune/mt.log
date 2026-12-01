@@ -1,0 +1,4 @@
+14:10:48Z started mt (spec)
+14:25:35Z healthy; mem used 106 GiB
+14:26:50Z resident pool live; cuda free 17.9 / 130.7 GB
+14:26:50Z READY mt

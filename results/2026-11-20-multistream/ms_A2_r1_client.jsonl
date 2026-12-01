@@ -1,0 +1,9 @@
+{"prompt": "chat0", "slot": 0, "tokens": 512, "finish": "length", "ttft_s": 0.141, "decode_tok_s": 15.77, "batch": 0, "N": 2}
+{"prompt": "chat1", "slot": 1, "tokens": 512, "finish": "length", "ttft_s": 0.037, "decode_tok_s": 16.47, "batch": 0, "N": 2}
+{"prompt": "chat2", "slot": 0, "tokens": 512, "finish": "length", "ttft_s": 0.138, "decode_tok_s": 18.11, "batch": 1, "N": 2}
+{"prompt": "chat3", "slot": 1, "tokens": 512, "finish": "length", "ttft_s": 0.037, "decode_tok_s": 19.68, "batch": 1, "N": 2}
+{"prompt": "tc_simple_python_357", "slot": 0, "tokens": 512, "finish": "tool_calls", "ttft_s": 0.282, "decode_tok_s": 18.44, "batch": 2, "N": 2}
+{"prompt": "mt_bench_130", "slot": 1, "tokens": 512, "finish": "length", "ttft_s": 0.034, "decode_tok_s": 18.53, "batch": 2, "N": 2}
+{"prompt": "cd_he_91", "slot": 0, "tokens": 512, "finish": "length", "ttft_s": 0.035, "decode_tok_s": 20.84, "batch": 3, "N": 2}
+{"prompt": "pr_ah_f7965ac093", "slot": 1, "tokens": 512, "finish": "length", "ttft_s": 0.134, "decode_tok_s": 18.18, "batch": 3, "N": 2}
+{"summary": true, "N": 2, "streams_ok": true, "per_stream_decode_tok_s_mean": 18.25, "aggregate_overlap_tok_s_mean": 35.05, "wall_tok_s_mean": 35.17, "ttft_s_mean": 0.105, "drafts": 1500.0, "committed_per_draft_step": 2.725, "batches": [{"batch": 0, "overlap_s": 30.914, "overlap_tok_s": 31.44, "wall_s": 32.549, "wall_tok_s": 31.46}, {"batch": 1, "overlap_s": 25.858, "overlap_tok_s": 36.31, "wall_s": 28.361, "wall_tok_s": 36.11}, {"batch": 2, "overlap_s": 27.331, "overlap_tok_s": 36.7, "wall_s": 27.778, "wall_tok_s": 36.86}, {"batch": 3, "overlap_s": 24.427, "overlap_tok_s": 35.74, "wall_s": 28.249, "wall_tok_s": 36.25}]}

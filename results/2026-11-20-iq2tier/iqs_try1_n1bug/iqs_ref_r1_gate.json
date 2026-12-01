@@ -1,0 +1,1 @@
+GATE {"tok_s": 34.85, "committed": 2.854, "U": 14.69, "gpu_q4k": 6.18, "R": 8.09, "forced": 0.0, "iq2": 0.0, "mean_picks": 9.56, "cpu": 8.51, "rt_ms": 0.889, "fit_ms": 0.873, "ratio": 1.019, "gate": "ok"}

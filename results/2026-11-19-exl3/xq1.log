@@ -1,0 +1,25 @@
+10:38:44Z started xq1 (agree)
+10:49:00Z healthy; mem used 111 GiB
+10:50:11Z resident pool live; cuda free 12.2 / 130.7 GB
+10:50:16Z pass q4k: drop [5 0 0 1 1] alt [none] gates [1 0 0] defer [none 0] ab [0.5 -1] fmt [q4k 112] mnbt 4
+CHECK fmt=q4k nres=112 gpu_experts/layer-window=5.65 U=14.22 -> ok
+10:59:21Z q4k logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.046623293310403824, "kld_p99": 0.5239881873130798, "dnll_mean": 0.011832443997263908, "dnll_se": 0.004308182042453393, "same_top": 0.9328306317329407}
+11:00:56Z fmt -> [exl3 140]: format exl3 nres 140 live in 66 s; cuda free 5.7 / 130.7 GB
+11:01:01Z pass x140_a07: drop [5 0 0 1 1] alt [none] gates [1 0 0] defer [none 0] ab [0.7 -1] fmt [exl3 140] mnbt 4
+CHECK fmt=exl3 nres=140 gpu_experts/layer-window=7.67 U=14.21 -> ok
+11:06:46Z x140_a07 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.05054283142089844, "kld_p99": 0.5907326936721802, "dnll_mean": 0.019116302952170372, "dnll_se": 0.004483300862766035, "same_top": 0.9325513243675232}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.025205712765455246, "kld_se": 0.0009731676292873366, "kld_p99": 0.3166455030441284, "same_top": 0.949867308139801}
+11:07:37Z pass x140_a09: drop [5 0 0 1 1] alt [none] gates [1 0 0] defer [none 0] ab [0.9 -1] fmt [exl3 140] mnbt 4
+CHECK fmt=exl3 nres=140 gpu_experts/layer-window=8.19 U=14.22 -> ok
+11:14:10Z x140_a09 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.050937578082084656, "kld_p99": 0.5990567207336426, "dnll_mean": 0.018929429352283478, "dnll_se": 0.004609411178607901, "same_top": 0.9329702258110046}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.027306634932756424, "kld_se": 0.0010439857775640035, "kld_p99": 0.3660810589790344, "same_top": 0.9509844779968262}
+11:15:45Z fmt -> [exl3 112]: format exl3 nres 112 live in 53 s; cuda free 20.9 / 130.7 GB
+11:15:49Z pass x112_a05: drop [5 0 0 1 1] alt [none] gates [1 0 0] defer [none 0] ab [0.5 -1] fmt [exl3 112] mnbt 4
+CHECK fmt=exl3 nres=112 gpu_experts/layer-window=5.64 U=14.22 -> ok
+11:22:24Z x112_a05 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.048505526036024094, "kld_p99": 0.5689473748207092, "dnll_mean": 0.016911758109927177, "dnll_se": 0.004514763464728594, "same_top": 0.9322720170021057}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.021442227065563202, "kld_se": 0.0008547661563029478, "kld_p99": 0.25862470269203186, "same_top": 0.9558720588684082}
+11:22:48Z DONE xq1

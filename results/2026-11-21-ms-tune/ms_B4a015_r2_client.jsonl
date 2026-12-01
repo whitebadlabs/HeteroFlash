@@ -1,0 +1,4 @@
+{"prompt": "chat0", "slot": 0, "tokens": 512, "finish": "length", "ttft_s": 0.546, "decode_tok_s": 11.0, "batch": 0, "N": 4}
+{"prompt": "chat1", "slot": 1, "tokens": 512, "finish": "length", "ttft_s": 0.299, "decode_tok_s": 11.26, "batch": 0, "N": 4}
+{"prompt": "chat2", "slot": 2, "tokens": 512, "finish": "length", "ttft_s": 0.037, "decode_tok_s": 11.31, "batch": 0, "N": 4}
+{"prompt": "chat3", "slot": 3, "tokens": 512, "finish": "length", "ttft_s": 0.145, "decode_tok_s": 14.53, "batch": 0, "N": 4}

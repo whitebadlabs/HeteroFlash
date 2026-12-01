@@ -1,0 +1,4 @@
+{"point": "q4k_a05", "tok_s": 34.48, "ms_per_cycle": 84.5, "committed_per_cycle": 2.913, "moe_blocked_ms_per_window": 9.37, "round_trip_ms": 0.883, "server_ms": 0.734, "per_round_tok_s": [["1", 35.97], ["2", 33.63], ["3", 33.93]]}
+{"point": "q4k_a09", "tok_s": 34.53, "ms_per_cycle": 84.3, "committed_per_cycle": 2.912, "moe_blocked_ms_per_window": 5.79, "round_trip_ms": 0.754, "server_ms": 0.589, "per_round_tok_s": [["1", 34.1], ["2", 34.68], ["3", 34.81]]}
+{"point": "x112_a05", "tok_s": 35.8, "ms_per_cycle": 79.4, "committed_per_cycle": 2.842, "moe_blocked_ms_per_window": 17.43, "round_trip_ms": 0.882, "server_ms": 0.734, "per_round_tok_s": [["1", 35.54], ["2", 36.23], ["3", 35.65]]}
+{"point": "x140_a09", "tok_s": 35.09, "ms_per_cycle": 81.1, "committed_per_cycle": 2.844, "moe_blocked_ms_per_window": 4.947, "round_trip_ms": 0.665, "server_ms": 0.471, "per_round_tok_s": [["1", 37.22], ["2", 36.41], ["3", 32.08]]}

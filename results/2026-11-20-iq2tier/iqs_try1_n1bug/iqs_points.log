@@ -1,0 +1,11 @@
+22:36:59Z warm-up
+{"gates": "1 0 0", "ab": "0.5 -1", "drop": "5 0 0 1 1 0 0 0", "alt": "none", "defer": "none 0", "mailbox_decode": {"req": 58968, "per_req": [12.9, 743.4, 897.2]}, "dense_req": {"req": 5664, "per_req": [1109.8, 1464.1]}, "alt_requests": 0, "assign": {"windows": 58842, "U": 14.73, "gpu": 6.16, "resident_in_union": 7.99}}
+{"run": "iqs_warmup", "essay_completions": {"tok_s": 39.02, "per_rep_tok_s": [39.02], "committed_per_step": 3.2, "ms_per_cycle": 82.0, "requests": 1}, "chat4": {"tok_s": 30.39, "per_rep_tok_s": [30.39], "committed_per_step": 2.614, "ms_per_cycle": 86.0, "requests": 4}, "hermes": {"tok_s": 28.86, "per_rep_tok_s": [28.86], "committed_per_step": 3.072, "ms_per_cycle": 106.5, "requests": 10}}
+22:39:20Z round 1 point ref [full] drop [5 0 0 1 1 0 0 0] A [0.5 -1]
+{"run": "iqs_ref_r1", "essay_completions": {"tok_s": 37.76, "per_rep_tok_s": [37.76], "committed_per_step": 3.2, "ms_per_cycle": 84.7, "requests": 1}, "chat4": {"tok_s": 32.42, "per_rep_tok_s": [32.42], "committed_per_step": 2.627, "ms_per_cycle": 81.0, "requests": 4}, "hermes": {"tok_s": 36.58, "per_rep_tok_s": [36.58], "committed_per_step": 3.011, "ms_per_cycle": 82.3, "requests": 10}}
+GATE {"tok_s": 34.85, "committed": 2.854, "U": 14.69, "gpu_q4k": 6.18, "R": 8.09, "forced": 0.0, "iq2": 0.0, "mean_picks": 9.56, "cpu": 8.51, "rt_ms": 0.889, "fit_ms": 0.873, "ratio": 1.019, "gate": "ok"}
+22:41:21Z round 1 point k4us [full] drop [4 0 0 1 1 0 0 0] A [0.5 -1]
+{"run": "iqs_k4us_r1", "essay_completions": {"tok_s": 39.27, "per_rep_tok_s": [39.27], "committed_per_step": 3.084, "ms_per_cycle": 78.5, "requests": 1}, "chat4": {"tok_s": 35.02, "per_rep_tok_s": [35.02], "committed_per_step": 2.689, "ms_per_cycle": 76.8, "requests": 4}, "hermes": {"tok_s": 41.05, "per_rep_tok_s": [41.05], "committed_per_step": 3.222, "ms_per_cycle": 78.5, "requests": 10}}
+GATE {"tok_s": 38.3, "committed": 2.978, "U": 11.82, "gpu_q4k": 4.79, "R": 6.46, "forced": 0.0, "iq2": 0.0, "mean_picks": 13.18, "cpu": 7.03, "rt_ms": 0.805, "fit_ms": 0.768, "ratio": 1.048, "gate": "ok"}
+22:43:28Z pool -> [q4kB 0; iq2csv /out/iq2t_policy/policy_K4_deploy_rel_20GB.csv; covcsv /out/iq2t_policy/policy_K4_deploy_rel_20GB.csv]: q4k part 2 freed 0.0 GB tier request FAILED: MemoryError('IQ2 pool: need 20.0 GB + 6.0 GB margin, cuda free 18.6 GB')
+POOL_SWITCH_FAILED

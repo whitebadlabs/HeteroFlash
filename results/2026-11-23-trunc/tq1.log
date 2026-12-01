@@ -1,0 +1,65 @@
+23:25:34Z started tq1 (agree)
+23:36:06Z healthy; mem used 112 GiB
+resident pool live; cuda free 82.5 / 130.7 GB
+23:36:10Z tier load: trunc loaded 12049 experts (0 pool rows) 21.5 GB, 47 without fit in 18 s; cuda free 59.2 / 130.7 GB
+23:36:32Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 59.2 / 130.7 GB
+23:36:45Z pass ref: drop [4 0 0 1 1 0 0 0] tier [tcov none]
+23:42:37Z ref logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06438534706830978, "kld_p99": 0.8018020391464233, "dnll_mean": 0.020550908520817757, "dnll_se": 0.004991640393829119, "same_top": 0.9198436141014099}
+23:42:55Z tier: tcov all: 12049 trunc experts in use in 0 s; cuda free 39.4 / 130.7 GB
+23:43:04Z pass t256_d4: drop [4 0 0 1 1 4 0 1] tier [tcov all]
+23:48:55Z t256_d4 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.05518558993935585, "kld_p99": 0.6763798594474792, "dnll_mean": 0.01790068857371807, "dnll_se": 0.004677598991095278, "same_top": 0.9258483648300171}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.023653630167245865, "kld_se": 0.0009064352839441534, "kld_p99": 0.2660859227180481, "same_top": 0.952799916267395}
+23:49:13Z tier: tcov all: 12049 trunc experts in use in 0 s; cuda free 41.0 / 130.7 GB
+23:49:21Z pass t256_d2: drop [4 0 0 1 1 2 0 1] tier [tcov all]
+23:55:24Z t256_d2 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.05984902381896973, "kld_p99": 0.7209864854812622, "dnll_mean": 0.01697101630270481, "dnll_se": 0.004950315023159737, "same_top": 0.9222175478935242}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.018527813255786896, "kld_se": 0.0007539712486337664, "kld_p99": 0.2156991958618164, "same_top": 0.9569892287254333}
+23:55:43Z tier: tcov all: 12049 trunc experts in use in 0 s; cuda free 41.1 / 130.7 GB
+23:55:52Z pass t256_d1: drop [4 0 0 1 1 1 0 1] tier [tcov all]
+00:01:55Z t256_d1 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06088104099035263, "kld_p99": 0.7347525358200073, "dnll_mean": 0.01665588468313217, "dnll_se": 0.004877939804140523, "same_top": 0.9195643067359924}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.014147804118692875, "kld_se": 0.0005131681232145207, "kld_p99": 0.184401273727417, "same_top": 0.9627147316932678}
+00:02:13Z tier: tcov hot 112 288: 7361 trunc experts in use in 0 s; cuda free 41.4 / 130.7 GB
+00:02:22Z pass t256_nonres_d4: drop [4 0 0 1 1 4 0 1] tier [tcov hot 112 288]
+00:08:06Z t256_nonres_d4 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.060423366725444794, "kld_p99": 0.7332517504692078, "dnll_mean": 0.0205411147326231, "dnll_se": 0.004885924755216752, "same_top": 0.9223572015762329}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.018045656383037567, "kld_se": 0.0008577857377666971, "kld_p99": 0.2002176195383072, "same_top": 0.9569892287254333}
+00:08:24Z tier: tcov all: 12049 trunc experts in use in 0 s; cuda free 40.9 / 130.7 GB
+00:08:33Z pass k3_t256_d5: drop [3 0 0 1 1 5 0 1] tier [tcov all]
+00:14:13Z k3_t256_d5 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.07624580711126328, "kld_p99": 0.8882054686546326, "dnll_mean": 0.03505885973572731, "dnll_se": 0.005456793288998198, "same_top": 0.9135595560073853}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.04012588784098625, "kld_se": 0.001317421222975218, "kld_p99": 0.5337541103363037, "same_top": 0.9412093162536621}
+00:14:31Z tier: tcov none: 0 trunc experts in use in 0 s; cuda free 40.9 / 130.7 GB
+00:14:39Z pass k3us: drop [3 0 0 1 1 0 0 0] tier [tcov none]
+00:20:16Z k3us logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.10176354646682739, "kld_p99": 1.1348828077316284, "dnll_mean": 0.058988284319639206, "dnll_se": 0.006421573514827955, "same_top": 0.900851845741272}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.04761157184839249, "kld_se": 0.0014430363753533528, "kld_p99": 0.6039136648178101, "same_top": 0.9325513243675232}
+00:20:34Z tier: trunc loaded 12049 experts (0 pool rows) 42.8 GB, 47 without fit; tcov all: 12049 trunc experts in use in 36 s; cuda free 21.2 / 130.7 GB
+00:21:20Z pass t512_d4: drop [4 0 0 1 1 4 0 1] tier [trunc 512 all; tcov all]
+00:27:23Z t512_d4 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.051619481295347214, "kld_p99": 0.6081910729408264, "dnll_mean": 0.0164632685482502, "dnll_se": 0.004540753207355175, "same_top": 0.928920567035675}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.028356170281767845, "kld_se": 0.0010752628693170882, "kld_p99": 0.3145104646682739, "same_top": 0.9472140669822693}
+00:27:42Z tier: tcov all: 12049 trunc experts in use in 0 s; cuda free 17.0 / 130.7 GB
+00:27:52Z pass t512_d2: drop [4 0 0 1 1 2 0 1] tier [tcov all]
+00:33:41Z t512_d2 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.055194105952978134, "kld_p99": 0.6897505521774292, "dnll_mean": 0.016214361414313316, "dnll_se": 0.004627127887858587, "same_top": 0.9268258810043335}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.02165648527443409, "kld_se": 0.0008358424420870612, "kld_p99": 0.2542474865913391, "same_top": 0.9555928111076355}
+00:33:59Z tier: tcov all: 12049 trunc experts in use in 0 s; cuda free 17.3 / 130.7 GB
+00:34:08Z pass t512_d1: drop [4 0 0 1 1 1 0 1] tier [tcov all]
+00:39:52Z t512_d1 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.05827796831727028, "kld_p99": 0.7343140244483948, "dnll_mean": 0.01579338312149048, "dnll_se": 0.004753823172771048, "same_top": 0.921100378036499}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.016292491927742958, "kld_se": 0.0005781188397756389, "kld_p99": 0.21205902099609375, "same_top": 0.9596425294876099}
+00:40:11Z tier: tcov all: 12049 trunc experts in use in 0 s; cuda free 17.2 / 130.7 GB
+00:40:19Z pass k3_t512_d5: drop [3 0 0 1 1 5 0 1] tier [tcov all]
+00:45:55Z k3_t512_d5 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.0663355365395546, "kld_p99": 0.7695027589797974, "dnll_mean": 0.02145841158926487, "dnll_se": 0.005153083757199978, "same_top": 0.9219383001327515}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.03849838674068451, "kld_se": 0.0013314690210066385, "kld_p99": 0.43630272150039673, "same_top": 0.9442815184593201}
+00:46:13Z tier: tcov hot 0 176: 7372 trunc experts in use in 0 s; cuda free 17.2 / 130.7 GB
+00:46:23Z pass t512_d1_h176: drop [4 0 0 1 1 1 0 1] tier [tcov hot 0 176]
+00:52:05Z t512_d1_h176 logits files: 7
+{"tokens": 7161, "chunks_scored": 7, "chunk_ids": [0, 6, 12, 18, 24, 30, 36], "chunks_total": 41, "kld_mean": 0.06062024459242821, "kld_p99": 0.7019635438919067, "dnll_mean": 0.0185079388320446, "dnll_se": 0.0048798757312814404, "same_top": 0.9181678295135498}
+{"files": [7, 7], "tokens": 7161, "kld_mean": 0.013808518648147583, "kld_se": 0.0004864680798689395, "kld_p99": 0.16564467549324036, "same_top": 0.9643904566764832}
+00:52:25Z DONE tq1
+00:52:25Z TQ1_CHAIN_DONE

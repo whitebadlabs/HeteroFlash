@@ -1,0 +1,14 @@
+11:23:24Z started xq2 (agree)
+11:34:10Z healthy; mem used 111 GiB
+11:35:21Z resident pool live; cuda free 12.6 / 130.7 GB
+11:35:26Z pass q4k: drop [5 0 0 1 1] alt [none] gates [1 0 0] defer [none 0] ab [0.5 -1] fmt [q4k 112] mnbt 4
+CHECK fmt=q4k nres=112 gpu_experts/layer-window=5.66 U=14.24 -> ok
+12:11:58Z q4k logits files: 41
+{"tokens": 41943, "chunks_scored": 41, "chunk_ids": null, "chunks_total": 41, "kld_mean": 0.06623674184083939, "kld_p99": 0.8740004897117615, "dnll_mean": 0.018066709861159325, "dnll_se": 0.00212887796455601, "same_top": 0.9202966094017029}
+12:14:29Z fmt -> [exl3 140]: format exl3 nres 140 live in 66 s; cuda free 5.0 / 130.7 GB
+12:14:33Z pass x140_a09: drop [5 0 0 1 1] alt [none] gates [1 0 0] defer [none 0] ab [0.9 -1] fmt [exl3 140] mnbt 4
+CHECK fmt=exl3 nres=140 gpu_experts/layer-window=8.19 U=14.23 -> ok
+12:48:40Z x140_a09 logits files: 41
+{"tokens": 41943, "chunks_scored": 41, "chunk_ids": null, "chunks_total": 41, "kld_mean": 0.07210452109575272, "kld_p99": 0.9495211839675903, "dnll_mean": 0.021398058161139488, "dnll_se": 0.0022286136376675723, "same_top": 0.9172448515892029}
+{"files": [41, 41], "tokens": 41943, "kld_mean": 0.036750342696905136, "kld_se": 0.0007362924098100548, "kld_p99": 0.5010414123535156, "same_top": 0.940299928188324}
+12:51:14Z DONE xq2
