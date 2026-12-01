@@ -1,0 +1,102 @@
+{
+ "decode": [
+  {
+   "rep": 0,
+   "prompt": 0,
+   "n": 192,
+   "tps": 43.911831479725265,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 0,
+   "prompt": 1,
+   "n": 192,
+   "tps": 44.813484400918796,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 0,
+   "prompt": 2,
+   "n": 192,
+   "tps": 43.65695326123155,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 0,
+   "prompt": 3,
+   "n": 192,
+   "tps": 47.06850685635357,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 1,
+   "prompt": 0,
+   "n": 192,
+   "tps": 49.64978703880612,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 1,
+   "prompt": 1,
+   "n": 192,
+   "tps": 48.5832019128046,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 1,
+   "prompt": 2,
+   "n": 192,
+   "tps": 48.67256411654709,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 1,
+   "prompt": 3,
+   "n": 192,
+   "tps": 49.54740649159224,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  }
+ ],
+ "ttft": [
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 4288.0,
+   "pp_tps": 477.6119402985075
+  },
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 3428.535,
+   "pp_tps": 597.3396800674341
+  },
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 3413.493,
+   "pp_tps": 599.9719349065605
+  }
+ ],
+ "decode_tps_median": 48.5832019128046,
+ "ttft_ms_median": 3428.535,
+ "tag": "q30-ncmoe35-k4",
+ "vram_mib_max": 6212,
+ "ram_peak_bytes": 10318589952,
+ "rss_kb_max": 16420624,
+ "rss_anon_kb_max": 451172,
+ "args": "-m models/qwen3-30b/Qwen3-30B-A3B-Q4_K_M.gguf -c 4096 -t 6 -ngl 99 -ncmoe 35",
+ "env": "HF_K=4 HF_SLICE=1"
+}

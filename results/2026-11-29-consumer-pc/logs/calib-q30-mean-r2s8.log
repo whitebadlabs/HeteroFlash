@@ -1,0 +1,29 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+hf_budget: K=0 slice=0 union_T=1 renorm=0 mean=- calib=out/q30-mean-r2s8.bin
+0.00.410.828 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.445.939 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.01.640.873 I cmn          init: llama threadpool init, n_threads = 6
+0.01.811.944 I 
+0.01.812.031 I system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.812.045 I perplexity: tokenizing the input ..
+0.01.926.185 I perplexity: tokenization took 114.134 ms
+0.01.926.226 I perplexity: calculating perplexity over 48 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.09.411.731 I perplexity: 7.49 seconds per pass - ETA 1.48 minutes
+[1]16.3316,[2]13.4321,[3]10.1001,[4]9.2633,[5]10.0649,[6]9.6843,[7]8.8105,[8]8.8848,[9]9.3815,[10]9.7363,[11]9.6693,[12]10.1475,[13]9.9146,[14]9.3294,[15]8.5692,[16]8.2037,[17]7.6216,[18]7.2589,[19]7.1072,[20]7.1460,[21]6.9157,[22]6.8686,[23]6.3698,[24]6.2260,[25]6.0324,[26]5.7999,[27]5.6402,[28]5.4234,[29]5.2231,[30]5.2970,[31]5.3814,[32]5.4521,[33]5.5174,[34]5.5489,[35]5.5862,[36]5.4482,[37]5.3424,[38]5.2243,[39]5.1131,[40]5.0044,[41]4.9053,[42]4.8273,[43]4.7666,[44]4.7103,[45]4.6798,[46]4.6027,[47]4.8326,[48]4.7642,
+1.31.126.803 I Final estimate: PPL = 4.7642 +/- 0.11697
+
+hf_budget: wrote calibration out/q30-mean-r2s8.bin

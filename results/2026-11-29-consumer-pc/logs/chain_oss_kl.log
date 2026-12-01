@@ -1,0 +1,11 @@
+oss smoke rc=0 2.16.678.613 I Final estimate: PPL = 3185.3276 +/- 509.18853
+oss ref rc=0 598s
+kl oss-k3-plain rc=0 572s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 1590.633256 ± 79.986319;Mean PPL(Q)/PPL(base) : 3.463749 ± 0.065037;Mean PPL(Q)-PPL(base) : 1131.410268 ± 61.909314;Mean KLD: 0.389415 ± 0.007456;Same top p: 62.917 ± 0.535 %;
+kl oss-k3-union4 rc=0 573s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 1220.699793 ± 58.960216;Mean PPL(Q)/PPL(base) : 2.658185 ± 0.042263;Mean PPL(Q)-PPL(base) : 761.476805 ± 40.665652;Mean KLD: 0.302345 ± 0.007187;Same top p: 67.439 ± 0.519 %;
+kl oss-k2-plain rc=0 525s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3292.431460 ± 172.650019;Mean PPL(Q)/PPL(base) : 7.169570 ± 0.200176;Mean PPL(Q)-PPL(base) : 2833.208472 ± 156.161129;Mean KLD: 0.946842 ± 0.011925;Same top p: 45.159 ± 0.551 %;
+kl oss-k2-union4 rc=0 527s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3694.453171 ± 195.439248;Mean PPL(Q)/PPL(base) : 8.045009 ± 0.198133;Mean PPL(Q)-PPL(base) : 3235.230183 ± 178.012038;Mean KLD: 0.737847 ± 0.011321;Same top p: 50.551 ± 0.554 %;
+oss-k2-plain                       KLD 0.946842 ±   0.011925 | top1 45.159 ± 0.551 | p99KLD 5.172950 | PPLQ 3292.431460
+oss-k2-union4                      KLD 0.737847 ±   0.011321 | top1 50.551 ± 0.554 | p99KLD 5.184179 | PPLQ 3694.453171
+oss-k3-plain                       KLD 0.389415 ±   0.007456 | top1 62.917 ± 0.535 | p99KLD 3.064348 | PPLQ 1590.633256
+oss-k3-union4                      KLD 0.302345 ±   0.007187 | top1 67.439 ± 0.519 | p99KLD 2.836956 | PPLQ 1220.699793
+CHAIN_OSS_KL_DONE

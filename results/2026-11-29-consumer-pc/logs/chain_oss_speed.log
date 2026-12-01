@@ -1,0 +1,12 @@
+done oss-auto: SUMMARY {"decode_tps_median": 1.7754551442671442, "ttft_ms_median": 165173.984} vram=6324 rss_kb=12758400 anon_kb=467872
+done oss-cmoe: SUMMARY {"decode_tps_median": 1.4826866328857309, "ttft_ms_median": 181590.726} vram=2550 rss_kb=12762664 anon_kb=469732
+done oss-cmoe-pf: SUMMARY {"decode_tps_median": 1.515309642340984, "ttft_ms_median": 193323.112} vram=2550 rss_kb=12761648 anon_kb=467272
+done oss-cmoe-cache5000: SUMMARY {"decode_tps_median": 1.2667706356936552, "ttft_ms_median": 167991.437} vram=7558 rss_kb=12761936 anon_kb=473796
+done oss-cmoe-k3: SUMMARY {"decode_tps_median": 2.0206907830872805, "ttft_ms_median": 162978.046} vram=2538 rss_kb=12762776 anon_kb=466292
+done oss-cmoe-k2: SUMMARY {"decode_tps_median": 3.3382550516939395, "ttft_ms_median": 138803.597} vram=2526 rss_kb=12763252 anon_kb=467088
+done oss-cmoe-pf-k3: SUMMARY {"decode_tps_median": 2.058029170505463, "ttft_ms_median": 172695.165} vram=2538 rss_kb=12763920 anon_kb=466488
+done oss-cmoe-pf-k2: SUMMARY {"decode_tps_median": 3.272383374983501, "ttft_ms_median": 145348.749} vram=2526 rss_kb=12762420 anon_kb=465920
+done oss-cache5000-k2: SUMMARY {"decode_tps_median": 2.8111569195824386, "ttft_ms_median": 126470.937} vram=7534 rss_kb=12764380 anon_kb=474968
+done oss-cmoe-eagle3: SUMMARY {"decode_tps_median": 1.0623492254538267, "ttft_ms_median": 185569.589, "draft_accept": 0.5591397849462365} vram=4194 rss_kb=12764600 anon_kb=771364
+done oss-cmoe-eagle3-k2u: SUMMARY {"decode_tps_median": 1.9376921256344213, "ttft_ms_median": 142973.301, "draft_accept": 0.5882352941176471} vram=4194 rss_kb=12762896 anon_kb=769924
+CHAIN_OSS_SPEED_DONE

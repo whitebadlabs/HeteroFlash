@@ -1,0 +1,56 @@
+{
+ "decode": [
+  {
+   "rep": 0,
+   "prompt": 0,
+   "n": 64,
+   "tps": 2.2542983027781687,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": "The wind sang through the"
+  },
+  {
+   "rep": 0,
+   "prompt": 1,
+   "n": 64,
+   "tps": 2.5532391912165004,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 0,
+   "prompt": 2,
+   "n": 64,
+   "tps": 2.322008125701578,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 0,
+   "prompt": 3,
+   "n": 64,
+   "tps": 2.1804110898615248,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  }
+ ],
+ "ttft": [
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 148226.404,
+   "pp_tps": 13.816701645140093
+  }
+ ],
+ "decode_tps_median": 2.322008125701578,
+ "ttft_ms_median": 148226.404,
+ "tag": "oss-auto-k3",
+ "vram_mib_max": 6310,
+ "ram_peak_bytes": 12884901888,
+ "rss_kb_max": 12758368,
+ "rss_anon_kb_max": 467088,
+ "args": "-m models/gpt-oss-120b/gpt-oss-120b-MXFP4.gguf -c 4096 -t 6",
+ "env": "HF_K=3 HF_SLICE=1"
+}

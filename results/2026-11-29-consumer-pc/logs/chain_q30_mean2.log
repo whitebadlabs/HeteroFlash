@@ -1,0 +1,12 @@
+kl q30-q4-k4-plain-meanzero rc=0 22s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.019534 ± 0.119966;Mean PPL(Q)/PPL(base) : 1.049907 ± 0.010419;Mean PPL(Q)-PPL(base) : 0.191068 ± 0.039791;Mean KLD: 0.146970 ± 0.004984;Same top p: 88.958 ± 0.347 %;
+calib q30-mean-s8 rc=0
+calib q30-mean-r4s8 rc=0
+calib q30-mean-r2s8 rc=0
+kl q30-q4-k4-plain-means8 rc=0 21s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.903804 ± 0.109119;Mean PPL(Q)/PPL(base) : 1.019679 ± 0.010537;Mean PPL(Q)-PPL(base) : 0.075339 ± 0.039783;Mean KLD: 0.173407 ± 0.005232;Same top p: 87.488 ± 0.366 %;
+kl q30-q4-k4-union4-means8 rc=0 21s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.741849 ± 0.104478;Mean PPL(Q)/PPL(base) : 0.977376 ± 0.008368;Mean PPL(Q)-PPL(base) : -0.086616 ± 0.032815;Mean KLD: 0.110841 ± 0.003943;Same top p: 89.951 ± 0.333 %;
+kl q30-q4-k4-plain-meanr4s8 rc=0 21s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.866398 ± 0.108431;Mean PPL(Q)/PPL(base) : 1.009908 ± 0.010109;Mean PPL(Q)-PPL(base) : 0.037933 ± 0.038420;Mean KLD: 0.158511 ± 0.004848;Same top p: 87.941 ± 0.361 %;
+kl q30-q4-k4-union4-meanr4s8 rc=0 22s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.730827 ± 0.104431;Mean PPL(Q)/PPL(base) : 0.974497 ± 0.008239;Mean PPL(Q)-PPL(base) : -0.097638 ± 0.032412;Mean KLD: 0.104299 ± 0.003840;Same top p: 90.650 ± 0.322 %;
+kl q30-q4-k2-plain-means8 rc=0 19s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 6.009622 ± 0.180616;Mean PPL(Q)/PPL(base) : 1.569721 ± 0.030225;Mean PPL(Q)-PPL(base) : 2.181157 ± 0.115483;Mean KLD: 0.735348 ± 0.013955;Same top p: 73.333 ± 0.490 %;
+kl q30-q4-k2-plain-meanr2s8 rc=0 19s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 5.659451 ± 0.168469;Mean PPL(Q)/PPL(base) : 1.478256 ± 0.027302;Mean PPL(Q)-PPL(base) : 1.830986 ± 0.103289;Mean KLD: 0.664476 ± 0.013103;Same top p: 74.706 ± 0.481 %;
+kl q30-q4-k6-plain-meanr4s8 rc=0 22s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.759495 ± 0.107635;Mean PPL(Q)/PPL(base) : 0.981985 ± 0.006812;Mean PPL(Q)-PPL(base) : -0.068970 ± 0.026505;Mean KLD: 0.061393 ± 0.002486;Same top p: 92.757 ± 0.287 %;
+CHAIN_Q30_MEAN2_DONE

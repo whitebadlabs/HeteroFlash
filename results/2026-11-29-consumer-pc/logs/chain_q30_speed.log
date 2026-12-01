@@ -1,0 +1,46 @@
+done q30-auto: SUMMARY {"decode_tps_median": 30.704818663128272, "ttft_ms_median": 3784.097} vram=6752 rss_kb=18611348 anon_kb=450608
+done q30-auto-pf: SUMMARY {"decode_tps_median": 19.377615343987166, "ttft_ms_median": 3912.637} vram=6752 rss_kb=18824484 anon_kb=450636
+done q30-cmoe: SUMMARY {"decode_tps_median": 22.891306205497532, "ttft_ms_median": 5292.524} vram=1578 rss_kb=18608424 anon_kb=447604
+done q30-ncmoe35: SUMMARY {"decode_tps_median": 29.651506312045004, "ttft_ms_median": 4176.015} vram=6240 rss_kb=18549668 anon_kb=451776
+=== restart capped+evict protocol Sun Nov 29 06:16:42 PM PST 2026
+done q30-auto: SUMMARY {"decode_tps_median": 29.53958915844494, "ttft_ms_median": 4126.598} vram=6752 rss_kb=12761684 anon_kb=450732
+done q30-auto-pf: SUMMARY {"decode_tps_median": 19.229586258839692, "ttft_ms_median": 3956.161} vram=6752 rss_kb=12760676 anon_kb=450664
+done q30-cmoe: SUMMARY {"decode_tps_median": 15.976518699845965, "ttft_ms_median": 26709.313} vram=1558 rss_kb=12761780 anon_kb=437324
+done q30-ncmoe35: SUMMARY {"decode_tps_median": 29.167822180739098, "ttft_ms_median": 4426.753} vram=6240 rss_kb=12761516 anon_kb=452716
+done q30-cmoe-cache5000: SUMMARY {"decode_tps_median": 21.973728624221398, "ttft_ms_median": 3705.475} vram=6574 rss_kb=12761532 anon_kb=448984
+done q30-cmoe-cache5500-cs05: SUMMARY {"decode_tps_median": 33.08592223457122, "ttft_ms_median": 3595.503} vram=7080 rss_kb=12763364 anon_kb=518684
+Terminated
+scripts/run_point.sh: line 21: /bench-q30-ncmoe35-lmnone.log: No such file or directory
+FAIL q30-ncmoe35-lmnone rc=127
+0.00.050.034 I srv  init_listene: The UI is disabled
+0.00.050.035 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.050.123 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.052.365 I srv    load_model: loading model 'models/qwen3-30b/Qwen3-30B-A3B-Q4_K_M.gguf'
+0.00.457.918 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+scripts/run_point.sh: line 21: syntax error near unexpected token `&'
+scripts/run_point.sh: line 21: `&'
+done q30-ncmoe35-k4: SUMMARY {"decode_tps_median": 48.5832019128046, "ttft_ms_median": 3428.535} vram=6212 rss_kb=16420624 anon_kb=451172
+done q30-cache5000-k6: SUMMARY {"decode_tps_median": 31.041864098068892, "ttft_ms_median": 3368.21} vram=6564 rss_kb=12759892 anon_kb=450180
+done q30-cache5000-k4: SUMMARY {"decode_tps_median": 44.64400496460034, "ttft_ms_median": 2924.297} vram=6554 rss_kb=12761588 anon_kb=452104
+FAIL q30-ncmoe35-spec4 rc=143
+server exited: oom=false code=1
+                                        --spec-ngram-mod-n-max
+                                        (env: LLAMA_ARG_DRAFT_MAX)
+
+
+to show complete usage, run with -h
+FAIL q30-ncmoe35-spec4-k4u rc=143
+server exited: oom=false code=1
+                                        --spec-ngram-mod-n-max
+                                        (env: LLAMA_ARG_DRAFT_MAX)
+
+
+to show complete usage, run with -h
+FAIL q30-ncmoe35-spec4-k4p rc=143
+server exited: oom=false code=1
+                                        --spec-ngram-mod-n-max
+                                        (env: LLAMA_ARG_DRAFT_MAX)
+
+
+to show complete usage, run with -h
+CHAIN_Q30_SPEED_DONE

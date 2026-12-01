@@ -1,0 +1,6 @@
+{"rep": 0, "prompt": 0, "n": 64, "tps": 3.7279039587795597, "draft_n": null, "draft_acc": null, "text_head": "The wind sang through the lanterns of the old stone lighthouse, a"}
+{"rep": 0, "prompt": 1, "n": 64, "tps": 4.1882012785714275, "draft_n": null, "draft_acc": null, "text_head": ""}
+{"rep": 0, "prompt": 2, "n": 64, "tps": 3.7120541889205785, "draft_n": null, "draft_acc": null, "text_head": ""}
+{"rep": 0, "prompt": 3, "n": 64, "tps": 3.339500277178523, "draft_n": null, "draft_acc": null, "text_head": ""}
+{"prompt_n": 2048, "prompt_ms": 124971.005, "pp_tps": 16.387801314392885}
+SUMMARY {"decode_tps_median": 3.7279039587795597, "ttft_ms_median": 124971.005}

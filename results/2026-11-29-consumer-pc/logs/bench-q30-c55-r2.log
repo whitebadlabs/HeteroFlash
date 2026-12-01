@@ -1,0 +1,12 @@
+{"rep": 0, "prompt": 0, "n": 192, "tps": 37.85109616576323, "draft_n": null, "draft_acc": null, "text_head": ""}
+{"rep": 0, "prompt": 1, "n": 192, "tps": 33.12711272063784, "draft_n": null, "draft_acc": null, "text_head": ""}
+{"rep": 0, "prompt": 2, "n": 192, "tps": 20.550185489632376, "draft_n": null, "draft_acc": null, "text_head": ""}
+{"rep": 0, "prompt": 3, "n": 192, "tps": 23.201808234746906, "draft_n": null, "draft_acc": null, "text_head": ""}
+{"rep": 1, "prompt": 0, "n": 192, "tps": 47.76097308356594, "draft_n": null, "draft_acc": null, "text_head": ""}
+{"rep": 1, "prompt": 1, "n": 192, "tps": 35.011990231838034, "draft_n": null, "draft_acc": null, "text_head": ""}
+{"rep": 1, "prompt": 2, "n": 192, "tps": 22.098066824091287, "draft_n": null, "draft_acc": null, "text_head": ""}
+{"rep": 1, "prompt": 3, "n": 192, "tps": 25.596296550919146, "draft_n": null, "draft_acc": null, "text_head": ""}
+{"prompt_n": 2048, "prompt_ms": 9470.152, "pp_tps": 216.25840852396033}
+{"prompt_n": 2048, "prompt_ms": 3613.761, "pp_tps": 566.722591781803}
+{"prompt_n": 2048, "prompt_ms": 3499.27, "pp_tps": 585.2649266847085}
+SUMMARY {"decode_tps_median": 33.12711272063784, "ttft_ms_median": 3613.761}

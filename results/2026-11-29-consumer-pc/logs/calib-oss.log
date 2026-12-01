@@ -1,0 +1,33 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+hf_budget: K=0 slice=0 union_T=1 renorm=0 mean=- calib=out/oss-mean-r2s8.bin
+0.00.809.273 W load: setting token '<|channel|>' (200005) attribute to USER_DEFINED (16), old attributes: 8
+0.00.809.776 W load: setting token '<|message|>' (200008) attribute to USER_DEFINED (16), old attributes: 8
+0.00.809.866 W load: setting token '<|constrain|>' (200003) attribute to USER_DEFINED (16), old attributes: 8
+0.00.812.345 W load: setting token '<|start|>' (200006) attribute to USER_DEFINED (16), old attributes: 8
+0.00.813.188 W load: special_eog_ids contains both '<|return|>' and '<|call|>', or '<|calls|>' and '<|flush|>' tokens, removing '<|end|>' token from EOG list
+0.00.842.952 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+1.23.997.485 I cmn          init: llama threadpool init, n_threads = 6
+1.27.029.525 I 
+1.27.029.601 I system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+1.27.029.616 I perplexity: tokenizing the input ..
+1.27.316.030 I perplexity: tokenization took 286.407 ms
+1.27.316.092 I perplexity: calculating perplexity over 48 chunks, n_ctx=512, batch_size=2048, n_seq=4
+12.52 minutes
+2.29.959.701 I perplexity: 62.64 seconds per pass - ETA [1]66.8839,[2]297.5015,[3]229.1635,[4]270.5584,[5]371.5803,[6]339.9929,[7]372.1977,[8]497.3482,[9]452.1606,[10]412.3970,[11]368.4264,[12]327.6446,[13]345.6534,[14]344.7201,[15]312.4989,[16]283.0936,[17]293.7521,[18]300.4566,[19]320.6092,[20]303.8356,[21]310.3932,[22]293.5939,[23]290.6225,[24]271.9246,[25]263.1894,[26]251.3366,[27]221.0549,[28]207.7088,[29]221.6725,[30]218.7379,[31]216.6358,[32]212.3493,[33]216.8477,[34]203.2371,[35]189.2000,[36]184.6401,[37]177.9889,[38]170.3453,[39]159.2693,[40]157.1255,[41]157.6446,[42]156.3224,[43]156.4157,[44]153.8400,[45]159.4625,[46]162.5024,[47]167.8510,14.41.957.127 I Final estimate: PPL = 171.1458 +/- 5.04919
+[48]171.1458,
+
+hf_budget: wrote calibration out/oss-mean-r2s8.bin

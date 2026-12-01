@@ -1,0 +1,33 @@
+done q30-c55cs095-k6: SUMMARY {"decode_tps_median": 43.89899370175851, "ttft_ms_median": 3234.74} vram=7074 rss_kb=12763720 anon_kb=520012
+done q30-c55cs095-k4: SUMMARY {"decode_tps_median": 70.56263542207354, "ttft_ms_median": 2769.081} vram=7058 rss_kb=12763112 anon_kb=519828
+done oss-auto-k2: SUMMARY {"decode_tps_median": 3.7279039587795597, "ttft_ms_median": 124971.005} vram=6298 rss_kb=12758428 anon_kb=468440
+done oss-auto-k3: SUMMARY {"decode_tps_median": 2.322008125701578, "ttft_ms_median": 148226.404} vram=6310 rss_kb=12758368 anon_kb=467088
+done oss-cmoe-ub2048: SUMMARY {"decode_tps_median": 1.4957706372958728, "ttft_ms_median": 57550.709} vram=2830 rss_kb=12761480 anon_kb=464888
+done oss-cmoe-ub2048-k2: SUMMARY {"decode_tps_median": 3.432461177638202, "ttft_ms_median": 46429.625} vram=2726 rss_kb=12762676 anon_kb=465136
+skip q30-c55cs095-k6 (done)
+skip q30-c55cs095-k4 (done)
+skip oss-auto-k2 (done)
+skip oss-auto-k3 (done)
+skip oss-cmoe-ub2048 (done)
+skip oss-cmoe-ub2048-k2 (done)
+kl oss-k3-renorm rc=0 582s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 681.404157 ± 31.791266;Mean PPL(Q)/PPL(base) : 1.483820 ± 0.026330;Mean PPL(Q)-PPL(base) : 222.181169 ± 15.378934;Mean KLD: 0.350620 ± 0.007197;Same top p: 64.951 ± 0.528 %;
+kl oss-k2-renorm rc=0 548s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 621.299333 ± 30.051467;Mean PPL(Q)/PPL(base) : 1.352936 ± 0.041292;Mean PPL(Q)-PPL(base) : 162.076345 ± 19.015955;Mean KLD: 0.938338 ± 0.014321;Same top p: 46.409 ± 0.552 %;
+kl oss-k1-plain rc=0 439s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3136.615608 ± 136.330167;Mean PPL(Q)/PPL(base) : 6.830267 ± 0.247519;Mean PPL(Q)-PPL(base) : 2677.392620 ± 124.289777;Mean KLD: 2.319242 ± 0.018348;Same top p: 16.189 ± 0.408 %;
+kl oss-k1-union4 rc=0 446s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 5826.318202 ± 271.193184;Mean PPL(Q)/PPL(base) : 12.687340 ± 0.403343;Mean PPL(Q)-PPL(base) : 5367.095214 ± 256.564961;Mean KLD: 1.915228 ± 0.019213;Same top p: 25.098 ± 0.480 %;
+oss calib rc=0
+oss evalcounts rc=0
+kl oss-k2-plain-meanr2s8 rc=0 503s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 1113.706106 ± 40.744934;Mean PPL(Q)/PPL(base) : 2.425197 ± 0.059633;Mean PPL(Q)-PPL(base) : 654.483118 ± 26.842738;Mean KLD: 0.874718 ± 0.011808;Same top p: 38.297 ± 0.538 %;
+kl oss-k2-union4-meanr2s8 rc=0 512s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 1120.824982 ± 43.740565;Mean PPL(Q)/PPL(base) : 2.440699 ± 0.049160;Mean PPL(Q)-PPL(base) : 661.601994 ± 27.707914;Mean KLD: 0.589660 ± 0.009991;Same top p: 49.583 ± 0.554 %;
+oss-base-b512                      KLD 0.059787 ±   0.002899 | top1 85.919 ± 0.385 | p99KLD 0.881773 | PPLQ 452.752466
+oss-base                           KLD 0.000000 ±   0.000000 | top1 100.000 ± 0.000 | p99KLD 0.000034 | PPLQ 463.686724
+oss-k1-plain                       KLD 2.319242 ±   0.018348 | top1 16.189 ± 0.408 | p99KLD 8.344952 | PPLQ 3136.615608
+oss-k1-union4                      KLD 1.915228 ±   0.019213 | top1 25.098 ± 0.480 | p99KLD 8.215409 | PPLQ 5826.318202
+oss-k2-plain-meanr2s8              KLD 0.874718 ±   0.011808 | top1 38.297 ± 0.538 | p99KLD 5.422543 | PPLQ 1113.706106
+oss-k2-plain                       KLD 0.946842 ±   0.011925 | top1 45.159 ± 0.551 | p99KLD 5.172950 | PPLQ 3292.431460
+oss-k2-renorm                      KLD 0.938338 ±   0.014321 | top1 46.409 ± 0.552 | p99KLD 6.789677 | PPLQ 621.299333
+oss-k2-union4-meanr2s8             KLD 0.589660 ±   0.009991 | top1 49.583 ± 0.554 | p99KLD 4.583282 | PPLQ 1120.824982
+oss-k2-union4                      KLD 0.737847 ±   0.011321 | top1 50.551 ± 0.554 | p99KLD 5.184179 | PPLQ 3694.453171
+oss-k3-plain                       KLD 0.389415 ±   0.007456 | top1 62.917 ± 0.535 | p99KLD 3.064348 | PPLQ 1590.633256
+oss-k3-renorm                      KLD 0.350620 ±   0.007197 | top1 64.951 ± 0.528 | p99KLD 3.298758 | PPLQ 681.404157
+oss-k3-union4                      KLD 0.302345 ±   0.007187 | top1 67.439 ± 0.519 | p99KLD 2.836956 | PPLQ 1220.699793
+CHAIN_OSS_TAIL_DONE

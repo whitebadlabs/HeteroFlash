@@ -1,0 +1,32 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+0.00.809.877 W load: setting token '<|channel|>' (200005) attribute to USER_DEFINED (16), old attributes: 8
+0.00.810.351 W load: setting token '<|message|>' (200008) attribute to USER_DEFINED (16), old attributes: 8
+0.00.810.468 W load: setting token '<|constrain|>' (200003) attribute to USER_DEFINED (16), old attributes: 8
+0.00.812.844 W load: setting token '<|start|>' (200006) attribute to USER_DEFINED (16), old attributes: 8
+0.00.813.752 W load: special_eog_ids contains both '<|return|>' and '<|call|>', or '<|calls|>' and '<|flush|>' tokens, removing '<|end|>' token from EOG list
+0.00.843.173 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+1.23.051.757 I cmn          init: llama threadpool init, n_threads = 6
+1.26.045.648 I 
+1.26.045.729 I system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+1.26.045.785 I perplexity: saving all logits to out/oss-ref.kld.tmp
+1.26.045.791 I perplexity: tokenizing the input ..
+1.26.100.842 I perplexity: tokenization took 55.045 ms
+1.26.100.859 I perplexity: calculating perplexity over 32 chunks, n_ctx=512, batch_size=2048, n_seq=4
+2.24.864.083 I perplexity: 58.63 seconds per pass - ETA 7.82 minutes
+[1]24.2992,[2]344.5077,[3]1077.2524,[4]588.6197,[5]476.7168,[6]962.1396,[7]759.3161,[8]689.6347,[9]438.8640,[10]490.1438,[11]493.7710,[12]606.9886,[13]683.5948,[14]612.0946,[15]682.1586,[16]687.6876,[17]684.5949,[18]713.9076,[19]756.3365,[20]759.9887,[21]732.0414,[22]650.0995,[23]579.4800,[24]501.5031,[25]473.9435,[26]439.2135,[27]385.4420,[28]380.8414,[29]423.1531,[30]456.1769,[31]465.2107,[32]463.6867,
+9.57.387.506 I Final estimate: PPL = 463.6867 +/- 20.25694
+

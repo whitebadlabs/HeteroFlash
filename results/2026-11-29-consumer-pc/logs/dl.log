@@ -1,0 +1,12 @@
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.[0m
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:13<00:00, 13.54s/it]Fetching 1 files: 100%|██████████| 1/1 [00:13<00:00, 13.54s/it]
+[32m✓ Downloaded[0m
+  path: /data/pc/models/gpt-oss-120b
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:02,  3.97it/s]Fetching 10 files:  60%|██████    | 6/10 [00:00<00:00, 18.20it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:02<00:00,  3.65it/s]Fetching 10 files: 100%|██████████| 10/10 [00:16<00:00,  1.70s/it]
+[32m✓ Downloaded[0m
+  path: /data/pc/models/Qwen3-0.6B
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [09:30<00:00, 570.78s/it]Fetching 1 files: 100%|██████████| 1/1 [09:30<00:00, 570.78s/it]
+[32m✓ Downloaded[0m
+  path: /data/pc/models/gpt-oss-120b
+DL_DONE

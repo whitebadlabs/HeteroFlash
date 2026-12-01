@@ -1,0 +1,20 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[367/371] Linking CXX static library tools/server/libserver-context.a
+[368/371] Linking CXX shared library bin/libllama-server-impl.so
+[369/371] Linking CXX shared library bin/libllama-cli-impl.so
+[370/371] Linking CXX executable bin/llama-server
+[371/371] Linking CXX executable bin/llama-cli

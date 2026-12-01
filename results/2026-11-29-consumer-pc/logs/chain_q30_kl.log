@@ -1,0 +1,51 @@
+ref start Sun Nov 29 05:36:20 PM PST 2026
+ref done rc=0 577s
+kl q30-q4-base rc=0 36s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.813656 ± 0.110988;Mean PPL(Q)/PPL(base) : 0.996132 ± 0.005586;Mean PPL(Q)-PPL(base) : -0.014809 ± 0.021426;Mean KLD: 0.035430 ± 0.002125;Same top p: 94.755 ± 0.247 %;
+kl q30-q4-k6-plain rc=0 23s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.875806 ± 0.115205;Mean PPL(Q)/PPL(base) : 1.012365 ± 0.007248;Mean PPL(Q)-PPL(base) : 0.047341 ± 0.027751;Mean KLD: 0.062120 ± 0.002728;Same top p: 92.586 ± 0.290 %;
+kl q30-q4-k5-plain rc=0 22s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.955502 ± 0.118330;Mean PPL(Q)/PPL(base) : 1.033182 ± 0.008513;Mean PPL(Q)-PPL(base) : 0.127037 ± 0.032681;Mean KLD: 0.092879 ± 0.003655;Same top p: 91.017 ± 0.317 %;
+kl q30-q4-k4-plain rc=0 22s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.019534 ± 0.119966;Mean PPL(Q)/PPL(base) : 1.049907 ± 0.010419;Mean PPL(Q)-PPL(base) : 0.191068 ± 0.039791;Mean KLD: 0.146970 ± 0.004984;Same top p: 88.958 ± 0.347 %;
+kl q30-q4-k3-plain rc=0 20s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.284512 ± 0.129123;Mean PPL(Q)/PPL(base) : 1.119120 ± 0.013850;Mean PPL(Q)-PPL(base) : 0.456047 ± 0.053067;Mean KLD: 0.254460 ± 0.006902;Same top p: 84.914 ± 0.396 %;
+kl q30-q4-k2-plain rc=0 19s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 5.080364 ± 0.155444;Mean PPL(Q)/PPL(base) : 1.326998 ± 0.021838;Mean PPL(Q)-PPL(base) : 1.251899 ± 0.084761;Mean KLD: 0.499126 ± 0.011179;Same top p: 78.725 ± 0.453 %;
+kl q30-q4-k6-union4 rc=0 22s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.851267 ± 0.113782;Mean PPL(Q)/PPL(base) : 1.005956 ± 0.006626;Mean PPL(Q)-PPL(base) : 0.022802 ± 0.025355;Mean KLD: 0.049628 ± 0.002556;Same top p: 93.860 ± 0.266 %;
+kl q30-q4-k5-union4 rc=0 22s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.858737 ± 0.114050;Mean PPL(Q)/PPL(base) : 1.007907 ± 0.007159;Mean PPL(Q)-PPL(base) : 0.030272 ± 0.027382;Mean KLD: 0.068817 ± 0.003387;Same top p: 92.525 ± 0.291 %;
+kl q30-q4-k4-union4 rc=0 21s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.882080 ± 0.114475;Mean PPL(Q)/PPL(base) : 1.014004 ± 0.008355;Mean PPL(Q)-PPL(base) : 0.053615 ± 0.031892;Mean KLD: 0.097686 ± 0.003825;Same top p: 91.091 ± 0.315 %;
+kl q30-q4-k3-union4 rc=0 20s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.070344 ± 0.121790;Mean PPL(Q)/PPL(base) : 1.063179 ± 0.011364;Mean PPL(Q)-PPL(base) : 0.241879 ± 0.043379;Mean KLD: 0.168501 ± 0.005321;Same top p: 87.855 ± 0.362 %;
+kl q30-q4-k2-union4 rc=0 19s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.511040 ± 0.136625;Mean PPL(Q)/PPL(base) : 1.178290 ± 0.016566;Mean PPL(Q)-PPL(base) : 0.682575 ± 0.063539;Mean KLD: 0.330745 ± 0.008928;Same top p: 83.051 ± 0.415 %;
+kl q30-q4-k6-renorm rc=0 22s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.818705 ± 0.109704;Mean PPL(Q)/PPL(base) : 0.997451 ± 0.007744;Mean PPL(Q)-PPL(base) : -0.009760 ± 0.029696;Mean KLD: 0.076057 ± 0.003113;Same top p: 91.936 ± 0.301 %;
+kl q30-q4-k4-renorm rc=0 21s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.186014 ± 0.118970;Mean PPL(Q)/PPL(base) : 1.093392 ± 0.013426;Mean PPL(Q)-PPL(base) : 0.357549 ± 0.049721;Mean KLD: 0.256072 ± 0.007401;Same top p: 84.179 ± 0.404 %;
+kl q30-q4-k2-renorm rc=0 20s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 13.895273 ± 0.473582;Mean PPL(Q)/PPL(base) : 3.629463 ± 0.101426;Mean PPL(Q)-PPL(base) : 10.066807 ± 0.414204;Mean KLD: 1.629438 ± 0.022663;Same top p: 54.975 ± 0.551 %;
+kl q30-q4-k4-slice rc=0 20s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.019534 ± 0.119966;Mean PPL(Q)/PPL(base) : 1.049907 ± 0.010419;Mean PPL(Q)-PPL(base) : 0.191068 ± 0.039791;Mean KLD: 0.146970 ± 0.004984;Same top p: 88.958 ± 0.347 %;
+calib rc=0
+evalcounts rc=0
+kl q30-q4-k6-plain-mean rc=0 23s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.350357 ± 0.132753;Mean PPL(Q)/PPL(base) : 1.136319 ± 0.016280;Mean PPL(Q)-PPL(base) : 0.521892 ± 0.062045;Mean KLD: 0.222732 ± 0.012350;Same top p: 89.228 ± 0.343 %;
+kl q30-q4-k4-plain-mean rc=0 21s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 5.099740 ± 0.163600;Mean PPL(Q)/PPL(base) : 1.332059 ± 0.027686;Mean PPL(Q)-PPL(base) : 1.271275 ± 0.104911;Mean KLD: 0.468071 ± 0.018379;Same top p: 82.904 ± 0.417 %;
+kl q30-q4-k3-plain-mean rc=0 20s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 5.722204 ± 0.183039;Mean PPL(Q)/PPL(base) : 1.494647 ± 0.032908;Mean PPL(Q)-PPL(base) : 1.893739 ± 0.124903;Mean KLD: 0.641672 ± 0.019056;Same top p: 77.500 ± 0.462 %;
+kl q30-q4-k2-plain-mean rc=0 19s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 15.665988 ± 0.594390;Mean PPL(Q)/PPL(base) : 4.091976 ± 0.134765;Mean PPL(Q)-PPL(base) : 11.837523 ± 0.542069;Mean KLD: 1.771413 ± 0.029980;Same top p: 59.081 ± 0.544 %;
+kl q30-q4-k6-union4-mean rc=0 22s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.328875 ± 0.133630;Mean PPL(Q)/PPL(base) : 1.130708 ± 0.015868;Mean PPL(Q)-PPL(base) : 0.500410 ± 0.060947;Mean KLD: 0.206487 ± 0.012440;Same top p: 89.743 ± 0.336 %;
+kl q30-q4-k4-union4-mean rc=0 21s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.777490 ± 0.150002;Mean PPL(Q)/PPL(base) : 1.247887 ± 0.023284;Mean PPL(Q)-PPL(base) : 0.949025 ± 0.088186;Mean KLD: 0.369272 ± 0.016534;Same top p: 85.637 ± 0.388 %;
+kl q30-q4-k3-union4-mean rc=0 21s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 5.152442 ± 0.163524;Mean PPL(Q)/PPL(base) : 1.345824 ± 0.027697;Mean PPL(Q)-PPL(base) : 1.323977 ± 0.104670;Mean KLD: 0.499508 ± 0.018328;Same top p: 81.532 ± 0.430 %;
+kl q30-q4-k2-union4-mean rc=0 19s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 9.198179 ± 0.329204;Mean PPL(Q)/PPL(base) : 2.402576 ± 0.069617;Mean PPL(Q)-PPL(base) : 5.369714 ± 0.274804;Mean KLD: 1.183822 ± 0.026437;Same top p: 68.922 ± 0.512 %;
+q30-q4-base                        KLD 0.035430 ±   0.002125 | top1 94.755 ± 0.247 | p99KLD 0.513275 | PPLQ 3.813656
+q30-q4-k2-plain-mean               KLD 1.771413 ±   0.029980 | top1 59.081 ± 0.544 | p99KLD 12.649319 | PPLQ 15.665988
+q30-q4-k2-plain                    KLD 0.499126 ±   0.011179 | top1 78.725 ± 0.453 | p99KLD 4.941215 | PPLQ 5.080364
+q30-q4-k2-renorm                   KLD 1.629438 ±   0.022663 | top1 54.975 ± 0.551 | p99KLD 9.176442 | PPLQ 13.895273
+q30-q4-k2-union4-mean              KLD 1.183822 ±   0.026437 | top1 68.922 ± 0.512 | p99KLD 12.587337 | PPLQ 9.198179
+q30-q4-k2-union4                   KLD 0.330745 ±   0.008928 | top1 83.051 ± 0.415 | p99KLD 3.728042 | PPLQ 4.511040
+q30-q4-k3-plain-mean               KLD 0.641672 ±   0.019056 | top1 77.500 ± 0.462 | p99KLD 10.249759 | PPLQ 5.722204
+q30-q4-k3-plain                    KLD 0.254460 ±   0.006902 | top1 84.914 ± 0.396 | p99KLD 3.053768 | PPLQ 4.284512
+q30-q4-k3-union4-mean              KLD 0.499508 ±   0.018328 | top1 81.532 ± 0.430 | p99KLD 10.349434 | PPLQ 5.152442
+q30-q4-k3-union4                   KLD 0.168501 ±   0.005321 | top1 87.855 ± 0.362 | p99KLD 2.037429 | PPLQ 4.070344
+q30-q4-k4-plain-mean               KLD 0.468071 ±   0.018379 | top1 82.904 ± 0.417 | p99KLD 10.620793 | PPLQ 5.099740
+q30-q4-k4-plain                    KLD 0.146970 ±   0.004984 | top1 88.958 ± 0.347 | p99KLD 1.946195 | PPLQ 4.019534
+q30-q4-k4-renorm                   KLD 0.256072 ±   0.007401 | top1 84.179 ± 0.404 | p99KLD 3.039592 | PPLQ 4.186014
+q30-q4-k4-slice                    KLD 0.146970 ±   0.004984 | top1 88.958 ± 0.347 | p99KLD 1.946195 | PPLQ 4.019534
+q30-q4-k4-union4-mean              KLD 0.369272 ±   0.016534 | top1 85.637 ± 0.388 | p99KLD 9.631262 | PPLQ 4.777490
+q30-q4-k4-union4                   KLD 0.097686 ±   0.003825 | top1 91.091 ± 0.315 | p99KLD 1.396440 | PPLQ 3.882080
+q30-q4-k5-plain                    KLD 0.092879 ±   0.003655 | top1 91.017 ± 0.317 | p99KLD 1.287436 | PPLQ 3.955502
+q30-q4-k5-union4                   KLD 0.068817 ±   0.003387 | top1 92.525 ± 0.291 | p99KLD 1.001374 | PPLQ 3.858737
+q30-q4-k6-plain-mean               KLD 0.222732 ±   0.012350 | top1 89.228 ± 0.343 | p99KLD 6.301577 | PPLQ 4.350357
+q30-q4-k6-plain                    KLD 0.062120 ±   0.002728 | top1 92.586 ± 0.290 | p99KLD 0.914384 | PPLQ 3.875806
+q30-q4-k6-renorm                   KLD 0.076057 ±   0.003113 | top1 91.936 ± 0.301 | p99KLD 1.202473 | PPLQ 3.818705
+q30-q4-k6-union4-mean              KLD 0.206487 ±   0.012440 | top1 89.743 ± 0.336 | p99KLD 6.299057 | PPLQ 4.328875
+q30-q4-k6-union4                   KLD 0.049628 ±   0.002556 | top1 93.860 ± 0.266 | p99KLD 0.730479 | PPLQ 3.851267
+CHAIN_Q30_KL_DONE

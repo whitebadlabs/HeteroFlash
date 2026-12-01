@@ -1,0 +1,716 @@
+INFO:hf-to-gguf:Loading model: Qwen3-30B-A3B
+INFO:hf-to-gguf:Model architecture: Qwen3MoeForCausalLM
+INFO:hf-to-gguf:gguf: loading model weight map from 'model.safetensors.index.json'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00001-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00002-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00003-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00004-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00005-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00006-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00007-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00008-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00009-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00010-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00011-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00012-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00013-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00014-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00015-of-00016.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00016-of-00016.safetensors'
+INFO:gguf.gguf_writer:gguf: This GGUF file is for Little Endian only
+INFO:hf-to-gguf:Exporting model...
+INFO:hf-to-gguf:token_embd.weight,           torch.bfloat16 --> BF16, shape = {2048, 151936}
+INFO:hf-to-gguf:blk.0.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.0.ffn_down_exps.weight,  torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.0.ffn_gate_exps.weight,  torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.0.ffn_up_exps.weight,    torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.0.ffn_gate_inp.weight,   torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.0.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.0.attn_k_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.0.attn_k.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.0.attn_output.weight,    torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.0.attn_q_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.0.attn_q.weight,         torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.0.attn_v.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.1.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.1.ffn_down_exps.weight,  torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.1.ffn_gate_exps.weight,  torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.1.ffn_up_exps.weight,    torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.1.ffn_gate_inp.weight,   torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.1.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.1.attn_k_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.1.attn_k.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.1.attn_output.weight,    torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.1.attn_q_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.1.attn_q.weight,         torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.1.attn_v.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.2.ffn_gate_inp.weight,   torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.2.attn_k_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.2.attn_k.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.2.attn_output.weight,    torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.2.attn_q_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.2.attn_q.weight,         torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.2.attn_v.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.2.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.2.ffn_down_exps.weight,  torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.2.ffn_gate_exps.weight,  torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.2.ffn_up_exps.weight,    torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.2.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.3.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.3.ffn_down_exps.weight,  torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.3.ffn_gate_exps.weight,  torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.3.ffn_up_exps.weight,    torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.3.ffn_gate_inp.weight,   torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.3.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.3.attn_k_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.3.attn_k.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.3.attn_output.weight,    torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.3.attn_q_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.3.attn_q.weight,         torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.3.attn_v.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.4.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.4.ffn_down_exps.weight,  torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.4.ffn_gate_exps.weight,  torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.4.ffn_up_exps.weight,    torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.4.ffn_gate_inp.weight,   torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.4.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.4.attn_k_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.4.attn_k.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.4.attn_output.weight,    torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.4.attn_q_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.4.attn_q.weight,         torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.4.attn_v.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.5.ffn_gate_inp.weight,   torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.5.attn_k_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.5.attn_k.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.5.attn_output.weight,    torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.5.attn_q_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.5.attn_q.weight,         torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.5.attn_v.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.5.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.5.ffn_down_exps.weight,  torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.5.ffn_gate_exps.weight,  torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.5.ffn_up_exps.weight,    torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.5.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.6.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.6.ffn_down_exps.weight,  torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.6.ffn_gate_exps.weight,  torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.6.ffn_up_exps.weight,    torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.6.ffn_gate_inp.weight,   torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.6.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.6.attn_k_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.6.attn_k.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.6.attn_output.weight,    torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.6.attn_q_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.6.attn_q.weight,         torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.6.attn_v.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.7.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.7.ffn_down_exps.weight,  torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.7.ffn_gate_exps.weight,  torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.7.ffn_up_exps.weight,    torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.7.ffn_gate_inp.weight,   torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.7.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.7.attn_k_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.7.attn_k.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.7.attn_output.weight,    torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.7.attn_q_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.7.attn_q.weight,         torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.7.attn_v.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.8.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.8.ffn_down_exps.weight,  torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.8.ffn_gate_exps.weight,  torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.8.ffn_up_exps.weight,    torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.8.ffn_gate_inp.weight,   torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.8.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.8.attn_k_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.8.attn_k.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.8.attn_output.weight,    torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.8.attn_q_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.8.attn_q.weight,         torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.8.attn_v.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.9.ffn_gate_inp.weight,   torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.9.attn_k_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.9.attn_k.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.9.attn_output.weight,    torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.9.attn_q_norm.weight,    torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.9.attn_q.weight,         torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.9.attn_v.weight,         torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.10.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.10.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.10.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.10.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.10.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.10.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.10.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.10.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.10.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.10.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.10.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.10.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.11.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.11.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.11.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.11.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.11.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.11.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.11.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.11.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.11.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.11.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.11.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.11.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.12.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.12.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.12.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.12.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.12.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.12.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.12.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.9.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.9.ffn_down_exps.weight,  torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.9.ffn_gate_exps.weight,  torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.9.ffn_up_exps.weight,    torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.9.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.12.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.12.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.12.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.12.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.12.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.13.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.13.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.13.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.13.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.13.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.13.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.13.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.13.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.13.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.13.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.13.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.13.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.14.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.14.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.14.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.14.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.14.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.14.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.14.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.14.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.14.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.14.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.14.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.14.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.15.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.15.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.15.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.15.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.15.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.15.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.15.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.15.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.15.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.15.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.15.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.15.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.16.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.16.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.16.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.16.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.16.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.16.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.16.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.16.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.16.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.16.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.16.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.16.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.17.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.17.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.17.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.17.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.17.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.17.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.17.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.17.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.17.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.17.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.17.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.17.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.18.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.18.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.18.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.18.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.18.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.18.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.18.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.18.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.18.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.18.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.18.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.18.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.19.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.19.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.19.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.19.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.19.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.19.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.19.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.19.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.19.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.19.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.19.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.19.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.20.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.20.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.20.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.20.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.20.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.20.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.20.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.20.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.20.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.20.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.20.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.20.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.21.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.21.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.21.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.21.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.21.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.21.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.21.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.21.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.21.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.21.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.21.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.21.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.22.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.22.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.22.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.22.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.22.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.22.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.22.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.22.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.22.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.22.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.22.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.22.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.23.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.23.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.23.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.23.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.23.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.23.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.23.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.23.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.23.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.23.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.23.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.23.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.24.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.24.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.24.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.24.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.24.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.24.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.24.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.24.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.24.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.24.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.24.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.24.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.25.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.25.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.25.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.25.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.25.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.25.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.25.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.25.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.25.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.25.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.25.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.25.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.26.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.26.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.26.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.26.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.26.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.26.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.26.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.26.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.26.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.26.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.26.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.26.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.27.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.27.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.27.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.27.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.27.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.27.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.27.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.27.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.27.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.27.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.27.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.27.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.28.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.28.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.28.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.28.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.28.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.28.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.28.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.28.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.28.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.28.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.28.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.28.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.29.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.29.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.29.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.29.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.29.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.29.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.29.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.29.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.29.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.29.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.29.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.29.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.30.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.30.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.30.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.30.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.30.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.30.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.30.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.30.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.30.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.30.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.30.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.30.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.31.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.31.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.31.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.31.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.31.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.31.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.31.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.31.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.31.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.31.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.31.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.31.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.32.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.32.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.32.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.32.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.32.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.32.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.32.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.32.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.32.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.32.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.32.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.32.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.33.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.33.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.33.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.33.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.33.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.33.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.33.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.33.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.33.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.33.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.33.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.33.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.34.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.34.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.34.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.34.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.34.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.34.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.34.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.34.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.34.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.34.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.34.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.34.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.35.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.35.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.35.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.35.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.35.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.35.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.35.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.35.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.35.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.35.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.35.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.35.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.36.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.36.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.36.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.36.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.36.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.36.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.36.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.36.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.36.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.36.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.36.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.36.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.37.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.37.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.37.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.37.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.37.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.37.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.37.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.37.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.37.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.37.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.37.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.37.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.38.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.38.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.38.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.38.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.38.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.38.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.38.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.38.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.38.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.38.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.38.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.38.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.39.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.39.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.39.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.39.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.39.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.39.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.39.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.39.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.39.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.39.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.39.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.39.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.40.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.40.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.40.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.40.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.40.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.40.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.40.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.40.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.40.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.40.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.40.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.40.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.41.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.41.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.41.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.41.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.41.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.41.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.41.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.41.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.41.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.41.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.41.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.41.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.42.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.42.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.42.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.42.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.42.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.42.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.42.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.42.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.42.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.42.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.42.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.42.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.43.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.43.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.43.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.43.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.43.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.43.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.43.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.43.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.43.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.43.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.43.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.43.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.44.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.44.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.44.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.44.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.44.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.44.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.44.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.44.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.44.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.44.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.44.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.44.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.45.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.45.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.45.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.45.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.45.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.45.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.45.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.45.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.45.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.45.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.45.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.45.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.46.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.46.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.46.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.46.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.46.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.46.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.46.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.46.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.46.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.46.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.46.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.46.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.47.ffn_gate_inp.weight,  torch.bfloat16 --> F32, shape = {2048, 128}
+INFO:hf-to-gguf:blk.47.attn_k_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.47.attn_k.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:blk.47.attn_output.weight,   torch.bfloat16 --> BF16, shape = {4096, 2048}
+INFO:hf-to-gguf:blk.47.attn_q_norm.weight,   torch.bfloat16 --> F32, shape = {128}
+INFO:hf-to-gguf:blk.47.attn_q.weight,        torch.bfloat16 --> BF16, shape = {2048, 4096}
+INFO:hf-to-gguf:blk.47.attn_v.weight,        torch.bfloat16 --> BF16, shape = {2048, 512}
+INFO:hf-to-gguf:output.weight,               torch.bfloat16 --> BF16, shape = {2048, 151936}
+INFO:hf-to-gguf:blk.47.attn_norm.weight,     torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:blk.47.ffn_down_exps.weight, torch.bfloat16 --> BF16, shape = {768, 2048, 128}
+INFO:hf-to-gguf:blk.47.ffn_gate_exps.weight, torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.47.ffn_up_exps.weight,   torch.bfloat16 --> BF16, shape = {2048, 768, 128}
+INFO:hf-to-gguf:blk.47.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:output_norm.weight,          torch.bfloat16 --> F32, shape = {2048}
+INFO:hf-to-gguf:Set meta model
+INFO:hf-to-gguf:Set model parameters
+INFO:hf-to-gguf:gguf: context length = 40960
+INFO:hf-to-gguf:gguf: embedding length = 2048
+INFO:hf-to-gguf:gguf: feed forward length = 6144
+INFO:hf-to-gguf:gguf: head count = 32
+INFO:hf-to-gguf:gguf: key-value head count = 4
+INFO:hf-to-gguf:gguf: rope theta = 1000000.0
+INFO:hf-to-gguf:gguf: rms norm epsilon = 1e-06
+INFO:hf-to-gguf:gguf: expert count = 128
+INFO:hf-to-gguf:gguf: experts used count = 8
+INFO:hf-to-gguf:gguf: file type = 32
+INFO:hf-to-gguf:gguf: expert feed forward length = 768
+INFO:hf-to-gguf:Set model quantization version
+INFO:hf-to-gguf:Set model tokenizer
+INFO:gguf.vocab:Adding 151387 merge(s).
+INFO:gguf.vocab:Setting special token type eos to 151645
+INFO:gguf.vocab:Setting special token type pad to 151643
+INFO:gguf.vocab:Setting special token type bos to 151643
+INFO:gguf.vocab:Setting add_bos_token to False
+INFO:gguf.vocab:Setting add_eos_token to False
+INFO:gguf.vocab:Setting chat_template to {%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages[0].role == 'system' %}
+        {{- messages[0].content + '\n\n' }}
+    {%- endif %}
+    {{- "# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n" }}
+{%- else %}
+    {%- if messages[0].role == 'system' %}
+        {{- '<|im_start|>system\n' + messages[0].content + '<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}
+{%- for message in messages[::-1] %}
+    {%- set index = (messages|length - 1) - loop.index0 %}
+    {%- if ns.multi_step_tool and message.role == "user" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}
+        {%- set ns.multi_step_tool = false %}
+        {%- set ns.last_query_index = index %}
+    {%- endif %}
+{%- endfor %}
+{%- for message in messages %}
+    {%- if message.content is string %}
+        {%- set content = message.content %}
+    {%- else %}
+        {%- set content = '' %}
+    {%- endif %}
+    {%- if (message.role == "user") or (message.role == "system" and not loop.first) %}
+        {{- '<|im_start|>' + message.role + '\n' + content + '<|im_end|>' + '\n' }}
+    {%- elif message.role == "assistant" %}
+        {%- set reasoning_content = '' %}
+        {%- if message.reasoning_content is string %}
+            {%- set reasoning_content = message.reasoning_content %}
+        {%- else %}
+            {%- if '</think>' in content %}
+                {%- set reasoning_content = content.split('</think>')[0].rstrip('\n').split('<think>')[-1].lstrip('\n') %}
+                {%- set content = content.split('</think>')[-1].lstrip('\n') %}
+            {%- endif %}
+        {%- endif %}
+        {%- if loop.index0 > ns.last_query_index %}
+            {%- if loop.last or (not loop.last and reasoning_content) %}
+                {{- '<|im_start|>' + message.role + '\n<think>\n' + reasoning_content.strip('\n') + '\n</think>\n\n' + content.lstrip('\n') }}
+            {%- else %}
+                {{- '<|im_start|>' + message.role + '\n' + content }}
+            {%- endif %}
+        {%- else %}
+            {{- '<|im_start|>' + message.role + '\n' + content }}
+        {%- endif %}
+        {%- if message.tool_calls %}
+            {%- for tool_call in message.tool_calls %}
+                {%- if (loop.first and content) or (not loop.first) %}
+                    {{- '\n' }}
+                {%- endif %}
+                {%- if tool_call.function %}
+                    {%- set tool_call = tool_call.function %}
+                {%- endif %}
+                {{- '<tool_call>\n{"name": "' }}
+                {{- tool_call.name }}
+                {{- '", "arguments": ' }}
+                {%- if tool_call.arguments is string %}
+                    {{- tool_call.arguments }}
+                {%- else %}
+                    {{- tool_call.arguments | tojson }}
+                {%- endif %}
+                {{- '}\n</tool_call>' }}
+            {%- endfor %}
+        {%- endif %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if loop.first or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+    {%- if enable_thinking is defined and enable_thinking is false %}
+        {{- '<think>\n\n</think>\n\n' }}
+    {%- endif %}
+{%- endif %}
+INFO:gguf.vocab:Setting normalizer_nfc to True
+INFO:gguf.vocab:Setting clean_spaces to False
+INFO:gguf.gguf_writer:Writing the following files:
+INFO:gguf.gguf_writer:models/qwen3-30b/Qwen3-30B-A3B-BF16.gguf: n_tensors = 579, total_size = 61.1G
+Writing:   0%|          | 0.00/61.1G [00:00<?, ?byte/s]Writing:   1%|          | 622M/61.1G [00:03<05:25, 186Mbyte/s]Writing:   2%|▏         | 1.02G/61.1G [00:07<07:39, 131Mbyte/s]Writing:   2%|▏         | 1.43G/61.1G [00:11<08:29, 117Mbyte/s]Writing:   3%|▎         | 1.83G/61.1G [00:15<09:01, 110Mbyte/s]Writing:   3%|▎         | 1.85G/61.1G [00:15<09:05, 109Mbyte/s]Writing:   3%|▎         | 1.87G/61.1G [00:15<08:59, 110Mbyte/s]Writing:   4%|▎         | 2.27G/61.1G [00:20<09:33, 103Mbyte/s]Writing:   4%|▍         | 2.67G/61.1G [00:23<09:20, 104Mbyte/s]Writing:   5%|▌         | 3.08G/61.1G [00:27<09:12, 105Mbyte/s]Writing:   5%|▌         | 3.10G/61.1G [00:27<09:15, 104Mbyte/s]Writing:   5%|▌         | 3.12G/61.1G [00:27<09:08, 106Mbyte/s]Writing:   5%|▌         | 3.14G/61.1G [00:28<09:03, 107Mbyte/s]Writing:   5%|▌         | 3.15G/61.1G [00:28<08:54, 108Mbyte/s]Writing:   6%|▌         | 3.56G/61.1G [00:32<09:35, 100Mbyte/s]Writing:   6%|▋         | 3.96G/61.1G [00:36<09:10, 104Mbyte/s]Writing:   7%|▋         | 4.36G/61.1G [00:39<09:06, 104Mbyte/s]Writing:   8%|▊         | 4.77G/61.1G [00:44<09:24, 99.9Mbyte/s]Writing:   8%|▊         | 5.17G/61.1G [00:48<09:14, 101Mbyte/s] Writing:   9%|▉         | 5.57G/61.1G [00:51<08:55, 104Mbyte/s]Writing:   9%|▉         | 5.59G/61.1G [00:52<08:57, 103Mbyte/s]Writing:  10%|▉         | 6.01G/61.1G [00:56<09:12, 99.8Mbyte/s]Writing:  11%|█         | 6.41G/61.1G [01:00<08:47, 104Mbyte/s] Writing:  11%|█         | 6.82G/61.1G [01:03<08:21, 108Mbyte/s]Writing:  11%|█         | 6.84G/61.1G [01:03<08:27, 107Mbyte/s]Writing:  11%|█         | 6.85G/61.1G [01:03<08:22, 108Mbyte/s]Writing:  11%|█▏        | 6.88G/61.1G [01:04<08:16, 109Mbyte/s]Writing:  11%|█▏        | 6.89G/61.1G [01:04<08:07, 111Mbyte/s]Writing:  12%|█▏        | 7.30G/61.1G [01:08<08:29, 106Mbyte/s]Writing:  13%|█▎        | 7.70G/61.1G [01:12<08:43, 102Mbyte/s]Writing:  13%|█▎        | 8.10G/61.1G [01:16<08:39, 102Mbyte/s]Writing:  14%|█▍        | 8.51G/61.1G [01:20<09:15, 94.6Mbyte/s]Writing:  15%|█▍        | 8.91G/61.1G [01:25<09:06, 95.5Mbyte/s]Writing:  15%|█▌        | 9.31G/61.1G [01:29<09:03, 95.3Mbyte/s]Writing:  15%|█▌        | 9.33G/61.1G [01:29<09:03, 95.2Mbyte/s]Writing:  15%|█▌        | 9.35G/61.1G [01:29<08:57, 96.3Mbyte/s]Writing:  16%|█▌        | 9.75G/61.1G [01:33<08:29, 101Mbyte/s] Writing:  17%|█▋        | 10.2G/61.1G [01:37<08:32, 99.4Mbyte/s]Writing:  17%|█▋        | 10.6G/61.1G [01:41<08:28, 99.3Mbyte/s]Writing:  17%|█▋        | 10.6G/61.1G [01:41<08:29, 99.1Mbyte/s]Writing:  17%|█▋        | 10.6G/61.1G [01:41<08:21, 101Mbyte/s] Writing:  18%|█▊        | 11.0G/61.1G [01:46<08:57, 93.1Mbyte/s]Writing:  19%|█▊        | 11.4G/61.1G [01:50<08:49, 93.8Mbyte/s]Writing:  19%|█▉        | 11.8G/61.1G [01:54<08:17, 99.0Mbyte/s]Writing:  19%|█▉        | 11.8G/61.1G [01:54<08:18, 98.9Mbyte/s]Writing:  19%|█▉        | 11.8G/61.1G [01:54<08:11, 100Mbyte/s] Writing:  19%|█▉        | 11.9G/61.1G [01:55<08:05, 101Mbyte/s]Writing:  19%|█▉        | 11.9G/61.1G [01:55<07:54, 104Mbyte/s]Writing:  20%|██        | 12.3G/61.1G [01:59<08:53, 91.5Mbyte/s]Writing:  21%|██        | 12.7G/61.1G [02:03<08:21, 96.5Mbyte/s]Writing:  21%|██▏       | 13.1G/61.1G [02:07<07:56, 101Mbyte/s] Writing:  21%|██▏       | 13.1G/61.1G [02:07<08:01, 99.7Mbyte/s]Writing:  21%|██▏       | 13.1G/61.1G [02:07<07:52, 101Mbyte/s] Writing:  22%|██▏       | 13.5G/61.1G [02:11<07:56, 99.7Mbyte/s]Writing:  23%|██▎       | 13.9G/61.1G [02:16<07:52, 99.8Mbyte/s]Writing:  23%|██▎       | 14.3G/61.1G [02:19<07:46, 100Mbyte/s] Writing:  24%|██▎       | 14.4G/61.1G [02:20<07:49, 99.6Mbyte/s]Writing:  24%|██▎       | 14.4G/61.1G [02:20<07:42, 101Mbyte/s] Writing:  24%|██▎       | 14.4G/61.1G [02:20<07:37, 102Mbyte/s]Writing:  24%|██▎       | 14.4G/61.1G [02:20<07:30, 104Mbyte/s]Writing:  24%|██▍       | 14.8G/61.1G [02:24<07:50, 98.3Mbyte/s]Writing:  25%|██▍       | 15.2G/61.1G [02:28<07:29, 102Mbyte/s] Writing:  26%|██▌       | 15.6G/61.1G [02:32<07:16, 104Mbyte/s]Writing:  26%|██▌       | 16.0G/61.1G [02:36<07:41, 97.6Mbyte/s]Writing:  27%|██▋       | 16.4G/61.1G [02:40<07:28, 99.6Mbyte/s]Writing:  28%|██▊       | 16.8G/61.1G [02:44<07:09, 103Mbyte/s] Writing:  28%|██▊       | 17.2G/61.1G [02:49<07:32, 96.8Mbyte/s]Writing:  29%|██▉       | 17.6G/61.1G [02:52<07:15, 99.7Mbyte/s]Writing:  30%|██▉       | 18.0G/61.1G [02:56<06:57, 103Mbyte/s] Writing:  30%|██▉       | 18.1G/61.1G [02:56<07:00, 102Mbyte/s]Writing:  30%|██▉       | 18.1G/61.1G [02:56<06:57, 103Mbyte/s]Writing:  30%|███       | 18.5G/61.1G [03:00<06:53, 103Mbyte/s]Writing:  31%|███       | 18.9G/61.1G [03:04<06:54, 102Mbyte/s]Writing:  32%|███▏      | 19.3G/61.1G [03:08<06:38, 105Mbyte/s]Writing:  32%|███▏      | 19.3G/61.1G [03:08<06:39, 105Mbyte/s]Writing:  32%|███▏      | 19.3G/61.1G [03:08<06:34, 106Mbyte/s]Writing:  32%|███▏      | 19.3G/61.1G [03:08<06:28, 107Mbyte/s]Writing:  32%|███▏      | 19.4G/61.1G [03:09<06:21, 109Mbyte/s]Writing:  32%|███▏      | 19.8G/61.1G [03:13<07:29, 91.9Mbyte/s]Writing:  33%|███▎      | 20.2G/61.1G [03:18<07:17, 93.5Mbyte/s]Writing:  34%|███▎      | 20.6G/61.1G [03:22<07:00, 96.5Mbyte/s]Writing:  34%|███▍      | 21.0G/61.1G [03:26<07:18, 91.5Mbyte/s]Writing:  35%|███▍      | 21.4G/61.1G [03:31<07:12, 91.8Mbyte/s]Writing:  36%|███▌      | 21.8G/61.1G [03:34<06:42, 97.7Mbyte/s]Writing:  36%|███▌      | 21.8G/61.1G [03:35<06:42, 97.5Mbyte/s]Writing:  36%|███▌      | 21.8G/61.1G [03:35<06:38, 98.6Mbyte/s]Writing:  36%|███▋      | 22.2G/61.1G [03:39<06:57, 93.2Mbyte/s]Writing:  37%|███▋      | 22.6G/61.1G [03:43<06:30, 98.6Mbyte/s]Writing:  38%|███▊      | 23.0G/61.1G [03:47<06:10, 103Mbyte/s] Writing:  38%|███▊      | 23.0G/61.1G [03:47<06:12, 102Mbyte/s]Writing:  38%|███▊      | 23.1G/61.1G [03:47<06:06, 104Mbyte/s]Writing:  38%|███▊      | 23.1G/61.1G [03:47<05:58, 106Mbyte/s]Writing:  38%|███▊      | 23.1G/61.1G [03:47<05:49, 109Mbyte/s]Writing:  38%|███▊      | 23.5G/61.1G [03:51<06:18, 99.4Mbyte/s]Writing:  39%|███▉      | 23.9G/61.1G [03:55<05:54, 105Mbyte/s] Writing:  40%|███▉      | 24.3G/61.1G [03:59<05:50, 105Mbyte/s]Writing:  40%|████      | 24.7G/61.1G [04:03<06:08, 98.8Mbyte/s]Writing:  41%|████      | 25.1G/61.1G [04:07<06:01, 99.5Mbyte/s]Writing:  42%|████▏     | 25.5G/61.1G [04:12<06:07, 96.9Mbyte/s]Writing:  42%|████▏     | 25.5G/61.1G [04:12<06:06, 97.1Mbyte/s]Writing:  42%|████▏     | 25.6G/61.1G [04:12<06:01, 98.2Mbyte/s]Writing:  42%|████▏     | 26.0G/61.1G [04:15<05:30, 106Mbyte/s] Writing:  43%|████▎     | 26.4G/61.1G [04:20<05:39, 102Mbyte/s]Writing:  44%|████▍     | 26.8G/61.1G [04:24<05:34, 103Mbyte/s]Writing:  44%|████▍     | 26.8G/61.1G [04:24<05:36, 102Mbyte/s]Writing:  44%|████▍     | 26.8G/61.1G [04:24<05:30, 104Mbyte/s]Writing:  44%|████▍     | 26.8G/61.1G [04:24<05:26, 105Mbyte/s]Writing:  44%|████▍     | 26.8G/61.1G [04:24<05:21, 107Mbyte/s]Writing:  45%|████▍     | 27.2G/61.1G [04:28<05:34, 101Mbyte/s]Writing:  45%|████▌     | 27.6G/61.1G [04:33<05:45, 96.8Mbyte/s]Writing:  46%|████▌     | 28.1G/61.1G [04:37<05:41, 96.6Mbyte/s]Writing:  47%|████▋     | 28.5G/61.1G [04:42<05:55, 91.9Mbyte/s]Writing:  47%|████▋     | 28.9G/61.1G [04:45<05:29, 97.7Mbyte/s]Writing:  48%|████▊     | 29.3G/61.1G [04:49<05:23, 98.5Mbyte/s]Writing:  48%|████▊     | 29.3G/61.1G [04:49<05:25, 97.6Mbyte/s]Writing:  48%|████▊     | 29.3G/61.1G [04:50<05:22, 98.6Mbyte/s]Writing:  49%|████▊     | 29.7G/61.1G [04:53<05:06, 102Mbyte/s] Writing:  49%|████▉     | 30.1G/61.1G [04:57<04:58, 104Mbyte/s]Writing:  50%|████▉     | 30.5G/61.1G [05:01<04:58, 102Mbyte/s]Writing:  50%|████▉     | 30.5G/61.1G [05:01<05:01, 101Mbyte/s]Writing:  50%|████▉     | 30.5G/61.1G [05:02<04:58, 102Mbyte/s]Writing:  51%|█████     | 30.9G/61.1G [05:05<04:54, 102Mbyte/s]Writing:  51%|█████▏    | 31.4G/61.1G [05:10<04:53, 101Mbyte/s]Writing:  52%|█████▏    | 31.8G/61.1G [05:14<04:50, 101Mbyte/s]Writing:  52%|█████▏    | 31.8G/61.1G [05:14<04:50, 101Mbyte/s]Writing:  52%|█████▏    | 31.8G/61.1G [05:14<04:46, 102Mbyte/s]Writing:  52%|█████▏    | 31.8G/61.1G [05:14<04:42, 104Mbyte/s]Writing:  53%|█████▎    | 32.2G/61.1G [05:18<04:42, 102Mbyte/s]Writing:  53%|█████▎    | 32.6G/61.1G [05:22<04:49, 98.1Mbyte/s]Writing:  54%|█████▍    | 33.0G/61.1G [05:26<04:40, 100Mbyte/s] Writing:  55%|█████▍    | 33.4G/61.1G [05:31<04:47, 96.2Mbyte/s]Writing:  55%|█████▌    | 33.8G/61.1G [05:35<04:34, 99.1Mbyte/s]Writing:  56%|█████▌    | 34.2G/61.1G [05:38<04:22, 102Mbyte/s] Writing:  56%|█████▌    | 34.3G/61.1G [05:39<04:24, 102Mbyte/s]Writing:  56%|█████▌    | 34.3G/61.1G [05:39<04:21, 103Mbyte/s]Writing:  57%|█████▋    | 34.7G/61.1G [05:43<04:30, 97.8Mbyte/s]Writing:  57%|█████▋    | 35.1G/61.1G [05:47<04:22, 98.9Mbyte/s]Writing:  58%|█████▊    | 35.5G/61.1G [05:51<04:05, 104Mbyte/s] Writing:  58%|█████▊    | 35.5G/61.1G [05:51<04:08, 103Mbyte/s]Writing:  58%|█████▊    | 35.5G/61.1G [05:51<04:06, 103Mbyte/s]Writing:  58%|█████▊    | 35.6G/61.1G [05:51<04:03, 105Mbyte/s]Writing:  58%|█████▊    | 35.6G/61.1G [05:51<03:58, 107Mbyte/s]Writing:  59%|█████▉    | 36.0G/61.1G [05:56<04:16, 98.0Mbyte/s]Writing:  60%|█████▉    | 36.4G/61.1G [05:59<04:01, 102Mbyte/s] Writing:  60%|██████    | 36.8G/61.1G [06:03<03:59, 101Mbyte/s]Writing:  61%|██████    | 37.2G/61.1G [06:08<04:03, 98.4Mbyte/s]Writing:  62%|██████▏   | 37.6G/61.1G [06:12<04:00, 97.9Mbyte/s]Writing:  62%|██████▏   | 38.0G/61.1G [06:15<03:45, 102Mbyte/s] Writing:  62%|██████▏   | 38.0G/61.1G [06:16<03:45, 102Mbyte/s]Writing:  62%|██████▏   | 38.0G/61.1G [06:16<03:43, 103Mbyte/s]Writing:  63%|██████▎   | 38.4G/61.1G [06:20<03:44, 101Mbyte/s]Writing:  64%|██████▎   | 38.8G/61.1G [06:24<03:47, 97.7Mbyte/s]Writing:  64%|██████▍   | 39.2G/61.1G [06:28<03:42, 98.4Mbyte/s]Writing:  64%|██████▍   | 39.3G/61.1G [06:28<03:44, 97.5Mbyte/s]Writing:  64%|██████▍   | 39.3G/61.1G [06:28<03:41, 98.6Mbyte/s]Writing:  64%|██████▍   | 39.3G/61.1G [06:29<03:37, 100Mbyte/s] Writing:  64%|██████▍   | 39.3G/61.1G [06:29<03:32, 103Mbyte/s]Writing:  65%|██████▌   | 39.7G/61.1G [06:33<03:36, 98.9Mbyte/s]Writing:  66%|██████▌   | 40.1G/61.1G [06:37<03:36, 96.7Mbyte/s]Writing:  66%|██████▋   | 40.5G/61.1G [06:41<03:29, 98.2Mbyte/s]Writing:  67%|██████▋   | 40.9G/61.1G [06:46<03:34, 93.9Mbyte/s]Writing:  68%|██████▊   | 41.3G/61.1G [06:50<03:24, 96.7Mbyte/s]Writing:  68%|██████▊   | 41.7G/61.1G [06:53<03:13, 100Mbyte/s] Writing:  68%|██████▊   | 41.7G/61.1G [06:54<03:13, 99.7Mbyte/s]Writing:  68%|██████▊   | 41.8G/61.1G [06:54<03:12, 101Mbyte/s] Writing:  69%|██████▉   | 42.2G/61.1G [06:58<03:05, 102Mbyte/s]Writing:  70%|██████▉   | 42.6G/61.1G [07:02<03:00, 102Mbyte/s]Writing:  70%|███████   | 43.0G/61.1G [07:05<02:49, 107Mbyte/s]Writing:  70%|███████   | 43.0G/61.1G [07:05<02:50, 106Mbyte/s]Writing:  70%|███████   | 43.0G/61.1G [07:05<02:49, 107Mbyte/s]Writing:  70%|███████   | 43.0G/61.1G [07:06<02:48, 107Mbyte/s]Writing:  70%|███████   | 43.0G/61.1G [07:06<02:45, 109Mbyte/s]Writing:  71%|███████   | 43.5G/61.1G [07:10<02:56, 99.7Mbyte/s]Writing:  72%|███████▏  | 43.9G/61.1G [07:14<02:43, 105Mbyte/s] Writing:  72%|███████▏  | 44.3G/61.1G [07:18<02:44, 102Mbyte/s]Writing:  73%|███████▎  | 44.7G/61.1G [07:22<02:43, 100Mbyte/s]Writing:  74%|███████▍  | 45.1G/61.1G [07:26<02:39, 101Mbyte/s]Writing:  74%|███████▍  | 45.5G/61.1G [07:29<02:27, 106Mbyte/s]Writing:  74%|███████▍  | 45.5G/61.1G [07:30<02:29, 105Mbyte/s]Writing:  74%|███████▍  | 45.5G/61.1G [07:30<02:27, 106Mbyte/s]Writing:  75%|███████▌  | 45.9G/61.1G [07:34<02:29, 102Mbyte/s]Writing:  76%|███████▌  | 46.3G/61.1G [07:37<02:21, 104Mbyte/s]Writing:  76%|███████▋  | 46.7G/61.1G [07:42<02:20, 102Mbyte/s]Writing:  77%|███████▋  | 46.7G/61.1G [07:42<02:21, 101Mbyte/s]Writing:  77%|███████▋  | 46.8G/61.1G [07:42<02:20, 102Mbyte/s]Writing:  77%|███████▋  | 47.2G/61.1G [07:46<02:24, 96.2Mbyte/s]Writing:  78%|███████▊  | 47.6G/61.1G [07:51<02:23, 94.0Mbyte/s]Writing:  79%|███████▊  | 48.0G/61.1G [07:55<02:16, 96.1Mbyte/s]Writing:  79%|███████▊  | 48.0G/61.1G [07:55<02:17, 95.2Mbyte/s]Writing:  79%|███████▊  | 48.0G/61.1G [07:55<02:16, 96.2Mbyte/s]Writing:  79%|███████▉  | 48.4G/61.1G [08:00<02:15, 93.4Mbyte/s]Writing:  80%|███████▉  | 48.8G/61.1G [08:04<02:06, 97.0Mbyte/s]Writing:  81%|████████  | 49.2G/61.1G [08:08<02:00, 98.9Mbyte/s]Writing:  81%|████████  | 49.2G/61.1G [08:08<02:01, 98.0Mbyte/s]Writing:  81%|████████  | 49.2G/61.1G [08:08<01:59, 99.2Mbyte/s]Writing:  81%|████████▏ | 49.6G/61.1G [08:12<01:50, 104Mbyte/s] Writing:  82%|████████▏ | 50.1G/61.1G [08:15<01:44, 105Mbyte/s]Writing:  83%|████████▎ | 50.5G/61.1G [08:19<01:41, 105Mbyte/s]Writing:  83%|████████▎ | 50.5G/61.1G [08:20<01:42, 104Mbyte/s]Writing:  83%|████████▎ | 50.5G/61.1G [08:20<01:41, 105Mbyte/s]Writing:  83%|████████▎ | 50.9G/61.1G [08:24<01:44, 97.5Mbyte/s]Writing:  84%|████████▍ | 51.3G/61.1G [08:28<01:37, 100Mbyte/s] Writing:  85%|████████▍ | 51.7G/61.1G [08:31<01:29, 105Mbyte/s]Writing:  85%|████████▍ | 51.7G/61.1G [08:32<01:29, 105Mbyte/s]Writing:  85%|████████▍ | 51.7G/61.1G [08:32<01:28, 106Mbyte/s]Writing:  85%|████████▍ | 51.8G/61.1G [08:32<01:26, 108Mbyte/s]Writing:  85%|████████▍ | 51.8G/61.1G [08:32<01:24, 110Mbyte/s]Writing:  85%|████████▌ | 52.2G/61.1G [08:36<01:28, 101Mbyte/s]Writing:  86%|████████▌ | 52.6G/61.1G [08:40<01:21, 105Mbyte/s]Writing:  87%|████████▋ | 53.0G/61.1G [08:44<01:17, 104Mbyte/s]Writing:  87%|████████▋ | 53.4G/61.1G [08:48<01:14, 104Mbyte/s]Writing:  88%|████████▊ | 53.8G/61.1G [08:51<01:09, 105Mbyte/s]Writing:  89%|████████▊ | 54.2G/61.1G [08:55<01:06, 104Mbyte/s]Writing:  89%|████████▊ | 54.2G/61.1G [08:56<01:06, 103Mbyte/s]Writing:  89%|████████▉ | 54.2G/61.1G [08:56<01:06, 104Mbyte/s]Writing:  89%|████████▉ | 54.6G/61.1G [09:00<01:04, 100Mbyte/s]Writing:  90%|█████████ | 55.0G/61.1G [09:04<00:59, 101Mbyte/s]Writing:  91%|█████████ | 55.4G/61.1G [09:08<00:57, 98.7Mbyte/s]Writing:  91%|█████████ | 55.5G/61.1G [09:08<00:57, 98.0Mbyte/s]Writing:  91%|█████████ | 55.5G/61.1G [09:09<00:56, 99.9Mbyte/s]Writing:  91%|█████████ | 55.5G/61.1G [09:09<00:53, 104Mbyte/s] Writing:  92%|█████████▏| 55.9G/61.1G [09:13<00:54, 94.8Mbyte/s]Writing:  92%|█████████▏| 56.3G/61.1G [09:18<00:50, 94.4Mbyte/s]Writing:  93%|█████████▎| 56.7G/61.1G [09:21<00:43, 100Mbyte/s] Writing:  94%|█████████▎| 57.1G/61.1G [09:25<00:40, 98.4Mbyte/s]Writing:  94%|█████████▍| 57.5G/61.1G [09:30<00:37, 95.0Mbyte/s]Writing:  95%|█████████▍| 57.9G/61.1G [09:34<00:32, 97.4Mbyte/s]Writing:  95%|█████████▍| 58.0G/61.1G [09:34<00:32, 96.9Mbyte/s]Writing:  95%|█████████▍| 58.0G/61.1G [09:34<00:31, 98.2Mbyte/s]Writing:  96%|█████████▌| 58.4G/61.1G [09:38<00:27, 97.0Mbyte/s]Writing:  96%|█████████▌| 58.8G/61.1G [09:42<00:23, 97.7Mbyte/s]Writing:  97%|█████████▋| 59.2G/61.1G [09:46<00:18, 101Mbyte/s] Writing:  97%|█████████▋| 59.2G/61.1G [09:46<00:18, 100Mbyte/s]Writing:  97%|█████████▋| 59.2G/61.1G [09:47<00:18, 101Mbyte/s]Writing:  97%|█████████▋| 59.2G/61.1G [09:47<00:17, 103Mbyte/s]Writing:  98%|█████████▊| 59.9G/61.1G [09:51<00:08, 138Mbyte/s]Writing:  99%|█████████▊| 60.3G/61.1G [09:55<00:06, 117Mbyte/s]Writing:  99%|█████████▉| 60.7G/61.1G [09:59<00:03, 113Mbyte/s]Writing: 100%|█████████▉| 61.1G/61.1G [10:02<00:00, 112Mbyte/s]Writing: 100%|██████████| 61.1G/61.1G [10:02<00:00, 101Mbyte/s]
+INFO:hf-to-gguf:Model successfully exported to models/qwen3-30b/Qwen3-30B-A3B-BF16.gguf

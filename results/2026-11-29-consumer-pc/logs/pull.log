@@ -1,0 +1,3 @@
+Digest: sha256:020bc241a628776338f4d4053fed4c38f6f7f3d7eb5919fecb8de313bb8ba47c
+Status: Downloaded newer image for nvidia/cuda:12.9.1-devel-ubuntu24.04
+docker.io/nvidia/cuda:12.9.1-devel-ubuntu24.04

@@ -1,0 +1,56 @@
+{
+ "decode": [
+  {
+   "rep": 0,
+   "prompt": 0,
+   "n": 64,
+   "tps": 1.4957706372958728,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 0,
+   "prompt": 1,
+   "n": 64,
+   "tps": 1.6905291111930496,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 0,
+   "prompt": 2,
+   "n": 64,
+   "tps": 1.355528950849424,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  },
+  {
+   "rep": 0,
+   "prompt": 3,
+   "n": 64,
+   "tps": 1.2256247315662976,
+   "draft_n": null,
+   "draft_acc": null,
+   "text_head": ""
+  }
+ ],
+ "ttft": [
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 57550.709,
+   "pp_tps": 35.58600815847464
+  }
+ ],
+ "decode_tps_median": 1.4957706372958728,
+ "ttft_ms_median": 57550.709,
+ "tag": "oss-cmoe-ub2048",
+ "vram_mib_max": 2830,
+ "ram_peak_bytes": 12884901888,
+ "rss_kb_max": 12761480,
+ "rss_anon_kb_max": 464888,
+ "args": "-m models/gpt-oss-120b/gpt-oss-120b-MXFP4.gguf -c 4096 -t 6 -ngl 99 -cmoe -b 2048 -ub 2048",
+ "env": ""
+}

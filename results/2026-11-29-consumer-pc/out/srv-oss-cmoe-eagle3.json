@@ -1,0 +1,57 @@
+{
+ "decode": [
+  {
+   "rep": 0,
+   "prompt": 0,
+   "n": 64,
+   "tps": 1.2128047463094496,
+   "draft_n": 62,
+   "draft_acc": 42,
+   "text_head": ""
+  },
+  {
+   "rep": 0,
+   "prompt": 1,
+   "n": 64,
+   "tps": 1.027318636556403,
+   "draft_n": 82,
+   "draft_acc": 34,
+   "text_head": ""
+  },
+  {
+   "rep": 0,
+   "prompt": 2,
+   "n": 64,
+   "tps": 1.0623492254538267,
+   "draft_n": 63,
+   "draft_acc": 41,
+   "text_head": ""
+  },
+  {
+   "rep": 0,
+   "prompt": 3,
+   "n": 64,
+   "tps": 0.8274202989367098,
+   "draft_n": 72,
+   "draft_acc": 39,
+   "text_head": ""
+  }
+ ],
+ "ttft": [
+  {
+   "prompt_n": 2048,
+   "prompt_ms": 185569.589,
+   "pp_tps": 11.036291081077945
+  }
+ ],
+ "decode_tps_median": 1.0623492254538267,
+ "ttft_ms_median": 185569.589,
+ "draft_accept": 0.5591397849462365,
+ "tag": "oss-cmoe-eagle3",
+ "vram_mib_max": 4194,
+ "ram_peak_bytes": 12884905984,
+ "rss_kb_max": 12764600,
+ "rss_anon_kb_max": 771364,
+ "args": "-m models/gpt-oss-120b/gpt-oss-120b-MXFP4.gguf -c 4096 -t 6 -ngl 99 -cmoe --spec-type draft-eagle3 -md models/gpt-oss-120b/eagle3-gpt-oss-120b-Q8_0.gguf -ngld 99 --spec-draft-n-max 3",
+ "env": ""
+}

@@ -1,0 +1,42 @@
+done q30-ncmoe35-k6: SUMMARY {"decode_tps_median": 36.68403940826148, "ttft_ms_median": 3881.212} vram=6228 rss_kb=12763080 anon_kb=452060
+done q30-ncmoe35-k4: SUMMARY {"decode_tps_median": 48.07692307692307, "ttft_ms_median": 3443.236} vram=6212 rss_kb=12763920 anon_kb=451176
+done q30-auto-r2: SUMMARY {"decode_tps_median": 30.620756480177707, "ttft_ms_median": 3770.839} vram=6752 rss_kb=12760140 anon_kb=450620
+done q30-auto-stock: SUMMARY {"decode_tps_median": 30.639879391167952, "ttft_ms_median": 3765.636} vram=6752 rss_kb=12747236 anon_kb=450872
+done q30-cmoe-cache5000-r2: SUMMARY {"decode_tps_median": 22.010813417100422, "ttft_ms_median": 3696.768} vram=6574 rss_kb=12760652 anon_kb=448884
+FAIL q30-ncmoe35-lmdio rc=143
+server exited: oom=true code=137
+0.00.126.279 I srv  init_listene: The UI is disabled
+0.00.126.280 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.126.367 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.128.618 I srv    load_model: loading model 'models/qwen3-30b/Qwen3-30B-A3B-Q4_K_M.gguf'
+0.00.542.702 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+skip q30-ncmoe35-k6 (done)
+skip q30-ncmoe35-k4 (done)
+done q30-c55-r2: SUMMARY {"decode_tps_median": 33.12711272063784, "ttft_ms_median": 3613.761} vram=7080 rss_kb=12763468 anon_kb=518728
+done q30-cache5500-cs095: SUMMARY {"decode_tps_median": 36.67533305426797, "ttft_ms_median": 3596.665} vram=7086 rss_kb=12762088 anon_kb=498924
+done q30-c55-k6: SUMMARY {"decode_tps_median": 42.53369904891532, "ttft_ms_median": 3206.983} vram=7070 rss_kb=12764208 anon_kb=517432
+done q30-c55-k4: SUMMARY {"decode_tps_median": 53.128370939504315, "ttft_ms_median": 2770.976} vram=7058 rss_kb=12760632 anon_kb=519756
+done q30-c45-nospec: SUMMARY {"decode_tps_median": 24.386622188532083, "ttft_ms_median": 3978.195} vram=6076 rss_kb=12763108 anon_kb=518544
+done q30-c45-spec4: SUMMARY {"decode_tps_median": 20.72153468676417, "ttft_ms_median": 4206.736, "draft_accept": 0.5166666666666667} vram=7164 rss_kb=12761804 anon_kb=788248
+done q30-c45-spec4-k4p: SUMMARY {"decode_tps_median": 37.686141917723454, "ttft_ms_median": 3390.424, "draft_accept": 0.5375842405391394} vram=7196 rss_kb=12762524 anon_kb=802924
+done q30-c45-spec4-k4u: SUMMARY {"decode_tps_median": 37.43020295988639, "ttft_ms_median": 3344.111, "draft_accept": 0.5184436584133401} vram=7196 rss_kb=12761816 anon_kb=803840
+done q30-c45-spec4-k6p: SUMMARY {"decode_tps_median": 26.887419418685546, "ttft_ms_median": 3878.73, "draft_accept": 0.5438413361169102} vram=7196 rss_kb=12762384 anon_kb=803344
+done q30-c45-spec4-k6u: SUMMARY {"decode_tps_median": 28.434919689216752, "ttft_ms_median": 3691.759, "draft_accept": 0.5168935955622794} vram=7172 rss_kb=12763872 anon_kb=790480
+done q30-c45-k4-slice: SUMMARY {"decode_tps_median": 46.33067146241673, "ttft_ms_median": 3116.324} vram=6050 rss_kb=12761744 anon_kb=516556
+done q30-ncmoe37: SUMMARY {"decode_tps_median": 27.919278495680043, "ttft_ms_median": 4450.569} vram=5544 rss_kb=12760284 anon_kb=451896
+done q30-ncmoe37-spec4: SUMMARY {"decode_tps_median": 20.854251275603232, "ttft_ms_median": 4684.737, "draft_accept": 0.4807692307692308} vram=6642 rss_kb=12763920 anon_kb=659260
+done q30-ncmoe37-spec4-k4p: SUMMARY {"decode_tps_median": 28.11060803097995, "ttft_ms_median": 4050.831, "draft_accept": 0.5444096133751306} vram=6652 rss_kb=12758516 anon_kb=659460
+done q30-ncmoe37-spec4-k4u: SUMMARY {"decode_tps_median": 28.261381975659994, "ttft_ms_median": 3945.085, "draft_accept": 0.5064676616915423} vram=6652 rss_kb=12759472 anon_kb=659440
+kl q4ref-q30-k6-plain rc=0 188s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.875806 ± 0.115205;Mean PPL(Q)/PPL(base) : 1.024299 ± 0.006014;Mean PPL(Q)-PPL(base) : 0.091945 ± 0.023197;Mean KLD: 0.035674 ± 0.001653;Same top p: 94.130 ± 0.260 %;
+kl q4ref-q30-k6-union4 rc=0 187s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.851267 ± 0.113782;Mean PPL(Q)/PPL(base) : 1.017814 ± 0.005004;Mean PPL(Q)-PPL(base) : 0.067406 ± 0.019283;Mean KLD: 0.021807 ± 0.001107;Same top p: 95.797 ± 0.222 %;
+kl q4ref-q30-k5-plain rc=0 183s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.955502 ± 0.118330;Mean PPL(Q)/PPL(base) : 1.045361 ± 0.007561;Mean PPL(Q)-PPL(base) : 0.171641 ± 0.029385;Mean KLD: 0.064353 ± 0.002477;Same top p: 92.402 ± 0.293 %;
+kl q4ref-q30-k5-union4 rc=0 183s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.858737 ± 0.114050;Mean PPL(Q)/PPL(base) : 1.019788 ± 0.005830;Mean PPL(Q)-PPL(base) : 0.074876 ± 0.022353;Mean KLD: 0.041190 ± 0.002202;Same top p: 93.934 ± 0.264 %;
+kl q4ref-q30-k4-plain rc=0 167s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.019534 ± 0.119966;Mean PPL(Q)/PPL(base) : 1.062284 ± 0.009417;Mean PPL(Q)-PPL(base) : 0.235673 ± 0.036268;Mean KLD: 0.118172 ± 0.003945;Same top p: 89.779 ± 0.335 %;
+kl q4ref-q30-k4-union4 rc=0 178s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 3.882080 ± 0.114475;Mean PPL(Q)/PPL(base) : 1.025957 ± 0.007260;Mean PPL(Q)-PPL(base) : 0.098219 ± 0.027669;Mean KLD: 0.070844 ± 0.002859;Same top p: 92.218 ± 0.297 %;
+kl q4ref-q30-k3-plain rc=0 156s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.284512 ± 0.129123;Mean PPL(Q)/PPL(base) : 1.132312 ± 0.013026;Mean PPL(Q)-PPL(base) : 0.500651 ± 0.050560;Mean KLD: 0.223456 ± 0.006282;Same top p: 85.809 ± 0.386 %;
+kl q4ref-q30-k3-union4 rc=0 158s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.070344 ± 0.121790;Mean PPL(Q)/PPL(base) : 1.075712 ± 0.010303;Mean PPL(Q)-PPL(base) : 0.286483 ± 0.039712;Mean KLD: 0.139541 ± 0.004385;Same top p: 88.701 ± 0.350 %;
+kl q4ref-q30-k2-plain rc=0 132s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 5.080364 ± 0.155444;Mean PPL(Q)/PPL(base) : 1.342640 ± 0.021123;Mean PPL(Q)-PPL(base) : 1.296503 ± 0.083324;Mean KLD: 0.460460 ± 0.010471;Same top p: 79.363 ± 0.448 %;
+kl q4ref-q30-k2-union4 rc=0 136s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.511040 ± 0.136625;Mean PPL(Q)/PPL(base) : 1.192179 ± 0.015781;Mean PPL(Q)-PPL(base) : 0.727179 ± 0.061375;Mean KLD: 0.297356 ± 0.008244;Same top p: 83.897 ± 0.407 %;
+kl q4ref-q30-k4-renorm rc=0 176s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 4.186014 ± 0.118970;Mean PPL(Q)/PPL(base) : 1.106281 ± 0.012716;Mean PPL(Q)-PPL(base) : 0.402153 ± 0.047092;Mean KLD: 0.229334 ± 0.006679;Same top p: 84.939 ± 0.396 %;
+kl q4ref-q30-k2-renorm rc=0 156s: chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p;Mean PPL(Q) : 13.895273 ± 0.473582;Mean PPL(Q)/PPL(base) : 3.672247 ± 0.101176;Mean PPL(Q)-PPL(base) : 10.111412 ± 0.414809;Mean KLD: 1.600285 ± 0.022399;Same top p: 55.074 ± 0.551 %;
+CHAIN_Q30_EXTRA_DONE

@@ -1,0 +1,28 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+0.00.525.945 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.561.239 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+1.14.758.161 I cmn          init: llama threadpool init, n_threads = 6
+1.20.391.842 I 
+1.20.391.921 I system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+1.20.392.457 I perplexity: saving all logits to out/q30-ref.kld.tmp
+1.20.392.463 I perplexity: tokenizing the input ..
+1.20.414.293 I perplexity: tokenization took 21.825 ms
+1.20.414.313 I perplexity: calculating perplexity over 32 chunks, n_ctx=512, batch_size=2048, n_seq=4
+2.16.968.605 I perplexity: 56.46 seconds per pass - ETA 7.52 minutes
+[1]5.4843,[2]3.6205,[3]3.8806,[4]5.1896,[5]5.6415,[6]5.2298,[7]4.9607,[8]4.7958,[9]4.7377,[10]4.6413,[11]4.6007,[12]4.5097,[13]4.4503,[14]4.3859,[15]4.4641,[16]4.2418,[17]4.1767,[18]4.0837,[19]4.0730,[20]4.0461,[21]3.9619,[22]4.0708,[23]3.9954,[24]4.0206,[25]4.0168,[26]3.9286,[27]3.9234,[28]4.1678,[29]4.0373,[30]3.9561,[31]3.8498,9.35.179.694 I Final estimate: PPL = 3.8648 +/- 0.11524
+[32]3.8648,
+
