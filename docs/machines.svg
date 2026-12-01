@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 590" width="920" height="590" font-family="Helvetica,Arial,sans-serif">
+<rect width="920" height="590" fill="#ffffff"/>
+<text x="60.0" y="28.0" font-size="19" fill="#111" text-anchor="start" font-weight="bold">Decode speed for one user, per machine and model</text>
+<text x="60.0" y="48.0" font-size="12.5" fill="#555" text-anchor="start">Bars: tok/s on a log scale. Labels: KL to that machine's reference (0 = identical output).</text>
+<rect x="60" y="64" width="14" height="12" fill="#9a9a9a"/>
+<text x="80.0" y="75.0" font-size="12" fill="#333" text-anchor="start">stock / standard build</text>
+<rect x="253.84" y="64" width="14" height="12" fill="#7fa7dd"/>
+<text x="273.8" y="75.0" font-size="12" fill="#333" text-anchor="start">HeteroFlash, every expert computed</text>
+<rect x="528.32" y="64" width="14" height="12" fill="#0b3d91"/>
+<text x="548.3" y="75.0" font-size="12" fill="#333" text-anchor="start">HeteroFlash, fewer experts per token</text>
+<line x1="60.0" y1="104" x2="60.0" y2="508" stroke="#ececec"/>
+<text x="60.0" y="526.0" font-size="12" fill="#444" text-anchor="middle">1</text>
+<line x1="159.3" y1="104" x2="159.3" y2="508" stroke="#ececec"/>
+<text x="159.3" y="526.0" font-size="12" fill="#444" text-anchor="middle">2</text>
+<line x1="290.7" y1="104" x2="290.7" y2="508" stroke="#ececec"/>
+<text x="290.7" y="526.0" font-size="12" fill="#444" text-anchor="middle">5</text>
+<line x1="390.0" y1="104" x2="390.0" y2="508" stroke="#ececec"/>
+<text x="390.0" y="526.0" font-size="12" fill="#444" text-anchor="middle">10</text>
+<line x1="489.3" y1="104" x2="489.3" y2="508" stroke="#ececec"/>
+<text x="489.3" y="526.0" font-size="12" fill="#444" text-anchor="middle">20</text>
+<line x1="620.7" y1="104" x2="620.7" y2="508" stroke="#ececec"/>
+<text x="620.7" y="526.0" font-size="12" fill="#444" text-anchor="middle">50</text>
+<line x1="720.0" y1="104" x2="720.0" y2="508" stroke="#ececec"/>
+<text x="720.0" y="526.0" font-size="12" fill="#444" text-anchor="middle">100</text>
+<line x1="60" y1="508" x2="720" y2="508" stroke="#333"/>
+<line x1="60" y1="104" x2="60" y2="508" stroke="#333"/>
+<text x="66.0" y="120.0" font-size="13" fill="#111" text-anchor="start" font-weight="bold">GLM-5.3-Flash (320B) · 1 DGX Spark + workstation CPU</text>
+<g><title>Standard 2-bit build (IQ2_XXS experts), all on the Spark. 27.5 tok/s, KL 0.239.</title><rect x="60" y="128" width="475.0" height="16" fill="#9a9a9a"/></g>
+<text x="541.0" y="140.5" font-size="12" fill="#222" text-anchor="start">27.5 tok/s · KL 0.239</text>
+<g><title>HeteroFlash accurate: 8-bit attention, top-6 on time + picks 7-8 one layer late. 29.4 tok/s, KL 0.036.</title><rect x="60" y="149" width="484.6" height="16" fill="#7fa7dd"/></g>
+<text x="550.6" y="161.5" font-size="12" fill="#222" text-anchor="start">29.4 tok/s · KL 0.036</text>
+<g><title>HeteroFlash fast: top-3 on time + 2 late. 44.1 tok/s, KL 0.0996.</title><rect x="60" y="170" width="542.7" height="16" fill="#0b3d91"/></g>
+<text x="608.7" y="182.5" font-size="12" fill="#222" text-anchor="start">44.1 tok/s · KL 0.0996</text>
+<text x="66.0" y="221.0" font-size="13" fill="#111" text-anchor="start" font-weight="bold">DeepSeek-V4-Pro (1.6T) · 2 RTX PRO 6000 GPUs + 256 GB RAM + NVMe</text>
+<g><title>Stock llama.cpp, experts read from the memory-mapped file. 1.10 tok/s; the KL reference.</title><rect x="60" y="229" width="13.7" height="16" fill="#9a9a9a"/></g>
+<text x="79.7" y="241.5" font-size="12" fill="#222" text-anchor="start">1.10 tok/s · reference</text>
+<g><title>HeteroFlash tiering (GPU cache, pinned RAM tier, O_DIRECT NVMe reads), every expert computed. 5.1-5.3 tok/s (6.0 on a long answer), lossless.</title><rect x="60" y="250" width="233.5" height="16" fill="#7fa7dd"/></g>
+<text x="299.5" y="262.5" font-size="12" fill="#222" text-anchor="start">5.1-5.3 tok/s · KL 0</text>
+<g><title>Same tiering + top-3 only when a pick would be read from NVMe. 8.8 tok/s, KL 0.023.</title><rect x="60" y="271" width="311.7" height="16" fill="#0b3d91"/></g>
+<text x="377.7" y="283.5" font-size="12" fill="#222" text-anchor="start">8.8 tok/s · KL 0.023</text>
+<text x="66.0" y="322.0" font-size="13" fill="#111" text-anchor="start" font-weight="bold">Qwen3-30B-A3B · consumer gaming PC (8 GB GPU, ~12 GB free RAM)</text>
+<g><title>Stock llama.cpp, experts of 35 of 48 layers in RAM. 30.6 tok/s, KL 0.035 (the 4-bit build vs BF16).</title><rect x="60" y="330" width="490.3" height="16" fill="#9a9a9a"/></g>
+<text x="556.3" y="342.5" font-size="12" fill="#222" text-anchor="start">30.6 tok/s · KL 0.035</text>
+<g><title>Per-expert GPU cache, misses on the CPU, every expert computed. 36.7 tok/s, KL 0.035.</title><rect x="60" y="351" width="516.3" height="16" fill="#7fa7dd"/></g>
+<text x="582.3" y="363.5" font-size="12" fill="#222" text-anchor="start">36.7 tok/s · KL 0.035</text>
+<g><title>Per-expert GPU cache + top-4, not renormalised. 70.6 tok/s, KL 0.147.</title><rect x="60" y="372" width="610.1" height="16" fill="#0b3d91"/></g>
+<text x="676.1" y="384.5" font-size="12" fill="#222" text-anchor="start">70.6 tok/s · KL 0.147</text>
+<text x="66.0" y="423.0" font-size="13" fill="#111" text-anchor="start" font-weight="bold">gpt-oss-120b · consumer gaming PC (8 GB GPU, ~12 GB free RAM)</text>
+<g><title>Stock llama.cpp, experts streamed from the SSD. 1.78 tok/s; the KL reference.</title><rect x="60" y="431" width="82.6" height="16" fill="#9a9a9a"/></g>
+<text x="148.6" y="443.5" font-size="12" fill="#222" text-anchor="start">1.78 tok/s · reference</text>
+<text x="66.0" y="464.5" font-size="11.5" fill="#999" text-anchor="start">none: no setting with every expert computed is faster than stock</text>
+<g><title>Top-2 of 4 experts, not renormalised. 3.73 tok/s, KL 0.947 against its own stock output.</title><rect x="60" y="473" width="188.7" height="16" fill="#0b3d91"/></g>
+<text x="254.7" y="485.5" font-size="12" fill="#222" text-anchor="start">3.73 tok/s · KL 0.947*</text>
+<text x="390.0" y="546.0" font-size="13" fill="#222" text-anchor="middle">decode speed (tok/s, one user, log scale, higher is better)</text>
+<text x="60.0" y="566.0" font-size="11" fill="#666" text-anchor="start">KL references: GLM, a Q8 copy of the BF16 weights; DeepSeek, stock llama.cpp on the same file; Qwen, its BF16 weights.</text>
+<text x="60.0" y="581.0" font-size="11" fill="#666" text-anchor="start">*gpt-oss: KL against its own stock output, inflated on raw text; compare only within its group.</text>
+</svg>

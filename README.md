@@ -29,27 +29,42 @@ For comparison, the usual way to fit this model on one Spark (2-bit weights) run
 more drift (KL 0.239). The fast setting is 60% faster than that and drifts 2.4x less; the accurate setting is 7% faster
 and drifts 6.7x less. A middle setting reaches KL 0.073 (3.3x less drift) at 38.9 tokens/s.
 
-With two RTX PRO 6000 GPUs, 256 GB of RAM (246 GiB usable) and an NVMe drive, DeepSeek-V4-Pro (1.6T parameters) runs
-5-6 tok/s with every expert computed, or 8.8 tok/s at KL 0.023: in the range of the best published one-GPU results,
-which use lossy 3-4-bit requants and 768 GB to ~1 TB of RAM (about a quarter to a third of the RAM, but two GPUs instead
-of one; one of them reaches up to 19 tok/s with its own draft model). Full comparison: [technical report](paper/heteroflash.pdf), section 6.13.
+The same approach also runs DeepSeek-V4-Pro (1.6T parameters) on two RTX PRO 6000 GPUs with 256 GB of RAM and an NVMe
+drive, and two models on a consumer gaming PC; all results are in the table below. The DeepSeek-V4-Pro speeds are in the
+range of the best published one-GPU results, which use lossy 3-4-bit requants and 768 GB to ~1 TB of RAM (about a
+quarter to a third of the RAM, but two GPUs instead of one; one of them reaches up to 19 tok/s with its own draft
+model). Full comparison: [technical report](paper/heteroflash.pdf), section 6.13.
 
-![Speed vs quality: HeteroFlash frontier against the standard 2-bit build](docs/frontier.svg)
+![GLM-5.3-Flash on 1 DGX Spark + workstation CPU: speed vs quality, HeteroFlash frontier against the standard 2-bit build](docs/frontier.svg)
 
-Hover descriptions: open the chart directly ([frontier.svg](https://raw.githubusercontent.com/whitebadlabs/HeteroFlash/main/docs/frontier.svg)).
+*Chart: GLM-5.3-Flash on 1 DGX Spark + workstation CPU only.* Hover descriptions: open the chart directly ([frontier.svg](https://raw.githubusercontent.com/whitebadlabs/HeteroFlash/main/docs/frontier.svg)).
 
-| | decode speed, 1 user | KL to the full model (lower is better) |
-|---|---|---|
-| **HeteroFlash fast (top-3 + 2 late)** | **44.1 tok/s** | **0.0996** |
-| HeteroFlash (top-4 + 2 late) | 38.9 tok/s | 0.073 |
-| HeteroFlash (top-4) | 40.3 tok/s | 0.085 |
-| HeteroFlash (top-5) | 36.2 tok/s | 0.065 |
-| HeteroFlash (top-6) | 34.3 tok/s | 0.057 |
-| **HeteroFlash accurate (8-bit attention, top-6 + 2 late)** | **29.4 tok/s** | **0.036** |
-| Standard 2-bit build, all on the Spark | 27.5 tok/s | 0.239 |
-| Two-GPU workstation server, 3.5-bit EXL3 (reference) | 151 tok/s | 0.042 |
+| machine | model | setting | decode speed, 1 user | KL (lower is better) |
+|---|---|---|---|---|
+| 1 DGX Spark + workstation CPU | GLM-5.3-Flash (320B) | **HeteroFlash fast (top-3 + 2 late)** | **44.1 tok/s** | **0.0996** |
+| | | HeteroFlash (top-4 + 2 late) | 38.9 tok/s | 0.073 |
+| | | HeteroFlash (top-4) | 40.3 tok/s | 0.085 |
+| | | HeteroFlash (top-5) | 36.2 tok/s | 0.065 |
+| | | HeteroFlash (top-6) | 34.3 tok/s | 0.057 |
+| | | **HeteroFlash accurate (8-bit attention, top-6 + 2 late)** | **29.4 tok/s** | **0.036** |
+| 2 RTX PRO 6000 GPUs + 256 GB RAM + NVMe | DeepSeek-V4-Pro (1.6T) | stock llama.cpp | 1.10 tok/s | 0 (reference) |
+| | | HeteroFlash tiering, every expert computed | 5.1-5.3 tok/s (6.0 on a long answer) | 0 |
+| | | **+ top-3 only on SSD misses** | **8.8 tok/s** | **0.023** |
+| Consumer gaming PC (8 GB GPU, ~12 GB free RAM) | Qwen3-30B-A3B | stock llama.cpp | 30.6 tok/s | 0.035 |
+| | | per-expert GPU cache, every expert computed | 36.7 tok/s | 0.035 |
+| | | **+ top-4, not renormalised** | **70.6 tok/s** | **0.147** |
+| | gpt-oss-120b | stock llama.cpp | 1.78 tok/s | 0 (reference) |
+| | | **top-2, not renormalised** | **3.73 tok/s** | **0.947** |
+| 1 DGX Spark | GLM-5.3-Flash | Standard 2-bit build (reference) | 27.5 tok/s | 0.239 |
+| Two-GPU workstation server | GLM-5.3-Flash | 3.5-bit EXL3 (reference) | 151 tok/s | 0.042 |
 
-top-k = experts kept per token out of 8; + 2 late = the next two experts are computed by the workstation and added one
+![Decode speed per machine and model: stock or standard build vs HeteroFlash with every expert computed vs HeteroFlash with fewer experts](docs/machines.svg)
+
+KL is measured against: GLM, a Q8 copy of the official BF16 weights; DeepSeek, stock llama.cpp with all six picks on the
+same file and memory layout (not full-precision weights); Qwen, its BF16 weights (the 4-bit build alone costs 0.035);
+gpt-oss, its own unmodified output, which inflates KL on raw text, so compare its rows only with each other.
+
+top-k = experts kept per token (out of 8 on GLM and Qwen, 6 on DeepSeek, 4 on gpt-oss); + 2 late = the next two experts are computed by the workstation and added one
 layer later, sent over a second network connection of their own; top-6/top-5 were measured before the GPU kernel work,
 so they would be somewhat faster today. The accurate setting keeps attention, shared experts and dense layers in 8 bits
 (FP8) instead of 4, which costs about 16.5 ms per step.
@@ -147,12 +162,6 @@ the workstation (69 ms per step), then a separate network lane for those late pi
 | 8-bit attention, top-7 + mean stand-in | 28.9 | 0.031 | 94.6% | not run | knowledge QA 0.044 |
 | standard 2-bit build (all on the Spark) | 27-28 | 0.239 | 84.9% | – | – |
 | two-GPU server, EXL3 3.5-bit | 151 | 0.042 | 94.0% | – | knowledge QA 0.065 |
-| *Consumer PC:* Qwen3-30B-A3B, stock llama.cpp | 30.6 | 0.035 | 94.8% | – | – |
-| *Consumer PC:* Qwen3-30B-A3B, per-expert GPU cache + top-4, not renormalised | 70.6 | 0.147 | 89.0% | – | – |
-| *Consumer PC:* gpt-oss-120b, stock llama.cpp | 1.78 | 0 (reference) | 100% | – | – |
-| *Consumer PC:* gpt-oss-120b, top-2, not renormalised | 3.73 | 0.947 | 45.2% | – | – |
-| *Workstation, 2 GPUs + RAM + NVMe:* DeepSeek-V4-Pro, tiering, lossless | 5.1-5.3 (6.0 on a long answer) | 0 | 100% | – | – |
-| *Workstation, 2 GPUs + RAM + NVMe:* DeepSeek-V4-Pro, + top-3 only on SSD misses | 8.8 | 0.023 | 96.5% | – | – |
 
 - Speed: median of interleaved rounds on the same server boot; single user, batch 1, speculative decoding.
 - Quality: 42K tokens across 7 domains, KL against a Q8 copy of the official BF16 weights. The all-experts baseline
@@ -166,11 +175,10 @@ the workstation (69 ms per step), then a separate network lane for those late pi
 - Boot-by-boot numbers and per-step timings are in the [technical report](paper/heteroflash.pdf) (sections 5-6).
 - Consumer PC rows: a consumer gaming PC (8 GB GPU, ~12 GB free RAM, NVMe SSD), stock llama.cpp plus a small switchable
   patch (top-K without renormalising, union-aware routing, mean stand-in); 8,192 tokens of the same evaluation text.
-  Qwen KL is against its BF16 weights (the 4-bit build alone costs 0.035); gpt-oss KL is against its own unmodified
-  output and is inflated on raw text, so compare its rows only with each other. Result files are not yet in this repository.
+  Result files are not yet in this repository.
 - DeepSeek-V4-Pro rows: two RTX PRO 6000 Max-Q GPUs, 256 GB of RAM (246 GiB usable), NVMe RAID 0; llama.cpp with
-  switchable patches; official weights with the FP4 experts bit-exact (FP8 non-expert weights as Q8_0). KL is against
-  stock llama.cpp with all six picks on the same file and memory layout, not against full-precision weights. Stock llama.cpp: 1.10 tok/s. Details: technical report, section 6.13.
+  switchable patches; official weights with the FP4 experts bit-exact (FP8 non-expert weights as Q8_0). Top-1 agreement
+  for these and the consumer-PC rows: technical report (DeepSeek-V4-Pro details in section 6.13).
 
 ## What worked and what didn't
 
