@@ -1,2 +1,13 @@
 HeteroFlash
 Copyright 2026 Whitebad Labs
+
+This product includes software developed by third parties:
+
+- exllamav3 (https://github.com/turboderp-org/exllamav3), MIT License, Copyright (c) 2025 Turboderp.
+  bench/dualrt/hook_exl3/exl3v3/ is an unchanged copy of files from commit c5d9c65 (license in that directory);
+  bench/dualrt/hook_exl3/hf_exl3.cu and hf_exl3_kernel.cuh are adapted from it.
+- llama.cpp / ggml (https://github.com/ggml-org/llama.cpp), MIT License, Copyright (c) 2023-2026 The ggml authors.
+  bench/dualrt/hook_iq2t/iq2_grid.h holds the IQ2_XXS grid table from ggml-common.h; llamacpp_patches/ are patches
+  against llama.cpp; runtime/expert_server_gguf*.c link against the ggml CPU backend.
+- vLLM (https://github.com/vllm-project/vllm), Apache License 2.0. The bench/dualrt hooks patch vLLM at run time;
+  studies/expert-correlation/vendor/ holds vLLM source excerpts.
