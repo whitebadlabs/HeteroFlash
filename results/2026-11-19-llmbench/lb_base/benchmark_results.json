@@ -3457,7 +3457,7 @@
     },
     "metadata": {
       "tool_version": "2.7.1.dev14+g570951a77",
-      "hostname": "spark-5e3c",
+      "hostname": "gpu-node",
       "platform_info": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
       "python_version": "3.12.3",
       "model": "GLM-5.3-Flash",

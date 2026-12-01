@@ -1,6 +1,6 @@
 #!/bin/bash
 # ONE-TIME on the workstation: second 10G port = direct link to the Spark: WS_LINK_IP/24, no gateway, no DNS, MTU 9000.
-#   ssh -t maxq sudo bash /srv/tools/heteroflash/ops/maxq-direct-link.sh
+#   ssh -t workstation sudo bash /data/tools/heteroflash/ops/ws-direct-link.sh
 # Undo: sudo rm /etc/netplan/60-heteroflash-direct.yaml && sudo netplan apply
 set -eu
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }

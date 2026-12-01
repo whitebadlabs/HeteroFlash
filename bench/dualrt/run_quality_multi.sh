@@ -7,8 +7,8 @@
 # env: HF_SPLIT_* as run_quality.sh (HF_SPLIT_DROP=1 needed for drop points), GPU_UTIL
 set -u
 TAG=$1; shift
-H=/srv/vllm-research/work/HeteroFlash; OUT=$H/results/2026-11-17-dualrt; FO=${FO:-$H/results/2026-11-17-frontier}; IMG=local/hf-spark-native:1
-CAP=/srv/vllm-research/work/cache/dualrt/cap_$TAG; REF=/srv/vllm-research/models/gguf/kld/base_q8_0_bal.kld
+H=/data/heteroflash/repo; OUT=$H/results/2026-11-17-dualrt; FO=${FO:-$H/results/2026-11-17-frontier}; IMG=local/hf-spark-native:1
+CAP=/data/heteroflash/cache/dualrt/cap_$TAG; REF=/data/heteroflash/models/gguf/kld/base_q8_0_bal.kld
 mkdir -p $FO; rm -rf $CAP; mkdir -p $CAP; chmod 777 $CAP
 export HF_SPLIT=1 HF_SPLIT_CAPTURE=/cap HF_SPLIT_STATS=/out/${TAG}_stats.json MNBT=${MNBT:-16}
 echo stop > $CAP/capture.cur

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Bet 4 step 1: beta sweep of causal window-sticky routing on the GPU-only FP8 build (diagnostic; relative to its own beta=0).
 # Waits for the cycle-anatomy container to exit. Spark only.
-H=/srv/vllm-research/work/HeteroFlash; M=/srv/vllm-research/models/mixed/full_iq2xxs_fp8
+H=/data/heteroflash/repo; M=/data/heteroflash/models/mixed/full_iq2xxs_fp8
 OUT=$H/results/2026-11-16-cycle/sticky; mkdir -p $OUT
 while docker ps -q --filter name=hf-r16 | grep -q .; do sleep 30; done
 for B in ${BETAS:-0 0.05 0.02 0.1}; do

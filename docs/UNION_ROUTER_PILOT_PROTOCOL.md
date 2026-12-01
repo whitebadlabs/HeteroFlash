@@ -16,7 +16,7 @@ Can a router-only fine-tune make consecutive tokens reuse experts, cutting verif
 1. **Trainable parameters.** Only the 42 router matrices (288 x 4096) and their correction biases, about 50M parameters. Experts, attention and all other weights stay frozen at the original BF16 values.
 2. **Causal objective.** Token i's routing may depend only on tokens ≤ i, so the model stays a well-defined causal model and speculative verification stays exact.
    - Student routing: sigmoid scores plus correction bias, with a learned stickiness term. The training-free form uses β x (count of the expert among the previous W = 3 tokens' picks). This pilot learns the router weights with β fixed at the gate's best value.
-3. **Loss per layer** (layer-local, on captured MoE-layer inputs from the control on the Max-Q rig):
+3. **Loss per layer** (layer-local, on captured MoE-layer inputs from the control on the workstation rig):
 
    `|| MoE(x; student routing) - MoE(x; original routing) ||^2 / ||MoE(x; original)||^2  +  λ · softU4`
 

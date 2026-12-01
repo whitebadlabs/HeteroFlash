@@ -2,8 +2,8 @@
 # 2026-11-19 ~03:45 PT: replaces run_master_chain.sh from its step 3 (launched by the lane session when step 3 starts).
 # Order: (A) NVFP4 shared+dense checkpoint speed (d5) -> (B) subset quality of it (dq11) -> (C) mean-output test (fixed hook_mean)
 # -> (D) per-layer map remainder (layers 5..43) -> (E) Local Inference Lab bench.
-H=/srv/vllm-research/work/HeteroFlash; cd $H; C=/srv/vllm-research/work/cache/r18; FO=$H/results/2026-11-18-deferral
-OUT=$H/results/2026-11-17-dualrt; SD=/srv/vllm-research/models/mixed/full_iq2xxs_nvfp4attn_sd
+H=/data/heteroflash/repo; cd $H; C=/data/heteroflash/cache/r18; FO=$H/results/2026-11-18-deferral
+OUT=$H/results/2026-11-17-dualrt; SD=/data/heteroflash/models/mixed/full_iq2xxs_nvfp4attn_sd
 free() { while docker ps --format "{{.Names}}" | grep -q .; do sleep 20; done; }
 free; echo "$(date -u +%H:%M:%SZ) A: d5 speed (nvfp4attn_sd)"
 L=$C/d5.log

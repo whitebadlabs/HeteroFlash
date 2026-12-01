@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """G5 go/no-go analysis: existing MTP drafter vs draft length (no constant-cycle assumption).
 
-Inputs: /srv/cache/heteroflash/g5/<variant>/decode_{prose,mixed}.jsonl from ops/g5_bench.sh
+Inputs: /data/ws/g5/<variant>/decode_{prose,mixed}.jsonl from ops/g5_bench.sh
   serveN : owner's serving config (CUDA graphs) with N draft tokens  -> measured cycle cost vs N on the Control hardware
   mtpN   : eager + hook, target treatment (top-6, original-top-8 normalisation, FP8 fixed weights) -> acceptance vs N
 Spark projection: verify-step time for a window of N+1 tokens from decode_sim (real routing + measured costs) plus
@@ -27,15 +27,15 @@ def summary(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--g5", default="/srv/cache/heteroflash/g5")
-    ap.add_argument("--sim", default="/srv/cache/heteroflash/analysis/sim_g5.json",
+    ap.add_argument("--g5", default="/data/ws/g5")
+    ap.add_argument("--sim", default="/data/ws/analysis/sim_g5.json",
                     help="decode_sim output with windows 2,4,6,8 for the target config")
     ap.add_argument("--draft-gb", type=float, default=0.45, help="Spark bytes read per MTP draft pass (GB)")
     ap.add_argument("--spark-gbps", type=float, default=222.0)
     ap.add_argument("--hot-frac", type=float, default=0.5)
     ap.add_argument("--fixed-gb", type=float, default=8.3)
     ap.add_argument("--rtt-ms", type=float, default=0.05)
-    ap.add_argument("--out", default="/srv/cache/heteroflash/analysis/g5_go_nogo.json")
+    ap.add_argument("--out", default="/data/ws/analysis/g5_go_nogo.json")
     a = ap.parse_args()
     res = {"control_serving": {}, "target_acceptance": {}, "spark_projection": {}}
     xs, ys = [], []

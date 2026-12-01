@@ -1,4 +1,4 @@
-# Precision allocation for GLM-5.3-Flash experts on one GB10 + MaxQ CPU
+# Precision allocation for GLM-5.3-Flash experts on one GB10 + workstation CPU
 
 Research date 2026-11-08. Tags: **[M]** measured (by us or by a cited source on the named model), **[I]** inferred by arithmetic from cited numbers, **[S]** speculative. Shapes come from `local_profiling.md`: 12,096 routed experts x 25.17M params = 304.5B routed params, which is 38.1 GB per bpw. 100 GB holds a uniform 2.63 bpw. Each token routes to 336 experts (8 x 42 layers) = 8.46B params.
 
@@ -97,7 +97,7 @@ Research date 2026-11-08. Tags: **[M]** measured (by us or by a cited source on 
   - FlashInfer/CUTLASS NVFP4 grouped GEMM fails all 80 TMA tactics (CUTLASS #3096), and TRT-LLM has an SM121 FP4 smem overflow (#11368).
   - The Marlin figure is not a bandwidth measure [I]. Qwen3.5-397B-A17B at ~4.5 bpw is ~9.6 GB/token; split over TP4 that is ~2.4 GB per GPU, and x 50.5 tok/s ≈ 120 GB/s per GPU, about 7% of 1.79 TB/s. That path is latency- and communication-bound at batch 1, so it says nothing about single-GPU Marlin efficiency. No Machete number on SM120/121 was found.
   - b12x ([repo](https://github.com/yatesdr/b12x)) lists NVFP4, W4A8, W4A16, MXFP8, and block-FP8 MoE paths, but publishes no GB/s numbers.
-- **CPU (MaxQ, local)** [M]: int8 expert GEMV reaches 206-217 GB/s, while naive int4 reaches 118-128 GB/s because it is unpack-bound.
+- **CPU (workstation, local)** [M]: int8 expert GEMV reaches 206-217 GB/s, while naive int4 reaches 118-128 GB/s because it is unpack-bound.
 - **Gap:** IQ2/IQ3 MMVQ efficiency on sm_121 is unmeasured; no source found.
 
 ## 5. Implications: allocation scenarios

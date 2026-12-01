@@ -4,9 +4,9 @@
 #   d4 speed (spec, KV pinned, warm-up + 3 interleaved rounds) -> d4_speed.jsonl
 #   dq7 full quality (41 chunks, agree MNBT=4): k7, k5_late, k4_late -> dq7.log
 # (rev 17:5x PT after dq5: weak picks added late keep quality on the subset: k5_late 0.036, k4_late 0.054)
-H=/srv/vllm-research/work/HeteroFlash; cd $H; FO=$H/results/2026-11-18-deferral; OUT=$H/results/2026-11-17-dualrt
-C=/srv/vllm-research/work/cache/r18; L=$C/d4.log
-export M=/srv/vllm-research/models/mixed/full_iq2xxs_nvfp4attn KDA_HC=0 HF_HOOK_DIR=hook_union
+H=/data/heteroflash/repo; cd $H; FO=$H/results/2026-11-18-deferral; OUT=$H/results/2026-11-17-dualrt
+C=/data/heteroflash/cache/r18; L=$C/d4.log
+export M=/data/heteroflash/models/mixed/full_iq2xxs_nvfp4attn KDA_HC=0 HF_HOOK_DIR=hook_union
 until grep -q DQ6_DONE $C/dq56c.log; do sleep 30; done
 while docker ps --format "{{.Names}}" | grep -q .; do sleep 30; done
 echo "$(date -u +%H:%M:%SZ) boot d4 ($M)"

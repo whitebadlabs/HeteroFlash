@@ -1,6 +1,6 @@
 # AGENTS.md: rules for any coding agent working on HeteroFlash
 
-Read in order before changing anything: this file, `docs/CONVERSATION_CONTEXT.md`, `CURRENT_STATUS.md`, `ROADMAP.md`, `docs/SYSTEM_DESIGN.md`, `docs/EXPERIMENT_PROTOCOL.md`.
+Read in order before changing anything: this file, `CURRENT_STATUS.md`, `ROADMAP.md`, `docs/SYSTEM_DESIGN.md`, `docs/EXPERIMENT_PROTOCOL.md`.
 
 ## Non-negotiable constraints
 - Deployed inference = ONE DGX Spark (GB10 GPU + its Arm CPU, one shared 128 GB pool) + CPU/RAM (~230 GB) of the separate workstation. The workstation's two RTX PRO 6000 Max-Q GPUs never take part in deployed inference.

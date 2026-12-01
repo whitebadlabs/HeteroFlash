@@ -2,7 +2,7 @@ EEE-start
 EEE settings for enP7s7:
 	EEE status: enabled - active
 	Tx LPI: 115 (us)
-lok@maxq: Permission denied (publickey,password).
+user@workstation: Permission denied (publickey,password).
 19:09:21Z round 1 point base
 {"gates": "1 1 0", "ab": "0.7 -1", "drop": "8 0 0", "alt": "none", "mailbox_decode": {"req": 59766, "per_req": [14.9, 904.1, 1336.5]}, "dense_req": {"req": 54020, "per_req": [336.9, 870.8]}, "alt_requests": 0, "assign": {"windows": 59640, "U": 23.24, "gpu": 12.14, "resident_in_union": 12.47}}
 {"run": "f1_base_r1", "essay_completions": {"tok_s": 20.82, "per_rep_tok_s": [20.82], "committed_per_step": 2.667, "ms_per_cycle": 128.1, "requests": 1}, "chat4": {"tok_s": 19.49, "per_rep_tok_s": [19.49], "committed_per_step": 2.632, "ms_per_cycle": 135.0, "requests": 4}, "hermes": {"tok_s": 18.35, "per_rep_tok_s": [18.35], "committed_per_step": 3.086, "ms_per_cycle": 168.2, "requests": 10}}
@@ -44,4 +44,4 @@ EEE-end
 EEE settings for enP7s7:
 	EEE status: enabled - active
 	Tx LPI: 115 (us)
-lok@maxq: Permission denied (publickey,password).
+user@workstation: Permission denied (publickey,password).

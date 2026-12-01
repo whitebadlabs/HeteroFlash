@@ -5,8 +5,8 @@ from tokenizers import Tokenizer
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from transformers.models.qwen3_moe import modeling_qwen3_moe as M
 
-W = "/srv/cache/heteroflash/union-qwen"
-MP = "/srv/models/Qwen3-30B-A3B"
+W = "/data/ws/union-qwen"
+MP = "/data/models/Qwen3-30B-A3B"
 CTX = 2048; WIN = 4
 CH_PER_DOM = int(os.environ.get("CH_PER_DOM", "2"))
 KS = [int(k) for k in os.environ.get("KS", "6,5,4,3").split(",")]

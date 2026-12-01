@@ -2,7 +2,7 @@
 
 Status: proposal only. No Max-Q GPU is used until the project lead approves this document.
 
-## Where we are (measured, 1 Spark + MaxQ CPU, batch 1, MTP-3)
+## Where we are (measured, 1 Spark + workstation CPU, batch 1, MTP-3)
 - 2026-11-18 morning: k7 FP8, 26.4 tok/s, full-eval KLD 0.038.
 - 2026-11-18 night: NVFP4 attention (our own RTN build), k7 A 0.5, 29.6 tok/s, KLD 0.052.
   k6 32.2 and k5 33.4 tok/s are queued for full-eval quality.

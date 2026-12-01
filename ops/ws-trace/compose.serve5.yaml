@@ -15,9 +15,9 @@ services:
     ulimits:
       memlock: -1
     volumes:
-      - "/srv/models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:/workspace/local_models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:ro"
-      - "/srv/cache/vllm-glm53f-exl3:/cache:rw"
-      - "/srv/cache/vllm-glm53f-exl3/tmp:/container-tmp:rw"
+      - "/data/models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:/workspace/local_models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:ro"
+      - "/data/ws/vllm-cache-exl3:/cache:rw"
+      - "/data/ws/vllm-cache-exl3/tmp:/container-tmp:rw"
       - "./chat_template.multimodal.jinja:/opt/glm53f/chat_template.multimodal.jinja:ro"
     environment:
       - "TMPDIR=/container-tmp"

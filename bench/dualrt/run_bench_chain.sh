@@ -2,8 +2,8 @@
 # 2026-11-19 Local Inference Lab llm-inference-bench (the project lead 23:00 PT) against the HeteroFlash spec server, single stream:
 # decode matrix concurrency 1 x contexts 0/16K/32K + tool-eval, for (a) best config: NVFP4 attention, k7, A 0.5 and
 # (b) baseline: FP8, k8, A 0.7. After DQ10_DONE (mean chain). Bench runs in a throwaway container (pip deps there).
-H=/srv/vllm-research/work/HeteroFlash; cd $H; C=/srv/vllm-research/work/cache/r18; OUT=$H/results/2026-11-17-dualrt
-B=/srv/vllm-research/work/cache/llmbench/src; R=$H/results/2026-11-19-llmbench; mkdir -p $R; IMG=local/hf-spark-native:1
+H=/data/heteroflash/repo; cd $H; C=/data/heteroflash/cache/r18; OUT=$H/results/2026-11-17-dualrt
+B=/data/heteroflash/cache/llmbench/src; R=$H/results/2026-11-19-llmbench; mkdir -p $R; IMG=local/hf-spark-native:1
 until grep -q "DQ10_DONE\|MEAN_FAILED" $C/meanc.log 2>/dev/null; do sleep 60; done
 hi() { curl -s -m 300 http://127.0.0.1:8095/v1/completions -H 'Content-Type: application/json' -d '{"model":"GLM-5.3-Flash","prompt":"Hello","max_tokens":4}' >/dev/null; }
 run_cfg() {  # tag ckpt hookdir kda_hc drop ab
@@ -26,6 +26,6 @@ run_cfg() {  # tag ckpt hookdir kda_hc drop ab
   echo "$(date -u +%H:%M:%SZ) $tag tool-eval exit $?"
   touch $OUT/$tag.stop; until grep -q "DONE $tag" $C/$tag.log; do sleep 10; done
 }
-run_cfg lb_best /srv/vllm-research/models/mixed/full_iq2xxs_nvfp4attn hook_union 0 "7 0 0 0" "0.5 -1"
-run_cfg lb_base /srv/vllm-research/models/mixed/full_iq2xxs_fp8 hook 32 "8 0 0" "0.7 -1"
+run_cfg lb_best /data/heteroflash/models/mixed/full_iq2xxs_nvfp4attn hook_union 0 "7 0 0 0" "0.5 -1"
+run_cfg lb_base /data/heteroflash/models/mixed/full_iq2xxs_fp8 hook 32 "8 0 0" "0.7 -1"
 echo "$(date -u +%H:%M:%SZ) BENCH_DONE"

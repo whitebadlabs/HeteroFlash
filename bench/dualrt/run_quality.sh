@@ -4,8 +4,8 @@
 # with src/control_kld.py compare (same tokens / KLD definition as every earlier quality number).
 #   run_quality.sh TAG    env: HF_SPLIT_* (HF_SPLIT=1 always; MODE=0 = unsplit config B on this mailbox)
 set -u
-TAG=$1; H=/srv/vllm-research/work/HeteroFlash; OUT=$H/results/2026-11-17-dualrt; IMG=local/hf-spark-native:1
-CAP=/srv/vllm-research/work/cache/dualrt/cap_$TAG; REF=/srv/vllm-research/models/gguf/kld/base_q8_0_bal.kld
+TAG=$1; H=/data/heteroflash/repo; OUT=$H/results/2026-11-17-dualrt; IMG=local/hf-spark-native:1
+CAP=/data/heteroflash/cache/dualrt/cap_$TAG; REF=/data/heteroflash/models/gguf/kld/base_q8_0_bal.kld
 rm -rf $CAP; mkdir -p $CAP; chmod 777 $CAP
 export HF_SPLIT=1 HF_SPLIT_CAPTURE=/cap HF_SPLIT_STATS=/out/${TAG}_stats.json MNBT=16
 EXTRA_DOCKER="-v $CAP:/cap" bash $H/bench/dualrt/serve.sh $TAG agree || { docker rm -f hf-drt >/dev/null 2>&1; exit 1; }

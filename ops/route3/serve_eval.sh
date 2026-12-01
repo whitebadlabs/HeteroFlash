@@ -8,10 +8,10 @@
 # Runs ON the Spark. Stops Qwen (qfn) for the run and restarts it.
 set -u
 M=$1; TAG=$2; MODE=${3:-both}
-H=/srv/vllm-research/work/HeteroFlash; IMG=${IMG:-local/hf-spark-native:1}
+H=/data/heteroflash/repo; IMG=${IMG:-local/hf-spark-native:1}
 OUT=${HF_OUT:-$H/results/2026-11-08-route3}; mkdir -p $OUT
-TR=/srv/vllm-research/work/cache/route3_traces/$TAG
-REF=/srv/vllm-research/models/gguf/kld/base_q8_0_bal.kld
+TR=/data/heteroflash/cache/route3_traces/$TAG
+REF=/data/heteroflash/models/gguf/kld/base_q8_0_bal.kld
 t() { date -u +%H:%M:%SZ; }
 FLAGS="--block-size 256 --kv-cache-dtype fp8 --mamba-ssm-cache-dtype ${MAMBA_DTYPE:-bfloat16} --attention-backend B12X --linear-backend b12x --moe-backend b12x"
 start() {   # start <extra docker args> -- <extra vllm args>
@@ -19,7 +19,7 @@ start() {   # start <extra docker args> -- <extra vllm args>
   local dargs=() vargs=() sep=0
   for x in "$@"; do if [ "$x" = "--" ]; then sep=1; elif [ $sep = 0 ]; then dargs+=("$x"); else vargs+=("$x"); fi; done
   docker run -d --name hf-r3 --gpus all --ipc=host -p 127.0.0.1:8095:8095 -v $M:/m:ro \
-    -v /srv/vllm-research/work/cache/b12x:/cache/b12x -e B12X_COMPILE_CACHE_DIR=/cache/b12x \
+    -v /data/heteroflash/cache/b12x:/cache/b12x -e B12X_COMPILE_CACHE_DIR=/cache/b12x \
     -e VLLM_KV_CACHE_LAYOUT=${KV_LAYOUT:-BLHNC} -e B12X_LUT_E4M3_SMEM=0 -e HF_HUB_OFFLINE=1 -e VLLM_ENGINE_READY_TIMEOUT_S=3600 ${V2RUNNER:+-e VLLM_USE_V2_MODEL_RUNNER=$V2RUNNER} "${dargs[@]}" \
     --entrypoint vllm $IMG serve /m --port 8095 --host 0.0.0.0 --served-model-name GLM-5.3-Flash \
     --quantization modelopt_mixed --dtype bfloat16 --max-num-seqs 1 --gpu-memory-utilization ${GPU_UTIL:-0.90} \
@@ -51,14 +51,14 @@ if [ $MODE != quality ]; then
     SARGS=(-e PYTHONPATH=/rhook -v $H/ops/route3/remote_hook:/rhook:ro -e HF_REMOTE_EXPERTS=/rplan.json
            -v $REMOTE_PLAN:/rplan.json:ro -e HF_REMOTE_ADDR=$REMOTE_ADDR)
     if [ -n "${MB:-}" ]; then           # mailbox handoff: graph-capturable, CUDA graphs stay on
-      mkdir -p /srv/vllm-research/work/cache/hf_ext
-      SARGS+=(-e HF_REMOTE_MODE=mailbox -e TORCH_EXTENSIONS_DIR=/ext -v /srv/vllm-research/work/cache/hf_ext:/ext -e HF_REMOTE_EXPERT_MAP=${EMAP:-0} -e HF_REMOTE_MAX_T=${MAX_T:-0})
+      mkdir -p /data/heteroflash/cache/hf_ext
+      SARGS+=(-e HF_REMOTE_MODE=mailbox -e TORCH_EXTENSIONS_DIR=/ext -v /data/heteroflash/cache/hf_ext:/ext -e HF_REMOTE_EXPERT_MAP=${EMAP:-0} -e HF_REMOTE_MAX_T=${MAX_T:-0})
     else
       SV=(--enforce-eager)              # python socket path needs eager mode
     fi
   fi
   if [ $MODE = serve ]; then   # interactive: control chat template, GLM reasoning + tool-call parsers
-    SARGS+=(-v /srv/vllm-research/work/cache/control_chat_template.jinja:/tmpl.jinja:ro)
+    SARGS+=(-v /data/heteroflash/cache/control_chat_template.jinja:/tmpl.jinja:ro)
     CHAT=(--reasoning-parser glm45 --tool-call-parser glm47 --enable-auto-tool-choice --chat-template /tmpl.jinja --default-chat-template-kwargs.reasoning_effort=high)
   fi
   if start "${SARGS[@]}" -- --max-model-len 65536 --max-num-batched-tokens 8192 "${SPEC[@]}" "${SV[@]}" "${CHAT[@]}" ${SPEED_EXTRA:-}; then
@@ -100,7 +100,7 @@ if [ $MODE != speed ] && [ $MODE != mtp ]; then
     RARGS=(-e PYTHONPATH=/rhook -e HF_CHAIN_HOOK=/hook/sitecustomize.py -v $H/ops/route3/remote_hook:/rhook:ro
            -e HF_REMOTE_EXPERTS=/rplan.json -v $REMOTE_PLAN:/rplan.json:ro -e HF_REMOTE_ADDR=$REMOTE_ADDR
            -e HF_REMOTE_STATS=/tr/remote_stats.jsonl -e HF_FQ_NO_RESTORE=1)
-    [ -n "${MB:-}" ] && RARGS+=(-e HF_REMOTE_MODE=mailbox -e TORCH_EXTENSIONS_DIR=/ext -v /srv/vllm-research/work/cache/hf_ext:/ext -e HF_REMOTE_EXPERT_MAP=${EMAP:-0} -e HF_REMOTE_MAX_T=${MAX_T:-0} -e HF_REMOTE_SPLIT_POS=${SPLIT_POS:-0})
+    [ -n "${MB:-}" ] && RARGS+=(-e HF_REMOTE_MODE=mailbox -e TORCH_EXTENSIONS_DIR=/ext -v /data/heteroflash/cache/hf_ext:/ext -e HF_REMOTE_EXPERT_MAP=${EMAP:-0} -e HF_REMOTE_MAX_T=${MAX_T:-0} -e HF_REMOTE_SPLIT_POS=${SPLIT_POS:-0})
     rm -f $TR/remote_stats.jsonl
   fi
   if [ -n "${STICKY_BETA:-}" ]; then   # Bet 4 step 1 (2026-11-16): causal window-sticky routing, chained before the logits hook

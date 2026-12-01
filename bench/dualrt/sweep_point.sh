@@ -3,7 +3,7 @@
 #   sweep_point.sh TAG NAME "LMH KDA" "A B" [ONLY] [REPS]
 set -u
 TAG=$1; NAME=$2; G=$3; AB=$4; ONLY=${5:-essay,chat}; REPS=${6:-1}
-H=/srv/vllm-research/work/HeteroFlash; OUT=$H/results/2026-11-17-dualrt
+H=/data/heteroflash/repo; OUT=$H/results/2026-11-17-dualrt
 echo "$G" > $OUT/drt_gates.req; echo "$AB" > $OUT/drt_ab.req
 for i in $(seq 30); do curl -s -m 60 http://127.0.0.1:8095/v1/completions -H 'Content-Type: application/json' -d '{"model":"GLM-5.3-Flash","prompt":"Hi","max_tokens":2}' >/dev/null; [ -e $OUT/drt_gates.req ] || [ -e $OUT/drt_ab.req ] || break; done
 touch $OUT/${TAG}_stats.json.req; sleep 3; cp $OUT/${TAG}_stats.json $OUT/${TAG}_${NAME}_stats0.json

@@ -2,7 +2,7 @@
 # 2026-11-18 union-aware drop quality screen (hook_union): after DQ5_DONE, 7-chunk subset, agree MNBT=4 (window = verify T=4),
 # KEEPCAP=k7. kNu = core picks top-N; tail picks kept when their expert is already in the window union of core picks
 # (experts read = plain top-N union, so speed ~ kN). Plain kN in the same boot for paired comparison.
-H=/srv/vllm-research/work/HeteroFlash; cd $H; FO=$H/results/2026-11-18-deferral; C=/srv/vllm-research/work/cache/r18
+H=/data/heteroflash/repo; cd $H; FO=$H/results/2026-11-18-deferral; C=/data/heteroflash/cache/r18
 until grep -q DQ5_DONE $C/dq5c.log; do grep -q "abort" $C/dq5c.log && { echo "dq5 failed; abort"; exit 1; }; sleep 30; done
 sleep 30; docker ps --format "{{.Names}}" | grep -q "^hf-drt$" && { echo "hf-drt still up; abort"; exit 1; }
 echo "$(date -u +%H:%M:%SZ) dq6 start"

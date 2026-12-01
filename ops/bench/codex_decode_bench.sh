@@ -1,5 +1,5 @@
 #!/bin/bash
-# Restricted Spark entry point for a delegated agent (runs as `agents` or `lok`). Arguments come from
+# Restricted Spark entry point for a delegated agent (runs as `agents` or `user`). Arguments come from
 # SSH_ORIGINAL_COMMAND or $* and are parsed against an allowlist; nothing else runs.
 #   run CONFIG MTP_N [KV] [V2]   one decode benchmark in the background, then shut down
 #       CONFIG fp8 | nvfp4attn (GPU-only 2-bit experts) ; MTP_N 1..5 ; KV BLHNC|LBNHC ; V2 1|0
@@ -12,9 +12,9 @@
 # Never stops or restarts other containers: refuses to start if any container is running.
 set -u
 export DOCKER_HOST=unix:///var/run/docker.sock   # system daemon holds the serving image (agents defaults to its rootless daemon)
-H=/srv/vllm-research/work/HeteroFlash; W=/srv/vllm-research/work/cache/codex_bench
+H=/data/heteroflash/repo; W=/data/heteroflash/cache/codex_bench
 OUT=$W/out; LOCK=$W/lock; LOG=$W/current.log
-FP8=/srv/vllm-research/models/mixed/full_iq2xxs_fp8; NV=/srv/vllm-research/models/mixed/full_iq2xxs_nvfp4attn
+FP8=/data/heteroflash/models/mixed/full_iq2xxs_fp8; NV=/data/heteroflash/models/mixed/full_iq2xxs_nvfp4attn
 read -r -a A <<< "${SSH_ORIGINAL_COMMAND:-${*:-}}"
 cmd=${A[0]:-help}
 busy() { [ -z "$(docker ps -q)" ] || { echo "refusing: containers are running (this script never stops services):"; docker ps --format '{{.Names}}'; exit 3; }; }

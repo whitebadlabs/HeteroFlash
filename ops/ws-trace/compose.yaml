@@ -1,4 +1,4 @@
-# HeteroFlash G5 variant mtp3: trace hook + eager + MTP 3 draft tokens. Derived from the M1 router-trace variant of the MaxQ GLM-5.3-Flash serve (generated 2026-11-06).
+# HeteroFlash M1 router-trace variant of the workstation GLM-5.3-Flash serve (generated 2026-11-06).
 # Changes vs serving: eager (no CUDA graphs/compile) so hooks fire, no MTP, no prefix cache, max-num-seqs 1,
 # loopback port 8001, trace hook on PYTHONPATH. __COMPILATION_CONFIG__ is filled in by the setup script.
 # GLM-5.3-Flash EXL3 3.5bpw on vLLM (mratsim/vllm-glm53f-exl3-sm120-turbo r6, commit 7bd2211)
@@ -17,12 +17,12 @@ services:
     ulimits:
       memlock: -1
     volumes:
-      - "/srv/models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:/workspace/local_models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:ro"
-      - "/srv/cache/vllm-glm53f-exl3:/cache:rw"
-      - "/srv/cache/vllm-glm53f-exl3/tmp:/container-tmp:rw"
+      - "/data/models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:/workspace/local_models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:ro"
+      - "/data/ws/vllm-cache-exl3:/cache:rw"
+      - "/data/ws/vllm-cache-exl3/tmp:/container-tmp:rw"
       - "./chat_template.multimodal.jinja:/opt/glm53f/chat_template.multimodal.jinja:ro"
-      - "/srv/tools/heteroflash/trace_hook:/trace:ro"
-      - "/srv/cache/heteroflash/traces:/traces:rw"
+      - "/data/tools/heteroflash/trace_hook:/trace:ro"
+      - "/data/ws/traces:/traces:rw"
     environment:
       - "TMPDIR=/container-tmp"
       - "TRITON_CACHE_DIR=/cache/triton"
@@ -112,8 +112,6 @@ services:
       - "--no-enable-prefix-caching"
       - "--compilation-config"
       - "__COMPILATION_CONFIG__"
-      - "--speculative-config"
-      - "{\"method\": \"mtp\", \"num_speculative_tokens\": 3, \"draft_sample_method\": \"probabilistic\", \"rejection_sample_method\": \"standard\", \"moe_backend\": \"b12x\", \"attention_backend\": \"B12X\"}"
       - "--override-generation-config"
       - "{\"temperature\": 1, \"top_p\": 0.95}"
     healthcheck:

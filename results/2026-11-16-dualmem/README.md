@@ -1,6 +1,6 @@
 # Bet 1, dual-memory decode: can both memories be read at once, and what does it buy? (2026-11-16)
 
-Question (the project lead, 2026-11-16 21:09): "Can we read both spark and maxq ram at the same time? Can we test it?"
+Question (the project lead, 2026-11-16 21:09): "Can we read both spark and the workstation ram at the same time? Can we test it?"
 
 **Answer: yes, measured.** The Spark GPU and the workstation CPU stream their own memories at the same time with no
 measurable interference. Inside a real 90-exchange decode-cycle prototype the two together read **~366 GB/s

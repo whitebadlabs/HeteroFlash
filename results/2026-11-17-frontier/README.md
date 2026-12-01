@@ -2,7 +2,7 @@
 
 The project lead, 07:06: "Try to decrease some accuracy to increase tok/s as much as possible."
 
-Setup: GLM-5.3-Flash dual-memory split runtime (Spark GPU + MaxQ CPU experts over the direct 10G link), spec mode MTP-3, NIC defaults, batch 1.
+Setup: GLM-5.3-Flash dual-memory split runtime (Spark GPU + workstation CPU experts over the direct 10G link), spec mode MTP-3, NIC defaults, batch 1.
 Every lever below is a run-time switch on one boot, so speed points are interleaved on the same server.
 
 - **Speed**: all 15 requests (essay + 4 chat + 10 Hermes) pooled, 3 interleaved rounds. Measured tok/s.
@@ -16,7 +16,7 @@ Every lever below is a run-time switch on one boot, so speed points are interlea
 |---|---|---|---|---|---|
 | base, KDA split on | 20.8 (f1) | +0.0044 (11-17 split run, bf16 exchange) | | | inside |
 | kdaoff (lossless reference) | 23.2 (f1); 23.9 (f3 rounds 2-3; 22.8 incl. cold round 1) | +0.0044 (0.0014) | 0.027 | 95.0% | inside |
-| kdaoff + MaxQ i40e coalescing off | 24.7 (f1, ABBA) | lossless | | | inside |
+| kdaoff + workstation i40e coalescing off | 24.7 (f1, ABBA) | lossless | | | inside |
 | **tau0.04** (drop routed experts with weight < 0.04) | **24.3 (f3)** | +0.0055 (0.0014) | 0.030 | 94.9% | **inside** |
 | **k7** (top-7 of 8 experts) | **25.6 (f3)** | +0.0099 (0.0016) | 0.037 | 93.9% | **at the bar** (top-1 0.1 pt under) |
 | k7 + tau0.04 | 25.8 (f3) | +0.0112 (0.0017) | 0.040 | 93.8% | at the bar (top-1 0.2 pt under) |
@@ -56,10 +56,10 @@ Same-boot comparison on f3 rounds 2-3 (warm; measured): kdaoff 23.9, tau0.04 24.
   - kdaoff is -0.40 vs f1 pooled (cold round 1) and about +0.7 on warm rounds. tau0.08 matches f1 within 0.1.
   - Read the f3 numbers as same-boot comparisons.
   - A clean confirmation needs `es` and a boot again: one throwaway warm-up point first, then the 5 points.
-- Add the lossless lever, MaxQ i40e interrupt coalescing off.
+- Add the lossless lever, workstation i40e interrupt coalescing off.
   - Measured: +1.4 tok/s on kdaoff, +2.6 on top-4.
   - Not yet measured with k7. **Modeled** k7 + coalescing off: ~27 tok/s.
-  - Making it permanent is a NIC setting on the MaxQ, so it needs the project lead's OK.
+  - Making it permanent is a NIC setting on the workstation, so it needs the project lead's OK.
 - Everything faster than ~26 tok/s costs quality past the bar: top-6, tau0.08, top-5, top-4.
 - Within the bar, trading accuracy buys about +7-10%, nowhere near the 80 tok/s goal. The limit is the per-cycle floor (~100-115 ms at ~2.9 tokens committed per cycle): exchange latency plus CPU expert time.
 - Speed-boot note: pin the KV cache with `EXTRA_ARGS="--kv-cache-memory-bytes 8181829386"`. f2 came up 24% smaller at the same utilisation; the cause is not yet explained.

@@ -1,7 +1,7 @@
 {
  "status": "SIMULATION on measured component costs + real routing traces (not an end-to-end measurement)",
  "params": {
-  "prefix": "/srv/cache/heteroflash/analysis/m1_v1_summary",
+  "prefix": "/data/ws/analysis/m1_v1_summary",
   "experts": 288,
   "fixed_gb": [
    16.6,
@@ -40,7 +40,7 @@
   "deferral": [
    0
   ],
-  "out": "/srv/cache/heteroflash/analysis/m1_v1_sim.json"
+  "out": "/data/ws/analysis/m1_v1_sim.json"
  },
  "rows": [
   {

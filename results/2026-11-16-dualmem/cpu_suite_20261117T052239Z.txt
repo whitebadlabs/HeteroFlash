@@ -1,4 +1,4 @@
-# Tue Nov 17 05:22:39 AM UTC 2026 maxq gov=powersave epp=balance_performance
+# Tue Nov 17 05:22:39 AM UTC 2026 workstation gov=powersave epp=balance_performance
 membw ccds=1 smt=0 threads=8 63.4
 membw ccds=2 smt=0 threads=16 124.7
 membw ccds=3 smt=0 threads=24 187.3

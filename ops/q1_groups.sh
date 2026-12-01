@@ -4,7 +4,7 @@
 # No Max-Q GPU use.
 set -u
 D=$(dirname "$0"); T=${Q1G_LOG:-/tmp}
-W=/srv/models/gguf; IM=$W/imatrix_q4k.gguf; BF=$W/GLM-5.3-Flash-BF16.gguf
+W=/data/models/gguf; IM=$W/imatrix_q4k.gguf; BF=$W/GLM-5.3-Flash-BF16.gguf
 declare -A G
 G[G0_q4kim]=""                                              # control: all Q4_K with the same imatrix
 G[GS_iq3small]="3|4|5|6|7|8|9|11|12|13|15|32|35|37|39"      # 14 low-output layers
@@ -16,11 +16,11 @@ for name in G0_q4kim GS_iq3small GM_iq3mid GL_iq3late; do
   OUTF=$W/GLM-5.3-Flash-Q8attn-${name}exp.gguf
   if [ -n "$L" ]; then TT="--tensor-type 'blk\\.(${L})\\.ffn_.*_exps=iq3_xxs' --tensor-type 'ffn_.*_exps=q4_K'"; else TT="--tensor-type 'ffn_.*_exps=q4_K'"; fi
   echo "$(date -u +%H:%M:%SZ) quantize $name (iq3 layers: ${L:-none})"
-  ssh maxq "test -s $OUTF || { /srv/tools/llama.cpp/build/bin/llama-quantize --imatrix $IM $TT --output-tensor-type q8_0 --token-embedding-type q8_0 $BF $OUTF.part Q8_0 32 > $W/quantize_$name.log 2>&1 && mv $OUTF.part $OUTF; }; grep -c 'failed to quantize' $W/quantize_$name.log; ls -la $OUTF"
-  ssh maxq "test -s $OUTF" || { echo "QUANT_FAILED $name"; continue; }
+  ssh workstation "test -s $OUTF || { /data/tools/llama.cpp/build/bin/llama-quantize --imatrix $IM $TT --output-tensor-type q8_0 --token-embedding-type q8_0 $BF $OUTF.part Q8_0 32 > $W/quantize_$name.log 2>&1 && mv $OUTF.part $OUTF; }; grep -c 'failed to quantize' $W/quantize_$name.log; ls -la $OUTF"
+  ssh workstation "test -s $OUTF" || { echo "QUANT_FAILED $name"; continue; }
   [ -n "${Q1G_SKIP_EVAL:-}" ] && continue
   Q1_BASE=base_q8_0.kld bash $D/quant_quality.sh eval $name > $T/q1g_eval_$name.log 2>&1
   echo "== $name vs Q8_0 exit $?"
-  ssh spark "grep -E 'Mean ln\(PPL|Mean    KLD|99.0%   KLD|Same top p' /srv/vllm-research/work/HeteroFlash/results/q1-expert-bits-raw/kld_${name}_vs_base_q8_0.log"
+  ssh gpu-node "grep -E 'Mean ln\(PPL|Mean    KLD|99.0%   KLD|Same top p' /data/heteroflash/repo/results/q1-expert-bits-raw/kld_${name}_vs_base_q8_0.log"
 done
 echo "Q1_GROUPS_DONE"

@@ -1,13 +1,13 @@
 #!/bin/bash
-# Sudo-less experiment server control on the workstation (lok's rootless Docker; containers run as lok).
+# Sudo-less experiment server control on the workstation (user's rootless Docker; containers run as user).
 #   hf-run <variant>   start/replace the experiment server: trace | capture | mtp1/3/5/7 | serve1/3/5/7  (loopback :8001)
 #   hf-run stop | logs | status
 set -u
 export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
-OPS=/srv/tools/heteroflash/ops
-WD=/srv/cache/heteroflash/lok-compose
+OPS=/data/tools/heteroflash/ops
+WD=/data/ws/user-compose
 mkdir -p "$WD"
-cp -f "$OPS/maxq-trace/chat_template.multimodal.jinja" "$WD/"
+cp -f "$OPS/ws-trace/chat_template.multimodal.jinja" "$WD/"
 dc() { (cd "$WD" && docker compose -p hf -f compose.run.yaml "$@"); }
 case "${1:-}" in
   stop)   dc down; exit ;;
@@ -18,11 +18,11 @@ case "${1:-}" in
   mtp1|mtp3|mtp5|mtp7|serve1|serve3|serve5|serve7) SRC=compose.$1.yaml ;;
   *) echo "usage: hf-run trace|capture|mtp1|mtp3|mtp5|mtp7|serve1|serve3|serve5|serve7|stop|logs|status"; exit 2 ;;
 esac
-python3 -I - "$OPS/maxq-trace/$SRC" "$WD/compose.run.yaml" <<'PY'
+python3 -I - "$OPS/ws-trace/$SRC" "$WD/compose.run.yaml" <<'PY'
 import json, sys
 s = open(sys.argv[1]).read()
 s = s.replace(chr(34) + "__COMPILATION_CONFIG__" + chr(34), json.dumps('{"mode":0,"cudagraph_mode":"NONE"}'))
-s = s.replace("/srv/cache/vllm-glm53f-exl3", "/srv/cache/heteroflash/vllm-cache")   # lok-owned kernel cache
+s = s.replace("/data/ws/vllm-cache-exl3", "/data/ws/vllm-cache")   # user-owned kernel cache
 import os
 if os.environ.get("HF_MAX_SEQS"):
     s = s.replace('"--max-num-seqs"\n      - "1"', '"--max-num-seqs"\n      - "' + os.environ["HF_MAX_SEQS"] + '"')

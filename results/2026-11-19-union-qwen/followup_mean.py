@@ -3,7 +3,7 @@
 #  s_sel: calib means, applied only on layers where calib-held-out check says they help (chosen on calib, not eval)
 import os, json, torch
 os.environ["KS"] = "5"
-W = "/srv/cache/heteroflash/union-qwen"
+W = "/data/ws/union-qwen"
 src = open(f"{W}/union_qwen.py").read()
 pre = src[:src.index("# ---- calibration means")]
 exec(pre)

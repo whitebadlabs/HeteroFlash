@@ -2,8 +2,8 @@
 # 2026-11-18 deferral follow-up (KLD < 0.1 rule): waits for the d2 -> dq2 chain (CHAIN_DONE), then one 7-chunk subset quality
 # boot (agree, MNBT=4, same-boot k7 reference): drop-K baselines k6 / k5 (no deferral) and deferral of layer groups at A 0.35
 # (quarters 3-12 / 13-22 / 23-32 / 33-43, even, odd; even + odd = additivity check). AB is spelled out on every pass.
-H=/srv/vllm-research/work/HeteroFlash; cd $H; FO=$H/results/2026-11-18-deferral
-until grep -q CHAIN_DONE /srv/vllm-research/work/cache/r18/d2c.log; do sleep 30; done
+H=/data/heteroflash/repo; cd $H; FO=$H/results/2026-11-18-deferral
+until grep -q CHAIN_DONE /data/heteroflash/cache/r18/d2c.log; do sleep 30; done
 sleep 20; docker ps --format "{{.Names}}" | grep -q "^hf-drt$" && { echo "hf-drt still up; abort"; exit 1; }
 r() { python3 -c "import sys; a,b,s=map(int,sys.argv[1:]); print(\",\".join(map(str,range(a,b+1,s))))" "$@"; }
 K="7 0 0"; G="1 0 0"; A7="0.7 -1"; A3="0.35 -1"

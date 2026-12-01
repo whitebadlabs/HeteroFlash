@@ -1,6 +1,6 @@
 #!/bin/bash
-# MaxQ CPU suite for Bet 1: GEMV at split shapes (f = CPU share) + per-CCD read bandwidth. Run on the MaxQ.
-cd /srv/cache/heteroflash/dualmem; export OMP_WAIT_POLICY=active OMP_PROC_BIND=close
+# workstation CPU suite for Bet 1: GEMV at split shapes (f = CPU share) + per-CCD read bandwidth. Run on the workstation.
+cd /data/ws/dualmem; export OMP_WAIT_POLICY=active OMP_PROC_BIND=close
 out=cpu_suite_$(date -u +%Y%m%dT%H%M%SZ).txt; exec > >(tee $out) 2>&1
 echo "# $(date -u) $(uname -n) gov=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor) epp=$(cat /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference)"
 G() { echo -n "$1 "; shift; ./gemv_cpu "$@"; }

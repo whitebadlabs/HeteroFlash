@@ -1,7 +1,7 @@
 #!/bin/bash
 # 2026-11-18 deferral x balance-rule points (held boot, HF_SPLIT_DEFER=1). Entries "name|DROP|DEFER|A B[|LATE]"; ROUNDS interleaved.
 # WARMUP=1: one throwaway warm-up point first (k8, no deferral).
-TAG=${TAG:-d1}; H=/srv/vllm-research/work/HeteroFlash; FP=$H/bench/dualrt/frontier_point.sh
+TAG=${TAG:-d1}; H=/data/heteroflash/repo; FP=$H/bench/dualrt/frontier_point.sh
 export FO=$H/results/2026-11-18-deferral
 P=("$@")
 if [ "${WARMUP:-0}" = 1 ]; then echo "$(date -u +%H:%M:%SZ) warm-up"; DEFER="none 0" bash $FP $TAG warmup "1 0 0" "0.7 -1" "8 0 0" none essay,chat,hermes 1; fi

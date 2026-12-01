@@ -2,7 +2,7 @@
 # 2026-11-18 deferral speed points on a held boot (boot_frontier.sh with HF_SPLIT_DEFER=1): one throwaway warm-up point,
 # then ROUNDS interleaved rounds. Each point: essay + 4 chat + 10 Hermes, wait timers in the stats dumps (waits.py).
 #   TAG=d1 ROUNDS=3 [POINTS_ONLY="a b"] run_defer_points.sh
-TAG=${TAG:-d1}; H=/srv/vllm-research/work/HeteroFlash; FP=$H/bench/dualrt/frontier_point.sh
+TAG=${TAG:-d1}; H=/data/heteroflash/repo; FP=$H/bench/dualrt/frontier_point.sh
 export FO=$H/results/2026-11-18-deferral
 P=(
  "kdaoff|8 0 0|none"

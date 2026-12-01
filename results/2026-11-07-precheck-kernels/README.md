@@ -34,4 +34,4 @@ Tool: vLLM v0.32.0, `torch._scaled_mm` (FP8) and `cutlass_scaled_fp4_mm` (NVFP4)
 | 12288 x 4096 | 4096 | 2317 us (178 TF) | 2482 us (166 TF) | 0.93x |
 
 - The 4096x4096 and 4096x2048 shapes fit in cache and show artefactual >800 GB/s. They are excluded from conclusions.
-- Quality baselines come from M2 on the Max-Q rig: FP8 fixed weights +0.006 nats; NVFP4 fixed weights +0.040 nats, of which attention is +0.030.
+- Quality baselines come from M2 on the workstation rig: FP8 fixed weights +0.006 nats; NVFP4 fixed weights +0.040 nats, of which attention is +0.030.

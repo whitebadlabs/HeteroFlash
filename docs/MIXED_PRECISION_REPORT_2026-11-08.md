@@ -119,7 +119,7 @@ What this shows:
 
 **Not yet measured:**
 
-- the actual BF16 control on the Max-Q rig;
+- the actual BF16 control on the workstation rig;
 - task benchmarks (only NLL/KLD so far).
 
 ## 3. Checkpoint size, Spark residency, headroom, remote layers [M]

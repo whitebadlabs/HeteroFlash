@@ -1,12 +1,12 @@
 #!/bin/bash
-# HeteroFlash setup on MaxQ (run once):  ssh -t maxq sudo bash /srv/tools/heteroflash/ops/maxq-heteroflash.sh
+# HeteroFlash setup on the workstation (run once):  ssh -t workstation sudo bash /data/tools/heteroflash/ops/ws-heteroflash.sh
 #   A. link tuning (temporary until reboot or the off-script): disable deep CPU idle states, install RDMA tools
 #   B. M1 router-trace capture: start the glm53-trace container (eager, no MTP) as dockerd, verify the hook
-# Undo everything: sudo bash /srv/tools/heteroflash/ops/maxq-heteroflash-off.sh
+# Undo everything: sudo bash /data/tools/heteroflash/ops/ws-heteroflash-off.sh
 set -u
-OPS=/srv/tools/heteroflash/ops
-LOG=/srv/cache/heteroflash/setup-$(date -u +%Y%m%dT%H%M%SZ).log
-TR=/srv/cache/heteroflash/traces
+OPS=/data/tools/heteroflash/ops
+LOG=/data/ws/setup-$(date -u +%Y%m%dT%H%M%SZ).log
+TR=/data/ws/traces
 t() { date -u +%H:%M:%SZ; }
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
 exec > >(tee -a "$LOG") 2>&1
@@ -36,9 +36,9 @@ fi
 
 start_trace() {  # $1 = compilation config JSON
   python3 -I -c 'import json,sys; s=open(sys.argv[1]).read(); open(sys.argv[2],"w").write(s.replace(chr(34)+"__COMPILATION_CONFIG__"+chr(34), json.dumps(sys.argv[3])))' \
-    "$OPS/maxq-trace/compose.yaml" "$OPS/maxq-trace/compose.run.yaml" "$1"
-  chmod 644 "$OPS/maxq-trace/compose.run.yaml"
-  (cd "$OPS/maxq-trace" && $DD docker compose -f compose.run.yaml up -d) || return 1
+    "$OPS/ws-trace/compose.yaml" "$OPS/ws-trace/compose.run.yaml" "$1"
+  chmod 644 "$OPS/ws-trace/compose.run.yaml"
+  (cd "$OPS/ws-trace" && $DD docker compose -f compose.run.yaml up -d) || return 1
   i=0
   while [ $i -lt 120 ]; do   # up to 40 min
     sleep 20; i=$((i+1))
@@ -53,10 +53,10 @@ echo "$(t) B2. start glm53-trace (boot takes ~10-15 min)"
 start_trace '{"mode":0,"cudagraph_mode":"NONE"}'; rc=$?
 if [ $rc = 2 ] && $DD docker logs glm53-trace 2>&1 | grep -qiE "mode|compilation"; then
   echo "    retrying with legacy compilation level key"
-  (cd "$OPS/maxq-trace" && $DD docker compose -f compose.run.yaml down) >/dev/null 2>&1
+  (cd "$OPS/ws-trace" && $DD docker compose -f compose.run.yaml down) >/dev/null 2>&1
   start_trace '{"level":0,"cudagraph_mode":"NONE"}'; rc=$?
 fi
-[ $rc = 0 ] || { echo "$(t) FAILED to start (rc=$rc). Logs kept in $LOG. Stopping."; (cd "$OPS/maxq-trace" && $DD docker compose -f compose.run.yaml down) >/dev/null 2>&1; exit 1; }
+[ $rc = 0 ] || { echo "$(t) FAILED to start (rc=$rc). Logs kept in $LOG. Stopping."; (cd "$OPS/ws-trace" && $DD docker compose -f compose.run.yaml down) >/dev/null 2>&1; exit 1; }
 echo "$(t)     healthy"
 
 echo "$(t) B3. probe request + hook check"
@@ -68,6 +68,6 @@ if ls "$TR"/raw/diag_*.json >/dev/null 2>&1 && ls "$TR"/raw/r0_*.npz >/dev/null 
   echo "$(t) PASS: router logits are being captured. Leave it running and tell Claude."
 else
   echo "$(t) FAIL: no trace files. Module diagnostics:"; ls -la "$TR/raw"; $DD docker logs --tail 60 glm53-trace
-  (cd "$OPS/maxq-trace" && $DD docker compose -f compose.run.yaml down) >/dev/null 2>&1
+  (cd "$OPS/ws-trace" && $DD docker compose -f compose.run.yaml down) >/dev/null 2>&1
   exit 1
 fi

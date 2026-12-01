@@ -1,7 +1,7 @@
 #!/bin/bash
 # Serve a split configuration (spec mode) and keep it up until $OUT/${TAG}.stop exists (clients are run separately).
 set -u
-TAG=$1; H=/srv/vllm-research/work/HeteroFlash; OUT=$H/results/2026-11-17-dualrt
+TAG=$1; H=/data/heteroflash/repo; OUT=$H/results/2026-11-17-dualrt
 export HF_SPLIT=1 HF_SPLIT_STATS=/out/${TAG}_stats.json
 rm -f $OUT/drt_load.done $OUT/${TAG}.stop
 bash $H/bench/dualrt/serve.sh $TAG spec || { docker rm -f hf-drt >/dev/null 2>&1; exit 1; }

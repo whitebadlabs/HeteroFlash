@@ -2,7 +2,7 @@
 # 2026-11-18 gate-weight deferral quality screen (the rank rule: defer only low-gate-weight picks): after D3_DONE,
 # 7-chunk subset, agree MNBT=4, KEEPCAP=k7. kN_late = top-N picks by gate weight on time, the rest (low weight)
 # computed on the workstation and added one layer late. Compare with plain drop kN (dq3: k6 0.042, k5 0.079).
-H=/srv/vllm-research/work/HeteroFlash; cd $H; FO=$H/results/2026-11-18-deferral; C=/srv/vllm-research/work/cache/r18
+H=/data/heteroflash/repo; cd $H; FO=$H/results/2026-11-18-deferral; C=/data/heteroflash/cache/r18
 until grep -q D3_DONE $C/d3c.log; do grep -q "abort\|died" $C/d3c.log && { echo "d3 failed; abort"; exit 1; }; sleep 30; done
 sleep 30; docker ps --format "{{.Names}}" | grep -q "^hf-drt$" && { echo "hf-drt still up; abort"; exit 1; }
 echo "$(date -u +%H:%M:%SZ) dq5 start"

@@ -1,6 +1,6 @@
 # M1: routing of the Control model on the general-purpose calibration set (2026-11-07)
 
-Source: the owner's served GLM-5.3-Flash (EXL3 TR3 3.5bpw, model_revision sha256:33e9930574884035) on the Max-Q rig, eager vLLM, no MTP, no prefix cache. Full 288-way router logits for all 42 MoE layers; selection recomputed with the checkpoint's e_score_correction_bias. 364 prompts (6 domains x 60 + 4 long-context, 25% holdout), 0 errors.
+Source: the owner's served GLM-5.3-Flash (EXL3 TR3 3.5bpw, model_revision sha256:33e9930574884035) on the workstation rig, eager vLLM, no MTP, no prefix cache. Full 288-way router logits for all 42 MoE layers; selection recomputed with the checkpoint's e_score_correction_bias. 364 prompts (6 domains x 60 + 4 long-context, 25% holdout), 0 errors.
 Tokens: prefill 202,910, decode 72,120 (generation: server defaults, temperature 1, top_p 0.95, reasoning high, max 256).
 
 ## Decode coverage by resident fraction (mean over 42 layers; min-max across layers)

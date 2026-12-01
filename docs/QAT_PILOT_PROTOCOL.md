@@ -23,7 +23,7 @@ IQ3_XXS is the only format that meets two constraints at once:
    - **High-sensitivity pilot layer:** the 7th most sensitive, i.e. the hardest layer that would stay on the Spark.
    - **Low-sensitivity pilot layer:** the least sensitive.
 3. **Data: a bounded capture of MoE-layer inputs on the control model.**
-   - Original GLM-5.3-Flash on the Max-Q rig, using the hook's `capture_inputs`, pilot layers only.
+   - Original GLM-5.3-Flash on the workstation rig, using the hook's `capture_inputs`, pilot layers only.
    - Diverse long documents and chat prompts.
    - Target: about 1M tokens per layer, so roughly 28K routed tokens per expert on average.
    - **Held-out evaluation is by domain:** train on 5 of 6 domains and test on the 6th, rotating at least once.

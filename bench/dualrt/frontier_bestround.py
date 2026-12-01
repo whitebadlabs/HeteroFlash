@@ -1,6 +1,6 @@
 # Prefix-cache-robust speed: per request (workload, index), take the fastest of the rounds, then pool tokens/s.
 import json, glob, re, sys, collections
-D = "/srv/vllm-research/work/HeteroFlash/results/2026-11-17-frontier"
+D = "/data/heteroflash/repo/results/2026-11-17-frontier"
 out = {}
 for tag in ("f1", "f2"):
     pts = collections.defaultdict(dict)

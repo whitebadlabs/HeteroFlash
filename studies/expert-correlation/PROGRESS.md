@@ -1,13 +1,13 @@
 # Expert co-selection study: progress
 
 Working copy (NAS): NAS_PATH (no git on the NAS host).
-Committed copy: Spark worktree /srv/vllm-research/work/HeteroFlash-ecorr, branch expert-correlation,
+Committed copy: Spark worktree /data/heteroflash/repo-ecorr, branch expert-correlation,
 dir studies/expert-correlation/. Push: NAS_PATH
 
 ## Done
 - 09:4x PT GLM-5.3-Flash route3 traces reduced -> data/reduced/m1_top8_v2 (288 experts, top-8, MoE layers 3..44,
   7 task types, 364 requests).
-- 10:07 PT Qwen3.6-35B-A3B-FP8 trace on MaxQ GPU 0 done: data/qwen36/routes/qwen36_v1 (256 experts, top-8,
+- 10:07 PT Qwen3.6-35B-A3B-FP8 trace on the workstation GPU 0 done: data/qwen36/routes/qwen36_v1 (256 experts, top-8,
   40 MoE layers, chat/code/math from lmsys-chat-1m/starcoderdata/gsm8k, 1200 requests, EXIT 0).
 - 10:24 PT first analyze.py runs died with the session (no partial output was saved).
 - 11:00 PT analyze.py now checkpoints to <out>.ckpt/ (stage1.json = step 4 statistics; sim_G<G>_<fit>.json per

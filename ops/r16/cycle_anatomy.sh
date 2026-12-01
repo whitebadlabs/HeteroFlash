@@ -4,14 +4,14 @@
 # Spark only. Does not touch qfn or any other container. Container name hf-r16.
 set -u
 M=$1; TAG=$2; N=$3; V2=$4
-H=/srv/vllm-research/work/HeteroFlash; IMG=${IMG:-local/hf-spark-native:1}
+H=/data/heteroflash/repo; IMG=${IMG:-local/hf-spark-native:1}
 OUT=$H/results/2026-11-16-cycle/$TAG; mkdir -p $OUT
-PROF=/srv/vllm-research/work/cache/prof/r16_$TAG; rm -rf $PROF; mkdir -p $PROF
+PROF=/data/heteroflash/cache/prof/r16_$TAG; rm -rf $PROF; mkdir -p $PROF
 t() { date -u +%H:%M:%SZ; }
 docker rm -f hf-r16 >/dev/null 2>&1
 docker run -d --name hf-r16 --gpus all --ipc=host -p 127.0.0.1:8095:8095 -v $M:/m:ro -v $PROF:/prof \
-  -v /srv/vllm-research/work/cache/control_chat_template.jinja:/tmpl.jinja:ro \
-  -v /srv/vllm-research/work/cache/b12x:/cache/b12x -e B12X_COMPILE_CACHE_DIR=/cache/b12x \
+  -v /data/heteroflash/cache/control_chat_template.jinja:/tmpl.jinja:ro \
+  -v /data/heteroflash/cache/b12x:/cache/b12x -e B12X_COMPILE_CACHE_DIR=/cache/b12x \
   -e VLLM_KV_CACHE_LAYOUT=${KV_LAYOUT:-BLHNC} -e B12X_LUT_E4M3_SMEM=0 -e HF_HUB_OFFLINE=1 -e VLLM_ENGINE_READY_TIMEOUT_S=3600 \
   -e VLLM_USE_V2_MODEL_RUNNER=$V2 ${EXTRA_DOCKER:-} \
   --entrypoint vllm $IMG serve /m --port 8095 --host 0.0.0.0 --served-model-name GLM-5.3-Flash \

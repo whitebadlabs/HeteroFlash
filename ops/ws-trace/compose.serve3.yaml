@@ -1,6 +1,4 @@
-# HeteroFlash M1 router-trace variant of the MaxQ GLM-5.3-Flash serve (generated 2026-11-06).
-# Changes vs serving: eager (no CUDA graphs/compile) so hooks fire, no MTP, no prefix cache, max-num-seqs 1,
-# loopback port 8001, trace hook on PYTHONPATH. __COMPILATION_CONFIG__ is filled in by the setup script.
+# HeteroFlash G5 variant serve3: owner's serving config (CUDA graphs) with MTP 3 draft tokens, loopback 8001, no hook.
 # GLM-5.3-Flash EXL3 3.5bpw on vLLM (mratsim/vllm-glm53f-exl3-sm120-turbo r6, commit 7bd2211)
 # Generated from serve_vllm_GLM53f-exl3-35bpw-kv8-mtp3-dcp1-b2048.kk.beta.sh by the agents session on spark.
 # Paths assume the /srv layout; the model dir must be readable by the rootless dockerd user.
@@ -17,12 +15,10 @@ services:
     ulimits:
       memlock: -1
     volumes:
-      - "/srv/models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:/workspace/local_models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:ro"
-      - "/srv/cache/vllm-glm53f-exl3:/cache:rw"
-      - "/srv/cache/vllm-glm53f-exl3/tmp:/container-tmp:rw"
+      - "/data/models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:/workspace/local_models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:ro"
+      - "/data/ws/vllm-cache-exl3:/cache:rw"
+      - "/data/ws/vllm-cache-exl3/tmp:/container-tmp:rw"
       - "./chat_template.multimodal.jinja:/opt/glm53f/chat_template.multimodal.jinja:ro"
-      - "/srv/tools/heteroflash/trace_hook:/trace:ro"
-      - "/srv/cache/heteroflash/traces:/traces:rw"
     environment:
       - "TMPDIR=/container-tmp"
       - "TRITON_CACHE_DIR=/cache/triton"
@@ -40,9 +36,6 @@ services:
       - "VLLM_EXL3_PREFILL_TRELLIS=1"
       - "VLLM_GLM53_MTP_DRAFT_HEAD=bf16"
       - "CUBLAS_WORKSPACE_CONFIG=:4096:1"
-      - "PYTHONPATH=/trace"
-      - "HF_TRACE_DIR=/traces/raw"
-      - "HF_TRACE_EXPERTS=288"
     entrypoint: ["/bin/bash", "-lc", "unset MAX_NUM_BATCHED_TOKENS MAX_CUDAGRAPH_CAPTURE_SIZE CUDAGRAPH_CAPTURE_SIZES PREFILL_SCHEDULE_INTERVAL FAIRNESS_ENGINE PREFILL_COMPUTE_SHARE VLLM_PCIE_ALLREDUCE_BACKEND VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE VLLM_PCIE_TWOSHOT_ALLREDUCE_MAX_SIZE\nexec /opt/venv/bin/vllm serve \"$$@\"", "--"]
     command:
       - "/workspace/local_models/GLM-5.3-Flash-EXL3-TR3-3.5bpw"
@@ -71,13 +64,17 @@ services:
       - "--cp-kv-cache-interleave-size"
       - "4"
       - "--gpu-memory-utilization"
-      - "0.90"   # trace/M2 variant: headroom for prompt_logprobs scratch (0.98 crashed the engine during M2)     # 0.986 ran GPU 0 out of memory on the first request (driver 615)
+      - "0.98"     # 0.986 ran GPU 0 out of memory on the first request (driver 615)
       - "--max-model-len"
       - "-1"
       - "--max-num-seqs"
-      - "1"
+      - "6"
       - "--max-num-batched-tokens"
       - "2048"
+      - "--max-cudagraph-capture-size"
+      - "24"
+      - "--compilation-config"
+      - "{\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[1,2,4,8,12,16,20,24]}"
       - "--reasoning-parser"
       - "glm45"
       - "--tool-call-parser"
@@ -106,12 +103,8 @@ services:
       - "--limit-mm-per-prompt"
       - "{\"video\":0}"
       - "--no-enable-flashinfer-autotune"
-      - "--enforce-eager"
-      - "--max-logprobs"
-      - "64"
-      - "--no-enable-prefix-caching"
-      - "--compilation-config"
-      - "__COMPILATION_CONFIG__"
+      - "--speculative-config"
+      - "{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"draft_sample_method\":\"probabilistic\",\"rejection_sample_method\":\"standard\",\"moe_backend\":\"b12x\",\"attention_backend\":\"B12X\"}"
       - "--override-generation-config"
       - "{\"temperature\": 1, \"top_p\": 0.95}"
     healthcheck:

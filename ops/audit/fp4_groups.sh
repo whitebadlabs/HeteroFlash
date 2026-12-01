@@ -3,10 +3,10 @@
 # place (live, per control-file spec); each pass scores the balanced eval against the Q8_0 BF16 proxy.
 # Model: full_iq2xxs (BF16 fixed weights, IQ2_XXS experts on GPU). Increments are vs pass "none".
 set -u
-H=/srv/vllm-research/work/HeteroFlash; IMG=local/hf-spark-native:1; M=/srv/vllm-research/models/mixed/full_iq2xxs
+H=/data/heteroflash/repo; IMG=local/hf-spark-native:1; M=/data/heteroflash/models/mixed/full_iq2xxs
 OUT=$H/results/2026-11-09-audit/fp4_groups; mkdir -p $OUT
-TR=/srv/vllm-research/work/cache/route3_traces/fp4_groups; rm -rf $TR; mkdir -p $TR/raw
-REF=/srv/vllm-research/models/gguf/kld/base_q8_0_bal.kld
+TR=/data/heteroflash/cache/route3_traces/fp4_groups; rm -rf $TR; mkdir -p $TR/raw
+REF=/data/heteroflash/models/gguf/kld/base_q8_0_bal.kld
 t() { date -u +%H:%M:%SZ; }
 ctl() { python3 -I -c "import json,sys; c={'capture': False, 'capture_inputs': None, 'k_active': 8, 'k_ref': None, 'capture_logits': {'min_rows': 1000, 'from': 0, 'to': 1024}, 'fixed_quant': json.loads(sys.argv[1])}; json.dump(c, open('$TR/control.json.tmp','w'))" "$1" && mv $TR/control.json.tmp $TR/control.json; }
 ctl null
@@ -15,7 +15,7 @@ for i in $(seq 40); do [ "$(free -g | awk '/^Mem:/{print $7}')" -ge 100 ] && bre
 docker rm -f hf-r3 >/dev/null 2>&1
 docker run -d --name hf-r3 --gpus all --ipc=host -p 127.0.0.1:8095:8095 -v $M:/m:ro -v $TR:/tr -v $H/src/trace_hook:/hook:ro \
   -e PYTHONPATH=/hook -e HF_FQ_NO_RESTORE=1 -e HF_TRACE_DIR=/tr/raw -e HF_TRACE_CONTROL=/tr/control.json \
-  -v /srv/vllm-research/work/cache/b12x:/cache/b12x -e B12X_COMPILE_CACHE_DIR=/cache/b12x -e VLLM_KV_CACHE_LAYOUT=BLHNC -e B12X_LUT_E4M3_SMEM=0 \
+  -v /data/heteroflash/cache/b12x:/cache/b12x -e B12X_COMPILE_CACHE_DIR=/cache/b12x -e VLLM_KV_CACHE_LAYOUT=BLHNC -e B12X_LUT_E4M3_SMEM=0 \
   -e HF_HUB_OFFLINE=1 -e VLLM_ENGINE_READY_TIMEOUT_S=3600 --entrypoint vllm $IMG serve /m --port 8095 --host 0.0.0.0 --served-model-name GLM-5.3-Flash \
   --quantization modelopt_mixed --dtype bfloat16 --max-num-seqs 1 --gpu-memory-utilization 0.90 --trust-remote-code \
   --hf-overrides '{"text_config": {"num_nextn_predict_layers": 0}}' --block-size 256 --kv-cache-dtype fp8 --mamba-ssm-cache-dtype bfloat16 \

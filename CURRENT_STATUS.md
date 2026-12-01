@@ -26,7 +26,7 @@
 2. Capture exact model revision IDs and checkpoint hashes; run single-Spark S0 and temporary two-Max-Q teacher T.
 3. Measure workstation NIC actual link/RTT, CPU SIMD/NUMA and sustained effective CPU GEMV/GEMM; measure concurrent Spark GPU+Arm memory traffic. Build a cost calibration CSV.
 4. Hook `Glm5NextTextTopkRouter` at layer 3..44, record exact original top-8 routing and per-layer expert quality saliency on general-purpose calibration samples.
-5. Patch the real model's router with tested active/reference top-k math and execute first paired KL/accuracy sweep on the Max-Q research rig.
+5. Patch the real model's router with tested active/reference top-k math and execute first paired KL/accuracy sweep on the workstation research rig.
 
 ## Integrity statement
 This project has started at the reproducible analysis/software-scaffolding phase. The hard SLAs remain experimental targets, not achieved performance claims.
@@ -42,7 +42,7 @@ This project has started at the reproducible analysis/software-scaffolding phase
 - Added `src/router_trace.py`: trace schema v1 (gzip JSONL; meta + per-layer route records with ids, gate weights and optional top-N candidates), validated writer and reader, statistics (selection counts, coverage vs resident fraction, all-hot probability, speculative-window expert union), and an optional HF `*TopkRouter` forward-hook adapter (upstream transformers fd3cf01).
 - `src/placement_sim.py` now accepts `--trace` (real routing replaces synthetic Zipf; sensitivity is flagged as unmeasured) and `--calibration` (`configs/calibration/2026-11-06.json`, every value labelled measured/published/assumed). The output status reads MEASURED only when every input is measured.
 - Tests: 17/17 pass (7 new).
-- Added `AGENTS.md`, `docs/CONVERSATION_CONTEXT.md` and `docs/CODEX_KICKOFF.md` (handoff from the planning conversation).
+- Added `AGENTS.md` and `docs/CODEX_KICKOFF.md` (handoff from the planning conversation).
 - Still missing for M0: Spark GPU bandwidth/GEMM, CPU kernel with activation quant/scales/SiLU, tuned/RDMA link latency, Spark Arm kernel under contention, model baselines S0/T.
 
 ## M0/M1 continued: 2026-11-06 (later)
@@ -50,15 +50,15 @@ This project has started at the reproducible analysis/software-scaffolding phase
 - M1 capture pipeline built (owner approved use of the Max-Q GPUs for teacher/trace work):
   - `src/build_calibration_prompts.py`: 364 general-purpose public prompts across 7 domains (writing/chat, knowledge QA, math, code, multilingual, instruction following, 4 x ~40K-token long-context), with a deterministic 25% holdout. No private data.
   - `src/trace_hook/sitecustomize.py`: global torch hooks that save full 288-way router logits (fp16) per MoE layer per forward. Validated on a fake 42-layer MoE (exact layer order, token counts and row totals).
-  - `ops/maxq-trace/compose.yaml`: the serving recipe in eager mode, without MTP or prefix caching, max-num-seqs 1, loopback port 8001.
-  - `ops/maxq-heteroflash.sh` / `ops/spark-heteroflash.sh`: one sudo script per machine (temporary CPU idle-state disable for link-latency tests, RDMA tools, ConnectX diagnosis on the Spark; trace container start + hook self-check on MaxQ), each with an `-off.sh` undo script.
+  - `ops/ws-trace/compose.yaml`: the serving recipe in eager mode, without MTP or prefix caching, max-num-seqs 1, loopback port 8001.
+  - `ops/ws-heteroflash.sh` / `ops/spark-heteroflash.sh`: one sudo script per machine (temporary CPU idle-state disable for link-latency tests, RDMA tools, ConnectX diagnosis on the Spark; trace container start + hook self-check on the workstation), each with an `-off.sh` undo script.
   - `src/run_trace_client.py`: sequential, resumable request driver.
-- Not yet run: the trace capture itself (waiting for the owner to run the MaxQ sudo script), and the RDMA/idle-state latency test.
+- Not yet run: the trace capture itself (waiting for the owner to run the workstation sudo script), and the RDMA/idle-state latency test.
 - End-to-end TTFT harness added (`src/ttft_bench.py`, `docs/TTFT_PROTOCOL.md`): exact 45,000-token cold prompts with per-trial nonce, cached 45K + 16/32/64/128/256 suffixes, server-side cache-state verification per trial, interleaved trials, p50/p95/p99 + bootstrap CIs, SLA judged on the p95 upper CI. Tests 20/20. Not yet run on a valid target (needs the Spark S0 deployment or the original serving config; the trace server is eager/no-prefix-cache by design).
 
 ## Re-prioritised plan after external review (2026-11-07)
 The verify step must be measured together with committed tokens per cycle; tok/s = committed/step (e.g. 49 ms needs ~6.1 committed tokens for 125 tok/s). Priority order:
-1. **Baseline TTFT + TPOT + ITL + MTP acceptance** on the original serving config (`ops/maxq-baseline-window.sh`, one sudo run): cold 45K, cached 45K+{16,32,64,128,256}, prose and mixed-domain decode with spec-decode counters from /metrics. `src/ttft_bench.py decode` adds TPOT, per-chunk ITL p50/p95/p99, committed tokens per verify, implied verify-step time and committed tokens needed for 125 tok/s (21 tests).
+1. **Baseline TTFT + TPOT + ITL + MTP acceptance** on the original serving config (`ops/ws-baseline-window.sh`, one sudo run): cold 45K, cached 45K+{16,32,64,128,256}, prose and mixed-domain decode with spec-decode counters from /metrics. `src/ttft_bench.py decode` adds TPOT, per-chunk ITL p50/p95/p99, committed tokens per verify, implied verify-step time and committed tokens needed for 125 tok/s (21 tests).
 2. **Top-k quality sweep** (M2, hook v2/v3 + `src/m2_router_surgery.py`).
 3. **Dense/fixed-weight precision sensitivity:** hook v3 applies simulated FP8 (128x128 blocks) or NVFP4 (16-blocks, e4m3 scales) to attention, shared-expert, dense-MLP and lm_head weights in place, live from the control file; originals kept on CPU, restore verified bit-exact; module inventory dumped. Included in the M2 grid (fixed_fp8, fixed_nvfp4, k4_fixed_nvfp4).
 4. **Heterogeneous placement** on full multi-domain traces (`src/decode_sim.py`, now reporting tau needed for 125 tok/s per configuration).
@@ -66,7 +66,7 @@ The verify step must be measured together with committed tokens per cycle; tok/s
 ## 2026-11-07: framing correction
 - The owner restated the design (`docs/RESEARCH_CHARTER.md`): Control = original GLM-5.3-Flash on the dual-Max-Q rig; treatments = modified versions of the original model; deployment = one Spark + CPU/RAM. Published Spark checkpoints are background only.
 - Aborted an attempt to stand up a community single-Spark checkpoint/recipe as "S0". Partial downloads and the recipe clone were deleted; nothing from it was used or committed.
-- All other work so far fits the framing: Control routing traces (M1) and the baseline window measure the original model on the Max-Q rig; the surgery/precision hooks act on that model; the hardware calibration and simulator target the deployment.
+- All other work so far fits the framing: Control routing traces (M1) and the baseline window measure the original model on the workstation rig; the surgery/precision hooks act on that model; the hardware calibration and simulator target the deployment.
 
 - M1 complete: 364 prompts, 0 errors, 6.4 GB raw logits. Curated results in `results/2026-11-07-m1-routing/` (coverage, all-8-resident probability, window unions, domain overlap, gate mass, holdout transfer, decode simulation). Raw traces stay on the workstation (not committed).
 

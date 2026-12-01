@@ -2,7 +2,7 @@
 # 2026-11-18 23:15 PT reorder (the project lead: "is there a way to speed things up"): highest-payoff test first.
 # Replaces the dq8c -> dq9c -> meanc -> benchc chain. Order: mean-output test (meanc steps) -> dq9 (NVFP4 k6u/k6/k5u full)
 # -> per-layer map remainder (layers 5..43; d3, d4 done in dq8) -> Local Inference Lab bench. Each step waits for a free GPU.
-H=/srv/vllm-research/work/HeteroFlash; cd $H; C=/srv/vllm-research/work/cache/r18; FO=$H/results/2026-11-18-deferral
+H=/data/heteroflash/repo; cd $H; C=/data/heteroflash/cache/r18; FO=$H/results/2026-11-18-deferral
 free() { while docker ps --format "{{.Names}}" | grep -q .; do sleep 20; done; }
 free; echo "$(date -u +%H:%M:%SZ) step 1: mean chain"
 sed -e 's/^until grep -q DQ9_DONE.*$/true/' bench/dualrt/run_mean_chain.sh > $C/mean_now.sh

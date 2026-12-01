@@ -1,6 +1,6 @@
 # Paste this into Codex when opening the HeteroFlash repository
 
-You are continuing a research project that emerged from a detailed conversation. **Before coding**, read `AGENTS.md`, `docs/CONVERSATION_CONTEXT.md`, `CURRENT_STATUS.md`, `ROADMAP.md`, `docs/SYSTEM_DESIGN.md`, and `docs/EXPERIMENT_PROTOCOL.md` in that order.
+You are continuing a research project that emerged from a detailed conversation. **Before coding**, read `AGENTS.md`, `CURRENT_STATUS.md`, `ROADMAP.md`, `docs/SYSTEM_DESIGN.md`, and `docs/EXPERIMENT_PROTOCOL.md` in that order.
 
 Project: **HeteroFlash: joint model compression and heterogeneous MoE execution for GLM-5.3-Flash on one DGX Spark**, with optional CPU assistance from a separate workstation's ~230 GB RAM. Its two RTX PRO 6000 Max-Q GPUs are available **temporarily only for training/teacher/evaluation** and must **never participate in deployed inference**. Model is general-purpose, not Hermes-specific. Hard targets on final one-Spark deployment: **120–130 prose tok/s**, **45K uncached prefill TTFT <=10.8 s**, **45K exact cached prefix + predeclared short suffix TTFT <=200 ms**, alongside quality noninferiority against the strongest feasible teacher.
 

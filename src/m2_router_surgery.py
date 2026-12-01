@@ -149,8 +149,8 @@ def cmd_diag(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["diag", "baseline", "grid", "report"])
-    ap.add_argument("--control", default="/srv/cache/heteroflash/traces/control.json")
-    ap.add_argument("--prompts", default="/srv/cache/heteroflash/prompts/m1_calib_v1.jsonl")
+    ap.add_argument("--control", default="/data/ws/traces/control.json")
+    ap.add_argument("--prompts", default="/data/ws/prompts/m1_calib_v1.jsonl")
     ap.add_argument("--domains", nargs="*")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--max-tokens", type=int, default=256)

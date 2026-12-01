@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score the served EXL3 control (vLLM on the Max-Q rig) against llama.cpp reference logits, token for token.
+"""Score the served EXL3 control (vLLM on the workstation rig) against llama.cpp reference logits, token for token.
 
   tokens  REF.kld OUT.json                 extract the evaluation token ids (n_ctx x n_chunk) from a llama.cpp
                                            --kl-divergence-base file (stdlib only)

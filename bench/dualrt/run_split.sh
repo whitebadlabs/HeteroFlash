@@ -2,7 +2,7 @@
 # Split runtime speed run: serve (spec mode, HF_SPLIT=1), load the resident Q4_K pool after startup, client, stop.
 #   run_split.sh TAG     env: HF_SPLIT_MODE/A/B/NRES/HOT/F32/LMHEAD_VG..., GPU_UTIL, REPS, ONLY
 set -u
-TAG=$1; H=/srv/vllm-research/work/HeteroFlash; OUT=$H/results/2026-11-17-dualrt
+TAG=$1; H=/data/heteroflash/repo; OUT=$H/results/2026-11-17-dualrt
 export HF_SPLIT=1 HF_SPLIT_STATS=/out/${TAG}_stats.json
 rm -f $OUT/drt_load.done
 bash $H/bench/dualrt/serve.sh $TAG spec || { docker rm -f hf-drt >/dev/null 2>&1; exit 1; }

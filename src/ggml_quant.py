@@ -18,7 +18,7 @@ _lib = None
 def lib(path=None):
     global _lib
     if _lib is None:
-        path = path or os.environ.get("GGML_BASE_LIB", "/srv/tools/llama.cpp/build/bin/libggml-base.so")
+        path = path or os.environ.get("GGML_BASE_LIB", "/data/tools/llama.cpp/build/bin/libggml-base.so")
         _lib = ctypes.CDLL(path)
         _lib.ggml_quantize_chunk.restype = ctypes.c_size_t
         _lib.ggml_quantize_chunk.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int64,

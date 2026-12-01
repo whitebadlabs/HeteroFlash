@@ -4,7 +4,7 @@ import json, torch, torch.nn.functional as F, sys
 sys.argv = ["x"]
 import os
 os.environ["KS"] = "5"
-src = open("/srv/cache/heteroflash/union-qwen/union_qwen.py").read()
+src = open("/data/ws/union-qwen/union_qwen.py").read()
 src = src[:src.index("# ---- calibration means")]
 exec(src)
 MEAN = torch.load(f"{W}/qwen_mean_outputs.pt")["mean"].float().to(dev)

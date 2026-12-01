@@ -9,7 +9,7 @@ def main():
     ap.add_argument("--expect-layers", type=int, default=0)
     ap.add_argument("--ctx", type=int, default=2048); ap.add_argument("--max-chunks", type=int, default=0)
     a = ap.parse_args()
-    W = "/srv/cache/heteroflash/union-large"
+    W = "/data/ws/union-large"
     CTX = a.ctx
     from tokenizers import Tokenizer
     from transformers import AutoTokenizer

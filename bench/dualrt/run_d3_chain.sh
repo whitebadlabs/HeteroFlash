@@ -2,8 +2,8 @@
 # 2026-11-18 d3 speed boot (after the dq3 subset screen): drop-K x balance rule without deferral.
 # Waits for DQ3_DONE, boots d3 (spec, HF_SPLIT_DEFER=1, KV pinned, same as d1/d2), warm-up + 3 interleaved rounds:
 # k7/k6/k5 at A 0.7 and 0.5. Stops d3, pools rounds 1-3 -> d3_speed.jsonl, prints D3_DONE.
-H=/srv/vllm-research/work/HeteroFlash; cd $H; FO=$H/results/2026-11-18-deferral; OUT=$H/results/2026-11-17-dualrt
-C=/srv/vllm-research/work/cache/r18; L=$C/d3.log
+H=/data/heteroflash/repo; cd $H; FO=$H/results/2026-11-18-deferral; OUT=$H/results/2026-11-17-dualrt
+C=/data/heteroflash/cache/r18; L=$C/d3.log
 until grep -q DQ3_DONE $C/dq3c.log; do sleep 30; done
 sleep 30; docker ps --format "{{.Names}}" | grep -q "^hf-drt$" && { echo "hf-drt still up; abort"; exit 1; }
 echo "$(date -u +%H:%M:%SZ) boot d3"

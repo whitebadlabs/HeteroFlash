@@ -3,7 +3,7 @@
 # 1) calibration workload (Hermes-suite items 2-7 of 5 categories, disjoint from the measured items 0-1) -> hot-set counts
 # 2) the standard measured workloads, 1 rep (mode-0 speed vs config B)
 set -u
-H=/srv/vllm-research/work/HeteroFlash; OUT=$H/results/2026-11-17-dualrt; TAG=${TAG:-m1_mode0_calib}
+H=/data/heteroflash/repo; OUT=$H/results/2026-11-17-dualrt; TAG=${TAG:-m1_mode0_calib}
 export HF_SPLIT=1 HF_SPLIT_MODE=0 HF_SPLIT_COUNT=/out/${TAG}_counts.json HF_SPLIT_STATS=/out/${TAG}_stats.json
 bash $H/bench/dualrt/serve.sh $TAG spec || { docker rm -f hf-drt >/dev/null 2>&1; exit 1; }
 HERMES_SLICE=2:8 ONLY=hermes REPS=1 python3 -I $H/bench/dualrt/client.py > $OUT/${TAG}_calibclient.jsonl 2>&1

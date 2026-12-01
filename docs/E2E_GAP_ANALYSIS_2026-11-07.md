@@ -142,4 +142,4 @@ llama.cpp's RPC CPU path measured about 3 TOPS, so a proper int8 expert GEMM is 
 - **Spark share.** The Spark must then hold the routed experts of about 36-37 layers, plus fixed weights and KV, in about 121 GB.
   - That is about 36.5 x 288 experts in about 100 GB, roughly 3.0 bits/weight on average. NVFP4 is 4.5 bpw.
   - So it needs popularity-tiered bits, for example hot experts at 4-bit and cold at 2-3-bit.
-  - Quality at those bits is unmeasured. That is the next experiment, run on the Max-Q rig.
+  - Quality at those bits is unmeasured. That is the next experiment, run on the workstation rig.

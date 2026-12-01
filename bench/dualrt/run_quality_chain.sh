@@ -2,7 +2,7 @@
 # Three balanced-eval runs at 16-token batches, then paired comparisons:
 #   q_unsplit  = config B on this mailbox (every route on the workstation, no fixed-path split), bf16 partials
 #   q_split_bf16 / q_split_fp32 = experts by expert (112 resident/layer, A 0.7) + lm_head + KDA q/k/v split
-H=/srv/vllm-research/work/HeteroFlash; OUT=$H/results/2026-11-17-dualrt; C=/srv/vllm-research/work/cache/dualrt
+H=/data/heteroflash/repo; OUT=$H/results/2026-11-17-dualrt; C=/data/heteroflash/cache/dualrt
 cd $H
 GPU_UTIL=0.84 HF_SPLIT_MODE=0 bash bench/dualrt/run_quality.sh q_unsplit
 COMMON="GPU_UTIL=0.84 HF_SPLIT_MODE=1 HF_SPLIT_NRES=112 HF_SPLIT_HOT=/out/hotset_calib.json HF_SPLIT_A=0.7 HF_SPLIT_B=-1 HF_SPLIT_LMHEAD_VG=84992 HF_SPLIT_KDA_HC=32 HF_SPLIT_KEEPALIVE_US=50"

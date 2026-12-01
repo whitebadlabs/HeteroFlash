@@ -27,7 +27,7 @@ quality +0.0099 / KLD 0.037 / top-1 93.9% vs the control bar **+0.0148 / 0.042 /
   16-token window, so the quality replay defers everywhere (slightly pessimistic vs spec-mode serving).
 
 ## Status
-- 07:32 PT MaxQ free (diffusion run_seeds end, no GPU processes). es started 07:33 PT (es_d1.log on the MaxQ).
+- 07:32 PT workstation free (diffusion run_seeds end, no GPU processes). es started 07:33 PT (es_d1.log on the workstation).
 - d1 speed boot (spec, HF_SPLIT_DEFER=1, KV pinned 302,193 tokens): READY 07:51 PT. Points: run_defer_points.sh
   (warm-up, then kdaoff / k7 / k7_defall / kdaoff_defall x 3 rounds) -> d1_points.log; then run_defer_points2.sh
   (defer-all x balance rule A 0.5 / 0.35 / 0.2, plus k7 A 0.5 without deferral, 2 rounds) -> d1_points2.log (tmux d1q).
@@ -37,11 +37,11 @@ quality +0.0099 / KLD 0.037 / top-1 93.9% vs the control bar **+0.0148 / 0.042 /
   => exchange is already hidden behind GPU work; deferral removes ~5.5 ms/cycle but costs ~4% acceptance.
 
 ## How to relaunch
-MaxQ expert server: same command as results/2026-11-17-frontier/PROGRESS.md ("es", tmux -L hfrt), log es_d1.log.
-Speed boot d1 (Spark): `tmux -L hfrt new -d -s d1 "HF_SPLIT_DEFER=1 EXTRA_ARGS=\"--kv-cache-memory-bytes 8181829386\" bash $H/bench/dualrt/boot_frontier.sh d1 > /srv/vllm-research/work/cache/r18/d1.log 2>&1"`
+workstation expert server: same command as results/2026-11-17-frontier/PROGRESS.md ("es", tmux -L hfrt), log es_d1.log.
+Speed boot d1 (Spark): `tmux -L hfrt new -d -s d1 "HF_SPLIT_DEFER=1 EXTRA_ARGS=\"--kv-cache-memory-bytes 8181829386\" bash $H/bench/dualrt/boot_frontier.sh d1 > /data/heteroflash/cache/r18/d1.log 2>&1"`
 Points: `FO=$H/results/2026-11-18-deferral DEFER="none" bash bench/dualrt/frontier_point.sh d1 NAME "1 0 0" "0.7 -1" "7 0 0" none`
 Stop: `touch results/2026-11-17-dualrt/d1.stop`.
-Rules: no MaxQ GPU; Qwen qfn stays down; tmux only on `-L hfrt`; MaxQ NIC coalescing OFF is the default (never restore 50 us).
+Rules: no workstation GPU; Qwen qfn stays down; tmux only on `-L hfrt`; workstation NIC coalescing OFF is the default (never restore 50 us).
 - 08:48 PT all d1 rounds done (defer_agg.py, rounds 2-3 pooled; points2 rounds 1-2 => only round 2 in r23 file):
   kdaoff 24.77 (115.8 ms, 2.868/cycle, blocked 5.9 ms/window); k7 26.78 (108.8, 2.913, 5.8);
   k7_defall 27.12 (102.7, 2.784, 0.19); kdaoff_defall 25.42 (108.6, 2.762, 0.17);
@@ -80,7 +80,7 @@ Rules: no MaxQ GPU; Qwen qfn stays down; tmux only on `-L hfrt`; MaxQ NIC coales
   beats same-boot k7 by > 0.5 tok/s it joins the full-length quality boot (dq2: FULL=1 MNBT=4 KEEPCAP=k7; k7, k7_late8,
   [k6_late], k7_defall_a035 last).
 - 11:05 PT d2 speed boot started (tmux -L hfrt d2, HF_SPLIT_DEFER=1 HF_SPLIT_LATE=1, KV pinned). Driver died ~11:13 PT
-  (Manager restart); resumed 11:17 PT. MaxQ GPUs idle (no compute apps), coalescing off (rx-usecs 0, adaptive off).
+  (Manager restart); resumed 11:17 PT. workstation GPUs idle (no compute apps), coalescing off (rx-usecs 0, adaptive off).
 - 11:17 PT chain launched so a driver death no longer stalls the study: `tmux -L hfrt d2c` runs
   `bench/dualrt/run_d2_chain.sh` (log cache/r18/d2c.log): waits for READY d2 -> run_defer_points2.sh (now takes a 5th
   field LATE and WARMUP=1) warm-up + 3 interleaved rounds of k7 / k7_late8 / k6 / k6_late (A 0.7) -> d2_points.log ->
@@ -107,8 +107,8 @@ Running now, unattended (Spark, tmux -L hfrt; never touch tmux main):
 - `d2c` = bench/dualrt/run_d2_chain.sh (log cache/r18/d2c.log). d2 speed done (d2_speed.jsonl). Now in dq2 (full 41
   chunks, agree MNBT=4, KEEPCAP=k7, ~42 min/pass, log dq2.log): k7 DONE (KLD 0.0378, dNLL +0.0096, 41/41);
   k7_late8 started 20:52Z (ends ~13:35 PT); then k7_defall_a035 (~14:20 PT); then `CHAIN_DONE` in d2c.log.
-  The chain's MaxQ GPU check from the Spark fails (no ssh Spark->MaxQ); check from the NAS: `ssh maxq nvidia-smi`
-  (12:50 PT: both MaxQ GPUs idle; es up in tmux -L hfrt on the MaxQ, 239 GB RAM free).
+  The chain's workstation GPU check from the Spark fails (no ssh Spark->workstation); check from the NAS: `ssh workstation nvidia-smi`
+  (12:50 PT: both workstation GPUs idle; es up in tmux -L hfrt on the workstation, 239 GB RAM free).
 - `dq3c` = bench/dualrt/run_dq3_chain.sh (log cache/r18/dq3c.log): waits for CHAIN_DONE, then dq3 = 7-chunk subset,
   agree MNBT=4, KEEPCAP=k7 -> dq3.log, ends `DQ3_DONE` (~9 passes x ~7.5 min + boot, ~15:40 PT):
   k7, k6, k5 (A 0.7); k7 + deferral at A 0.35 of layers 3-12 (dQ1) / 13-22 (dQ2) / 23-32 (dQ3) / 33-43 (dQ4) /
@@ -131,7 +131,7 @@ Findings so far (all measured):
 Stop rule (fixed before dq3 results): calibrate subset -> full with k7 (0.027 -> 0.038, x1.4). If fewer than ~10
 deferred layers fit under 0.1 (full), deferral is a no-go (best case ~+1 tok/s, ~0.4% per deferred layer) and per-layer
 A is not built. If a layer subset fits: per-layer A is needed for speed (blocking is uniform per layer at global A 0.35);
-a ready, compiled (not yet unit-tested) hook patch is at /srv/vllm-research/work/cache/r18/perlayer/sitecustomize.py (copy committed at bench/dualrt/hook_perlayer/)
+a ready, compiled (not yet unit-tested) hook patch is at /data/heteroflash/cache/r18/perlayer/sitecustomize.py (copy committed at bench/dualrt/hook_perlayer/)
 (`ab` becomes [nl,2]; drt_ab.req "A B [json {layer: A}]"; assign gets b["ab"][li]). Test with bench/dualrt/test_defer.py
 before copying into bench/dualrt/hook/, and only when no boot is running.
 
@@ -143,7 +143,7 @@ Exact next steps:
 3. dq4 full 41-chunk quality for finalists (k5 if subset k5 x1.4 < 0.1; any deferral candidate; optionally k7 A0.5).
 4. README.md in the frontier format: fastest point with KLD < 0.1 (with the per-domain caveat: instruction_following
    for k6), fastest inside 0.042, dNLL/top-1, per-domain, where 0.042 falls. Commit as the project account, no
-   co-author; push with _admin/research/heteroflash/r17/push_forgejo.sh (Forgejo only). Final post on task 36, status done.
+   co-author; push with NAS_PATH (Forgejo only). Final post on task 36, status done.
 
 - 14:20 PT (lane session) dq2 DONE, full 41 chunks, agree MNBT=4 (vs Q8: dNLL / KLD / top-1; worst domain; code; paired vs k7):
   k7 +0.0096 / 0.038 / 94.0%, instr 0.060, code 0.034 / 97.2%.

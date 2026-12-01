@@ -1,9 +1,9 @@
 #!/bin/bash
 # Restart the glm53-trace container so it loads the current trace hook and compose (e.g. hook v2 for M2 routing surgery).
-#   ssh -t maxq sudo bash /srv/tools/heteroflash/ops/maxq-trace-restart.sh
+#   ssh -t workstation sudo bash /data/tools/heteroflash/ops/ws-trace-restart.sh
 set -u
-OPS=/srv/tools/heteroflash/ops
-TR=/srv/cache/heteroflash/traces
+OPS=/data/tools/heteroflash/ops
+TR=/data/ws/traces
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
 DD="sudo -u dockerd env XDG_RUNTIME_DIR=/run/user/1002 DOCKER_HOST=unix:///run/user/1002/docker.sock"
 VARIANT=${1:-trace}
@@ -14,11 +14,11 @@ case "$VARIANT" in
 esac
 CFG='{"mode":0,"cudagraph_mode":"NONE"}'
 echo "variant $VARIANT ($SRC)"
-(cd "$OPS/maxq-trace" && $DD docker compose -f compose.run.yaml down) >/dev/null 2>&1
+(cd "$OPS/ws-trace" && $DD docker compose -f compose.run.yaml down) >/dev/null 2>&1
 python3 -I -c 'import json,sys; s=open(sys.argv[1]).read(); open(sys.argv[2],"w").write(s.replace(chr(34)+"__COMPILATION_CONFIG__"+chr(34), json.dumps(sys.argv[3])))' \
-  "$OPS/maxq-trace/$SRC" "$OPS/maxq-trace/compose.run.yaml" "$CFG"
-chmod 644 "$OPS/maxq-trace/compose.run.yaml"
-(cd "$OPS/maxq-trace" && $DD docker compose -f compose.run.yaml up -d) || exit 1
+  "$OPS/ws-trace/$SRC" "$OPS/ws-trace/compose.run.yaml" "$CFG"
+chmod 644 "$OPS/ws-trace/compose.run.yaml"
+(cd "$OPS/ws-trace" && $DD docker compose -f compose.run.yaml up -d) || exit 1
 for i in $(seq 150); do
   sleep 20
   [ "$($DD docker inspect -f '{{.State.Status}}' glm53-trace 2>/dev/null)" = running ] || { $DD docker logs --tail 40 glm53-trace; echo FAILED; exit 1; }

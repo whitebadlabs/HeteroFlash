@@ -5,7 +5,7 @@
 #   DROP = "K TAU RENORM" or "json {...} TAU RENORM" (- = unchanged); ALT = "l1,l2,.." or none (- = unchanged)
 set -u
 TAG=$1; NAME=$2; G=$3; AB=$4; DROP=$5; ALT=$6; ONLY=${7:-essay,chat,hermes}; REPS=${8:-1}
-H=/srv/vllm-research/work/HeteroFlash; OUT=$H/results/2026-11-17-dualrt; FO=${FO:-$H/results/2026-11-17-frontier}; mkdir -p $FO
+H=/data/heteroflash/repo; OUT=$H/results/2026-11-17-dualrt; FO=${FO:-$H/results/2026-11-17-frontier}; mkdir -p $FO
 echo "$G" > $OUT/drt_gates.req; echo "$AB" > $OUT/drt_ab.req
 [ "$DROP" != - ] && echo "$DROP" > $OUT/drt_drop.req
 [ "$ALT" != - ] && echo "$ALT" > $OUT/drt_alt.req

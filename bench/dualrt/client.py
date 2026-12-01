@@ -5,7 +5,7 @@ fixed Hermes-like set (first 2 items of 5 Hermes-suite categories, their own too
 Prints one JSON line per request; output token text is saved for free-running agreement checks."""
 import json, os, re, sys, time, urllib.request
 U = os.environ.get("URL", "http://127.0.0.1:8095"); N = int(os.environ.get("MTP_N", "3")); REPS = int(os.environ.get("REPS", "3"))
-HS = os.environ.get("HERMES", "/srv/vllm-research/work/cache/hermes_suite/items")
+HS = os.environ.get("HERMES", "/data/heteroflash/cache/hermes_suite/items")
 def post(path, body, timeout=3600):
     r = urllib.request.Request(U + path, data=json.dumps(dict(body, model="GLM-5.3-Flash")).encode(), headers={"Content-Type": "application/json"})
     t0 = time.perf_counter(); o = json.load(urllib.request.urlopen(r, timeout=timeout)); return o, time.perf_counter() - t0

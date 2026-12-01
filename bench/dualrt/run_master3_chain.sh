@@ -3,8 +3,8 @@
 # NVFP4 shared+dense speed (k5 35.5 tok/s), confirm the new stack first. Replaces master2 from its map step.
 # (A) d6 speed: SD checkpoint + hook_mean + mean table; (B) dq12 full eval of the same; (C) map remainder d6..d43;
 # (D) bench with the new best config.
-H=/srv/vllm-research/work/HeteroFlash; cd $H; C=/srv/vllm-research/work/cache/r18; FO=$H/results/2026-11-18-deferral
-OUT=$H/results/2026-11-17-dualrt; SD=/srv/vllm-research/models/mixed/full_iq2xxs_nvfp4attn_sd; MT=/out/expert_mean_imx5.npy
+H=/data/heteroflash/repo; cd $H; C=/data/heteroflash/cache/r18; FO=$H/results/2026-11-18-deferral
+OUT=$H/results/2026-11-17-dualrt; SD=/data/heteroflash/models/mixed/full_iq2xxs_nvfp4attn_sd; MT=/out/expert_mean_imx5.npy
 free() { while docker ps --format "{{.Names}}" | grep -q .; do sleep 20; done; }
 free; echo "$(date -u +%H:%M:%SZ) A: d6 speed (SD + mean)"
 L=$C/d6.log

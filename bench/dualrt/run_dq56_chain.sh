@@ -1,7 +1,7 @@
 #!/bin/bash
 # 2026-11-18 rerun of dq5 + dq6 (the first dq5 start was refused: another container, wb-convo-build, was running on the Spark).
 # Waits until no other container runs (never touches them), then dq5 (gate-weight deferral kN_late) and dq6 (union-aware drop).
-H=/srv/vllm-research/work/HeteroFlash; cd $H; FO=$H/results/2026-11-18-deferral
+H=/data/heteroflash/repo; cd $H; FO=$H/results/2026-11-18-deferral
 waitfree() { while docker ps --format "{{.Names}}" | grep -q .; do sleep 30; done; }
 G="1 0 0"; A7="0.7 -1"
 waitfree; echo "$(date -u +%H:%M:%SZ) dq5 start"

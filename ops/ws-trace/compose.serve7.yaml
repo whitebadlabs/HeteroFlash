@@ -1,4 +1,4 @@
-# HeteroFlash G5 variant serve3: owner's serving config (CUDA graphs) with MTP 3 draft tokens, loopback 8001, no hook.
+# HeteroFlash G5 variant serve7: owner's serving config (CUDA graphs) with MTP 7 draft tokens, loopback 8001, no hook.
 # GLM-5.3-Flash EXL3 3.5bpw on vLLM (mratsim/vllm-glm53f-exl3-sm120-turbo r6, commit 7bd2211)
 # Generated from serve_vllm_GLM53f-exl3-35bpw-kv8-mtp3-dcp1-b2048.kk.beta.sh by the agents session on spark.
 # Paths assume the /srv layout; the model dir must be readable by the rootless dockerd user.
@@ -15,9 +15,9 @@ services:
     ulimits:
       memlock: -1
     volumes:
-      - "/srv/models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:/workspace/local_models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:ro"
-      - "/srv/cache/vllm-glm53f-exl3:/cache:rw"
-      - "/srv/cache/vllm-glm53f-exl3/tmp:/container-tmp:rw"
+      - "/data/models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:/workspace/local_models/GLM-5.3-Flash-EXL3-TR3-3.5bpw:ro"
+      - "/data/ws/vllm-cache-exl3:/cache:rw"
+      - "/data/ws/vllm-cache-exl3/tmp:/container-tmp:rw"
       - "./chat_template.multimodal.jinja:/opt/glm53f/chat_template.multimodal.jinja:ro"
     environment:
       - "TMPDIR=/container-tmp"
@@ -104,7 +104,7 @@ services:
       - "{\"video\":0}"
       - "--no-enable-flashinfer-autotune"
       - "--speculative-config"
-      - "{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"draft_sample_method\":\"probabilistic\",\"rejection_sample_method\":\"standard\",\"moe_backend\":\"b12x\",\"attention_backend\":\"B12X\"}"
+      - "{\"method\":\"mtp\",\"num_speculative_tokens\":7,\"draft_sample_method\":\"probabilistic\",\"rejection_sample_method\":\"standard\",\"moe_backend\":\"b12x\",\"attention_backend\":\"B12X\"}"
       - "--override-generation-config"
       - "{\"temperature\": 1, \"top_p\": 0.95}"
     healthcheck:

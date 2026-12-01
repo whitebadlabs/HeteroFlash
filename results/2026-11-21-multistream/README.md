@@ -1,6 +1,6 @@
 # Several users at once (GLM-5.3-Flash, top-4 + union + mean stand-in)
 
-One boot, the Max-Q expert server healthy throughout. Each run: N concurrent streams, 8 prompts x 512 tokens, greedy,
+One boot, the workstation expert server healthy throughout. Each run: N concurrent streams, 8 prompts x 512 tokens, greedy,
 fixed length. Per setting about 100 runs (a looping driver repeated its second round; every run is a valid sample).
 "Share" = fraction of each decode window's distinct experts computed on the Spark GPU (the balance rule A); "cap k" =
 at most k GPU experts per layer-window.

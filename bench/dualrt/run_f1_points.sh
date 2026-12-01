@@ -1,7 +1,7 @@
 #!/bin/bash
 # 2026-11-17 frontier speed points on held boot $TAG, ROUNDS rounds, points interleaved (ABC... ABC...) so boot drift and
 # trajectory noise spread over all points. Each point: essay + 4 chat + 10 Hermes items, 1 rep per round.
-TAG=${TAG:-f1}; H=/srv/vllm-research/work/HeteroFlash; FP=$H/bench/dualrt/frontier_point.sh
+TAG=${TAG:-f1}; H=/data/heteroflash/repo; FP=$H/bench/dualrt/frontier_point.sh
 ALT15=26,27,28,29,30,31,33,34,36,38,40,41,42,43,44
 P=(
  "base|1 1 0|8 0 0|none"

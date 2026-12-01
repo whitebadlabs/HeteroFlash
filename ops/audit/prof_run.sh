@@ -4,16 +4,16 @@
 #   prof_run.sh MODEL_DIR TAG MTP_N
 set -u
 M=$1; TAG=$2; N=${3:-5}
-H=/srv/vllm-research/work/HeteroFlash; IMG=local/hf-spark-native:1
+H=/data/heteroflash/repo; IMG=local/hf-spark-native:1
 OUT=$H/results/2026-11-09-audit/$TAG; mkdir -p $OUT
-PROF=/srv/vllm-research/work/cache/prof/$TAG; rm -rf $PROF; mkdir -p $PROF
+PROF=/data/heteroflash/cache/prof/$TAG; rm -rf $PROF; mkdir -p $PROF
 t() { date -u +%H:%M:%SZ; }
 SPEC_DEF="{\"method\": \"mtp\", \"num_speculative_tokens\": $N, \"attention_backend\": \"B12X\"}"
 docker stop qfn >/dev/null 2>&1
 for i in $(seq 40); do [ "$(free -g | awk '/^Mem:/{print $7}')" -ge 100 ] && break; sleep 3; done
 docker rm -f hf-r3 >/dev/null 2>&1
-docker run -d --name hf-r3 --gpus all --ipc=host -p 127.0.0.1:8095:8095 -v $M:/m:ro -v $PROF:/prof -v /srv/vllm-research/work/cache/control_chat_template.jinja:/tmpl.jinja:ro \
-  -v /srv/vllm-research/work/cache/b12x:/cache/b12x -e B12X_COMPILE_CACHE_DIR=/cache/b12x \
+docker run -d --name hf-r3 --gpus all --ipc=host -p 127.0.0.1:8095:8095 -v $M:/m:ro -v $PROF:/prof -v /data/heteroflash/cache/control_chat_template.jinja:/tmpl.jinja:ro \
+  -v /data/heteroflash/cache/b12x:/cache/b12x -e B12X_COMPILE_CACHE_DIR=/cache/b12x \
   -e VLLM_KV_CACHE_LAYOUT=BLHNC -e B12X_LUT_E4M3_SMEM=0 -e HF_HUB_OFFLINE=1 -e VLLM_ENGINE_READY_TIMEOUT_S=3600 ${EXTRA_ENV:-} \
   --entrypoint vllm $IMG serve /m --port 8095 --host 0.0.0.0 --served-model-name GLM-5.3-Flash \
   --quantization modelopt_mixed --dtype bfloat16 --max-num-seqs 1 --gpu-memory-utilization 0.90 --trust-remote-code \
@@ -99,7 +99,7 @@ for rep in range(3):
 PY
 if [ -n "${HERMES:-}" ]; then   # Hermes-style workload: suite slice, spec-decode counters before/after
   m() { curl -s http://127.0.0.1:8095/metrics | awk '/^vllm:spec_decode_num_drafts_total/{d=$2} /^vllm:spec_decode_num_accepted_tokens_total/{a=$2} END{print d+0, a+0}'; }
-  read d0 a0 < <(m); S=/srv/vllm-research/work/cache/hermes_suite
+  read d0 a0 < <(m); S=/data/heteroflash/cache/hermes_suite
   docker run --rm --network host -e PYTHONPATH=/s/pylib -e NLTK_DATA=/s/pylib/nltk_data -v $S:/s -w /s --entrypoint python3 $IMG \
     run_suite.py --endpoint http://127.0.0.1:8095 --model GLM-5.3-Flash --out answers_prof_$TAG.jsonl --thinking off --limit 8 \
     --categories reasoning coding tool_calling instruction_following multi_turn 2>&1 | tail -1
