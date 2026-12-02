@@ -33,7 +33,7 @@ The same approach also runs DeepSeek-V4-Pro (1.6T parameters) on two RTX PRO 600
 drive, and two models on a consumer gaming PC; all results are in the table below. The DeepSeek-V4-Pro speeds are in the
 range of the best published one-GPU results, which use lossy 3-4-bit requants and 768 GB to ~1 TB of RAM (about a
 quarter to a third of the RAM, but two GPUs instead of one; one of them reaches up to 19 tok/s with its own draft
-model). Full comparison: [technical report](paper/heteroflash.pdf), section 6.13.
+model). Full comparison: [technical report](paper/heteroflash.pdf), Section VI-M.
 
 ![GLM-5.3-Flash on 1 DGX Spark + workstation CPU: speed vs quality, HeteroFlash frontier against the standard 2-bit build](docs/frontier.svg)
 
@@ -123,7 +123,7 @@ official BF16 weights. A change is kept only if it moves the speed-quality front
 ![How each step raised single-user decode speed](docs/speed_steps.svg)
 
 How to read this: each row is a cumulative step that adds one change on top of all the rows above it. The rows were
-measured on different days and on slightly different workloads ([technical report](paper/heteroflash.pdf), section 6.3, has
+measured on different days and on slightly different workloads ([technical report](paper/heteroflash.pdf), Section VI-C, has
 the details), so the increments are
 approximate, not a clean ablation.
 
@@ -172,13 +172,13 @@ the workstation (69 ms per step), then a separate network lane for those late pi
 - Two-GPU server bar: KL at most 0.042, extra log-loss at most +0.0148, top-1 at least 94.0% (the server's own scores
   on the same tokens). The accurate setting is the fastest point we measured inside all three; the next faster one,
   top-5 + 3 late (31.3 tok/s), misses (KL 0.043, top-1 93.5%).
-- Boot-by-boot numbers and per-step timings are in the [technical report](paper/heteroflash.pdf) (sections 5-6).
+- Boot-by-boot numbers and per-step timings are in the [technical report](paper/heteroflash.pdf) (Sections V-VI).
 - Consumer PC rows: a consumer gaming PC (8 GB GPU, ~12 GB free RAM, NVMe SSD), stock llama.cpp plus a small switchable
   patch (top-K without renormalising, union-aware routing, mean stand-in); 8,192 tokens of the same evaluation text.
   Results: [`results/2026-11-29-consumer-pc/`](results/2026-11-29-consumer-pc/); patch: [`llamacpp_patches/consumer_pc/`](llamacpp_patches/consumer_pc/).
 - DeepSeek-V4-Pro rows: two RTX PRO 6000 Max-Q GPUs, 256 GB of RAM (246 GiB usable), NVMe RAID 0; llama.cpp with
   switchable patches; official weights with the FP4 experts bit-exact (FP8 non-expert weights as Q8_0). Top-1 agreement
-  for these and the consumer-PC rows: technical report (DeepSeek-V4-Pro details in section 6.13). Results:
+  for these and the consumer-PC rows: technical report (DeepSeek-V4-Pro details in Section VI-M). Results:
   [`results/2026-11-30-dsv4-pro/`](results/2026-11-30-dsv4-pro/); patches: [`llamacpp_patches/deepseek_v4/`](llamacpp_patches/deepseek_v4/)
   (expert budget and converter; the MoE-cache patch with the O_DIRECT reader follows with its llama.cpp pull request).
 
@@ -344,8 +344,8 @@ accumulation order makes the fits vary slightly, so KL differences of 1-2% are t
 
 ## Technical report
 
-The full technical write-up is a LaTeX technical report: [paper/heteroflash.pdf](paper/heteroflash.pdf) (source:
-[paper/heteroflash.tex](paper/heteroflash.tex)). It covers the problem and hardware, the system design (expert
+The full technical write-up is the technical report *How to Serve Outrageously Large Mixture-of-Experts Models on the
+Most Constrained Hardware*: [paper/heteroflash.pdf](paper/heteroflash.pdf). It covers the problem and hardware, the system design (expert
 placement and the in-graph mailbox exchange), the methods with their formulas (balance rule, top-k truncation,
 union-aware routing, mean-output stand-in, late weak picks and their network lane, quality metrics and bars), the evaluation protocol, every
 measurement with its source file, a DeepSeek-V4-Pro study with a comparison against published results, twelve labelled findings including the negative results, limitations, and how to
