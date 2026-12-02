@@ -1,38 +1,44 @@
-\documentclass[conference]{IEEEtran}
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\documentclass[sigconf,nonacm]{acmart}
 % HeteroFlash technical report. Copyright Whitebad Labs. Build: latexmk -pdf heteroflash.tex
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath}
 \usepackage{booktabs,tabularx,array}
 \usepackage{graphicx}
-\usepackage[dvipsnames]{xcolor}
-\usepackage{microtype}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[obeyspaces,spaces]{url}
 \usepackage{xurl}
 \usepackage{adjustbox}
-\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-  pdftitle={How to Serve Outrageously Large Mixture-of-Experts Models on the Most Constrained Hardware},pdfauthor={Whitebad Labs}]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Serve Outrageously Large Mixture-of-Experts Models on the Most Constrained Hardware}}
+\settopmatter{printacmref=false, printccs=false, printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\setcitestyle{numbers,sort&compress}
+\pagestyle{plain}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\headheight}{14pt}
 
-% Run-in bold paragraph heads without IEEEtran's "a)" numbering and trailing colon.
-\renewcommand{\paragraph}[1]{\par\vspace{1.2ex plus .5ex minus .2ex}\noindent\textbf{#1}\hspace{0.5em}}
+% Run-in bold paragraph heads.
+\newcommand{\phead}[1]{\par\addvspace{1.2ex plus .5ex minus .2ex}\noindent\textbf{#1}\hspace{0.5em}}
 \newcommand{\tps}{\,tok/s}
 \newcommand{\ms}{\,ms}
 \newcommand{\KL}{\mathrm{KL}}
 \newcommand{\dNLL}{\Delta\mathrm{NLL}}
 \newcommand{\fpath}[1]{\path{#1}}
-\newcommand{\finding}[2]{\paragraph{#1}\emph{#2}\ }
+\newcommand{\finding}[2]{\phead{#1}\emph{#2}\ }
 \renewcommand{\arraystretch}{1.12}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
-\title{\fontsize{20}{24}\selectfont How to Serve Outrageously Large Mixture-of-Experts Models\\ on the Most Constrained Hardware\\[0.15em]
-{\Large Technical Report}\vspace{-0.6em}}
-\author{\IEEEauthorblockN{Whitebad Labs}}
+\title[Serve Outrageously Large MoE Models on the Most Constrained Hardware]{Serve Outrageously Large Mixture-of-Experts Models\\ on the Most Constrained Hardware}
+\subtitle{Technical Report}
+\author{Whitebad Labs}
+\affiliation{\institution{}\country{}}
 
 \begin{document}
 \maketitle
+\pdfinfo{/Author (Whitebad Labs)}
 
-\begin{abstract}
+\section*{Abstract}
 Frontier open language models are large mixture-of-experts (MoE) models: each token activates only a few experts, so they
 are cheap to run, but every expert must be readable from fast memory, so they are expensive to hold. HeteroFlash treats
 the model and modest hardware as one design problem. It decides which experts stay on the GPU and which are computed by
@@ -55,16 +61,19 @@ path. On DeepSeek-V4-Pro (1.6T parameters), the same expert tiering on a worksta
 an NVMe array runs 5.1--6.0\tps{} with every expert computed, or 8.8\tps{} at KL 0.023: in the range of the best
 published single-GPU results, which use lossy 3--4-bit requantizations and 768\,GB to about 1\,TB of RAM (about a
 quarter to a third of the RAM, but two GPUs instead of one). We report every measurement
-with its source file, including the ideas that did not work.
-\end{abstract}
+with its source file, including the ideas that did not work. Next, we plan to run Kimi K3 (2.8T parameters) on a
+MacBook Air-class laptop.
 
-\begin{figure*}[!t]
+\begin{figure}[t]
   \centering
-  \includegraphics[width=0.85\textwidth]{figures/frontier.pdf}
+  \includegraphics[width=\columnwidth]{figures/frontier.pdf}
+  \Description{Scatter plot of KL divergence against decode speed for each HeteroFlash setting and the 2-bit reference build.}
   \caption{Speed--quality frontier of HeteroFlash on GLM-5.3-Flash (one DGX Spark plus a workstation CPU, one user)
-  against the standard 2-bit build that holds every expert on the Spark. Lower right is better.}
+  against the standard 2-bit build that holds every expert on the Spark. Lower right is better. KL is the per-token
+divergence from a near-lossless copy of the official weights over 41,943 scored tokens. The accurate setting runs at
+29.4\tps{} and KL 0.036, the fast setting at 44.1\tps{} and KL 0.0996, and the 2-bit build at 27.5\tps{} and KL 0.239.}
   \label{fig:frontier}
-\end{figure*}
+\end{figure}
 
 \section{Introduction}
 \label{sec:intro}
@@ -83,7 +92,7 @@ and when each piece of work has to finish. A change is kept only if it moves the
 is yes: at 29.4\tps{} HeteroFlash is inside the two-GPU server's own quality on all three overall measures
 (Appendix~\ref{sec:res-gpuq}).
 
-\paragraph{Results.} Table~\ref{tab:headline} lists the operating points. The fast setting computes the 3 strongest
+\phead{Results.} Table~\ref{tab:headline} lists the operating points. The fast setting computes the 3 strongest
 expert picks on time, lets the workstation compute picks 4 and 5 (sent over a second network lane) and add them one
 layer later, and replaces picks 6--8 with each expert's mean output. It decodes 44.1\tps{} at KL 0.0996, against
 27.5\tps{} at KL 0.239 for the 2-bit build: 60\% faster with 2.4$\times$ less drift. Its top choice disagrees with the
@@ -124,7 +133,7 @@ This runtime, all experts on the workstation CPU, no techniques & 15--18 & -- & 
 \end{tabularx}
 \end{table}
 
-\paragraph{Contributions.}
+\phead{Contributions.}
 \begin{itemize}
   \item A two-machine runtime that computes each routed expert where its weights live: hot experts on the Spark GPU,
     every other expert on the workstation CPU next to its RAM, exchanging only activations and partial sums through an
@@ -264,6 +273,7 @@ systems (device-visible mailboxes, one captured graph); it is not claimed as new
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=0.88\textwidth]{figures/levers.pdf}
+  \Description{Diagram of the four levers on the cost of one decoded token.}
   \caption{The four levers on the cost of one decoded token: where each expert runs, how many bits each weight needs,
   which expert work is worth doing, and when each piece of work has to finish.}
   \label{fig:levers}
@@ -303,7 +313,7 @@ the top-5 point.
 For token $t$ in layer $\ell$ let $r_{t,i} \in \{0,\dots,7\}$ be the rank of pick $i$ among the token's 8 picks by gate
 weight (ties broken by slot), so rank 0 is the strongest pick.
 
-\paragraph{Top-$K$ truncation and thresholds.} A pick is a \emph{core} pick when
+\phead{Top-$K$ truncation and thresholds.} A pick is a \emph{core} pick when
 \begin{equation}
   i \in \mathcal{C}_t \iff r_{t,i} < K \;\wedge\; g_{t,i} \ge \tau \sum_{j\in\mathcal{T}(x_t)} g_{t,j},
   \label{eq:core}
@@ -313,7 +323,7 @@ dropped weight is \emph{not} redistributed: the kept picks keep their original t
 rescales the kept weights by $\sum_{j\in\mathcal{T}} g_{t,j} / \sum_{j\in\mathcal{C}_t} g_{t,j}$; finding F1 shows it is
 worse on GLM-5.3-Flash, Qwen3-30B and DeepSeek-V4-Pro, though not on gpt-oss-120b.
 
-\paragraph{Union-aware routing.} In a verify window of $T$ positions the core picks define the experts that must be
+\phead{Union-aware routing.} In a verify window of $T$ positions the core picks define the experts that must be
 read, $\mathcal{U}^{\mathcal{C}} = \{\,e(i) : i \in \mathcal{C}_t,\ t = 1,\dots,T\,\}$, where $e(i)$ is the expert of pick
 $i$. A weaker pick is kept if its expert is already in that set:
 \begin{equation}
@@ -325,7 +335,7 @@ memory traffic, are exactly those of plain top-$K$; the extra tail picks cost on
 batch-aware selection of Lynx~\citep{lynx}, which shares experts across concurrent requests in a batch, to the speculative
 verify window of a single request, where batch-level sharing does nothing.
 
-\paragraph{Mean-output stand-in.} For each layer $\ell$ and expert $e$ we precompute the mean output over calibration
+\phead{Mean-output stand-in.} For each layer $\ell$ and expert $e$ we precompute the mean output over calibration
 picks $\mathcal{P}_{\ell,e}$ (calibration text, not the evaluation set), using the runtime's own Q4\_K kernel:
 \begin{equation}
   \mu_{\ell,e} \;=\; \frac{1}{|\mathcal{P}_{\ell,e}|}\sum_{x\in\mathcal{P}_{\ell,e}} E_{\ell,e}(x) \;\in\; \mathbb{R}^{h}.
@@ -348,7 +358,7 @@ expert reads.
 GPU and CPU work overlap within a layer, the link is tuned for latency (finding F6), and speculative decoding commits
 about 2.9 tokens per step.
 
-\paragraph{Late weak picks.} With a late depth $D$, the picks ranked just below the on-time budget that are not kept by
+\phead{Late weak picks.} With a late depth $D$, the picks ranked just below the on-time budget that are not kept by
 union routing,
 \begin{equation}
   \mathcal{L}_t \;=\; \{\, i \in \mathcal{T}(x_t)\setminus\mathcal{K}_t \;:\; K \le r_{t,i} < K + D \,\},
@@ -373,7 +383,7 @@ union picks) on time, picks 4--5 one layer late, picks 6--8 replaced by $\mu$. B
 $\Lambda_\ell$ at layer $\ell$, the late work runs on workstation time that is otherwise idle; it pays only while the
 workstation has that slack (finding F12).
 
-\paragraph{A second network lane for late picks.} The late request first shared one connection with the main
+\phead{A second network lane for late picks.} The late request first shared one connection with the main
 per-layer requests (main $\ell$, late $\ell$, main $\ell+1$, in order), so it could run only between main $\ell$'s reply
 and main $\ell+1$'s request, and a main request could queue behind it. The late requests now travel on a second
 connection. The workstation serves it with the same 32 threads: while waiting for main-lane bytes it runs a late job as
@@ -381,7 +391,7 @@ one parallel region of small work items (32 weight rows each), checks the main c
 work every thread stops at its next item boundary (about 20\,\textmu s) and resumes later. Each row is computed by one
 thread with the same kernels and summation order as the main lane, so the results are bit-identical.
 
-\paragraph{Whole-partial deferral.} A coarser variant adds the workstation's entire partial sum of layer $\ell$ (the last
+\phead{Whole-partial deferral.} A coarser variant adds the workstation's entire partial sum of layer $\ell$ (the last
 term of~\eqref{eq:split}) one layer late, so the GPU never blocks. It carries strong picks too and fails on quality
 (finding F9).
 
@@ -404,7 +414,7 @@ speed--quality frontier; points that trade speed for quality are reported as wel
 \section{Experimental setup}
 \label{sec:setup}
 
-\paragraph{Speed.} Batch 1, greedy, MTP with 3 draft tokens, CUDA graphs. Each frontier point is a run-time switch on
+\phead{Speed.} Batch 1, greedy, MTP with 3 draft tokens, CUDA graphs. Each frontier point is a run-time switch on
 one server boot, so points run interleaved, round-robin, on the same server. A round sends 15 requests: one 256-token
 essay, 4 chat prompts (prose, code, chat, reasoning; 400 tokens) and 10 agent-style items (2 each of tool calling,
 multi-turn, coding, prose and reasoning, taken from public benchmarks; 300 tokens; the \texttt{hermes} group in the
@@ -413,7 +423,7 @@ rounds. The GPU kernel work and late-pick points (Appendices~\ref{sec:res-kernel
 median over interleaved rounds; there, requests hit by a rare multi-second stall (own time per step of 100\ms{} or more)
 are left out.
 
-\paragraph{Quality.} A balanced evaluation set of 41 chunks with 41,943 scored tokens in 7 domains (writing/chat,
+\phead{Quality.} A balanced evaluation set of 41 chunks with 41,943 scored tokens in 7 domains (writing/chat,
 knowledge QA, math, code, multilingual, instruction following, long context), with prompt \emph{and} answer text. Each
 chunk has 2,048 tokens and its second half (1,023 positions) is scored. Every position runs through the split path in
 decode-sized batches (16 tokens per step, eager mode). Logits are compared with a Q8\_0 quantization of the BF16 weights
@@ -431,7 +441,7 @@ $\overline{\KL}_d$ averages over that domain's positions only. $\dNLL$ is the me
 per token. Some screens use a 7-chunk subset (one chunk per domain), marked as such. Throughout, ``KL'' in tables means
 $\overline{\KL}$.
 
-\paragraph{Two quality bars.} The \emph{control bar} is the two-GPU control's own cost, scored against the same proxy on
+\phead{Two quality bars.} The \emph{control bar} is the two-GPU control's own cost, scored against the same proxy on
 the same tokens: $\dNLL = +0.0148$ (SE 0.0017), $\overline{\KL} = 0.042$, top-1 94.0\%. A point is \emph{inside} the
 control bar only if all three metrics are at least as good:
 \begin{equation}
@@ -441,10 +451,10 @@ control bar only if all three metrics are at least as good:
 The looser \emph{go/no-go bar}~\eqref{eq:gonogo} (KL at most 0.1, no domain above 0.15, tool calling at least 87/100) is
 the one the fastest settings are held to.
 
-\paragraph{Task scores.} Tool calling uses tool-eval-bench~\citep{tooleval} with leaderboard settings. Differences of 2--3
+\phead{Task scores.} Tool calling uses tool-eval-bench~\citep{tooleval} with leaderboard settings. Differences of 2--3
 points are within run-to-run noise.
 
-\paragraph{Standard errors.} Standard errors in parentheses in the tables are token-level (iid) unless stated
+\phead{Standard errors.} Standard errors in parentheses in the tables are token-level (iid) unless stated
 otherwise. Tokens in one chunk share context, so these understate the uncertainty of an absolute level: by about
 4.5$\times$ for mean KL, 1.25--2$\times$ for $\dNLL$ and about 2$\times$ for top-1 (Section~\ref{sec:gate}). The
 anchor rule that decides which speeds may be compared across boots is in Appendix~\ref{app:glm}.
@@ -498,6 +508,7 @@ it was 1.45$\times$.
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/speed_steps.pdf}
+  \Description{Bar chart of cumulative decode-speed steps from 6.5 to 44.1 tokens per second.}
   \caption{Cumulative steps from 6.5 to 44.1\tps. Each row adds one change on top of all the rows above it. Rows were
   measured on different boots and slightly different workloads, so the increments are approximate, not a clean
   ablation.}
@@ -596,7 +607,7 @@ TTFT for an 8K prompt is 105.6\,s with 4,096-token prefill batches (195.6\,s wit
 when they would come from NVMe is both faster and closer to the full model than plain top-4: top-3 reaches
 8.8--8.9\tps{} at KL 0.023, top-2 10.7--11.2\tps{} at KL 0.046.
 
-\paragraph{Comparison with published results} (Table~\ref{tab:dsv4cmp}). With every expert computed, HeteroFlash's
+\phead{Comparison with published results} (Table~\ref{tab:dsv4cmp}). With every expert computed, HeteroFlash's
 tiering (5.1--6.0\tps) is slower than the best published single-GPU runs, which use lossy requantizations: 8.4\tps{}
 (4-bit), $\sim$10\tps{} (3-bit) and up to $\sim$19\tps{} with that run's own draft model. Its 8.8\tps{} point at KL
 0.023 (and 10.7--11.2\tps{} at KL 0.046) is in the range of the runs without a draft model, on about a quarter to a
@@ -606,7 +617,7 @@ long prompts: 105.6\,s for 8K tokens against 45.9\,s reported with 8,192-token b
 
 \section{The same levers on a consumer PC}
 \label{sec:pc}
-\paragraph{Consumer PC.} To test whether the expert-budget levers depend on this hardware, we repeat them on a consumer
+\phead{Consumer PC.} To test whether the expert-budget levers depend on this hardware, we repeat them on a consumer
 gaming PC (8\,GB RTX 2080 on PCIe 3.0, 6-core i7-8700, runs capped at 12\,GB of RAM, NVMe SSD) with stock
 llama.cpp~\citep{llamacpp} (commit 9fcc40d, CUDA 12.9) plus a small patch, off unless switched on, for top-$K$ without
 renormalisation, union-aware routing and the mean stand-in. Models: Qwen3-30B-A3B (Q4\_K\_M, 18.6\,GB) and gpt-oss-120b
@@ -615,7 +626,7 @@ Qwen against its BF16 weights, gpt-oss against its own unmodified output (no hig
 its perplexity is 463, so its KLs are inflated and comparable only with each other). Speed: one user, median of 8
 answers of 192 tokens (Qwen) or 4 of 64 tokens (gpt-oss, about 10\% noise).
 
-\paragraph{On a consumer PC} (Table~\ref{tab:pc}), dropping experts is the largest speed lever on both models, and
+\phead{On a consumer PC} (Table~\ref{tab:pc}), dropping experts is the largest speed lever on both models, and
 not renormalising again beats renormalising on Qwen3-30B (1.2--3.3$\times$ lower KL, top-6 to top-2), but not on
 gpt-oss-120b, where renormalising tied or was slightly better (top-2 KL 0.938 vs 0.947; top-3 0.351 vs 0.389). Speculative decoding, which union-aware routing needs, is a net loss there.
 
@@ -692,7 +703,7 @@ fast, top-3 + 2 late, 44.1\tps & 0.0996 $\pm$ 0.0062: \textbf{fail} \\
 \end{tabularx}
 \end{table}
 
-\paragraph{Noise floors.} Teacher-forced capture is deterministic: re-captured 2,048-token chunks give per-token
+\phead{Noise floors.} Teacher-forced capture is deterministic: re-captured 2,048-token chunks give per-token
 arrays with identical md5 across reboots and days, so re-running a configuration adds no noise and the only
 uncertainty is which text was sampled. Its size depends on the question. Tokens of one chunk share context, so
 token-level SEs understate it; a chunk bootstrap stratified by domain gives 4.4--4.9$\times$ the token-level SE of
@@ -701,14 +712,14 @@ on the same tokens has a paired SE of only 0.0005--0.0026, because text difficul
 +0.0143 $\pm$ 0.0023 against top-4. Long context is the exception: two clean repeats of the same 16K-token documents
 differ by direct KL 0.053--0.058.
 
-\paragraph{Injected faults.} A fault hook injects 7 classes (weight scale, dropped experts, router noise, position
+\phead{Injected faults.} A fault hook injects 7 classes (weight scale, dropped experts, router noise, position
 offset, sparse-selector mask, KV latent noise, mantissa truncation) at three strengths each, plus 3 tokenizer and
 template faults: 24 faults, each scored on S14 against the same-boot clean pass with change thresholds fixed before
 the results. The gate catches 17 of the 24, 16 by mean KL alone and one more (a 5\% weight-scale error) by $\dNLL$.
 Each of the 7 misses moves KL by at most 0.0013, less than an equal-math kernel swap on the same subset (up to
 0.0020). No known-good variant crosses the thresholds; this is in-sample, and 5 of the 8 pairs are bit-identical.
 
-\paragraph{Tiers and verdicts.} The gate has a validity tier, a smoke tier on S14, a full tier on all 41 chunks
+\phead{Tiers and verdicts.} The gate has a validity tier, a smoke tier on S14, a full tier on all 41 chunks
 (absolute bar plus paired 3-SE flags on KL, $\dNLL$ and the tails, with a shape check) and a behaviour tier
 (generation smoke test, paired tool-eval, paired task evaluations); Appendix~\ref{app:gate} has the details. Release
 rule B asks for mean KL at most the bar minus one absolute SE, $0.10 - 0.0062 = 0.0938$. A point inside that margin
@@ -717,13 +728,30 @@ Top-4, top-4 + 2 late (38.9\tps) and the accurate setting (29.4\tps, full tier o
 44.1\tps{} at KL $0.0996 \pm 0.0062$, is below 0.10 on this fixed set but fails rule B. So 44.1\tps{} is a
 frontier point, and the release setting is top-4 + 2 late at 38.9\tps{} and KL 0.073.
 
-\paragraph{A second backend.} The same rules carry to DeepSeek-V4-Pro on llama.cpp on the two-GPU workstation
+\phead{A second backend.} The same rules carry to DeepSeek-V4-Pro on llama.cpp on the two-GPU workstation
 (Section~\ref{sec:res-dsv4}). There a rerun of the same memory layout gives KL 0.000000 and 100\% top-1 agreement,
 while two memory layouts of the same file differ by KL 0.077, from arithmetic order rather than a bug. On the Spark
 the 2K captures are bit-exact and 16K repeats differ by about 0.05, and kernel or summation-order changes whose
 direct run-against-run KL is about 0.01 move KL against a fixed reference by only $\pm$0.0003. So the gate scores
 every backend against one stored reference, never one backend against another, and uses each backend's own measured
 floor.
+\section{Ongoing work: a 2.8T model on a laptop}
+\label{sec:kimi}
+\emph{This section is a plan; nothing in it has been run, and every number is an estimate from published
+specifications and file headers.} The next target is Kimi K3: 2.8T parameters in total, about 104B activated per
+token, 896 routed experts per layer of which 16 are picked, and about 1.56\,TB of official weights (MXFP4 experts,
+BF16 dense part). The machine is a MacBook Air-class laptop: an M5 Air has at most 32\,GB of unified memory at
+153\,GB/s and an internal SSD that reads about 6.5\,GB/s. At official precision one token reads about 137\,GB, and
+more than half of that is the dense part, not the experts. So the model can only run with the dense part
+re-quantized to about 3 bits (about 22\,GB) and held in memory, and with the experts streamed from the SSD; the few
+gigabytes left over hold so few experts that the hit rate is about zero. Bandwidth arithmetic then gives about
+0.19\tps{} with all 16 experts at their native 4 bits, and about 1\tps{} only with hard cuts, such as top-2 at 4 bits
+or top-4 at 2 bits. Time to first token is minutes, because a prompt of a few hundred tokens touches every expert.
+The plan is a virtual Air on the DGX Spark, a cgroup with 32\,GB of memory, 10 Arm cores and capped I/O, running the
+O\_DIRECT expert reader and the top-$K$ cut on disk misses from Section~\ref{sec:res-dsv4} and
+Appendix~\ref{app:dsv4}. The quality cost of those cuts is not measured, and it is the research question: at about
+3.5\,GB read from disk per token, is it better to compute fewer experts at full precision or more experts at low
+precision? The correctness gate of Section~\ref{sec:gate} will score the answer.
 \section{Limitations and what is not measured}
 \label{sec:limits}
 \begin{itemize}
@@ -786,12 +814,21 @@ the workstation. The system is not lossless and not yet at the
 two-GPU server's 151\tps; math and knowledge scores on GLM itself, and time to first token on long prompts, are the
 next measurements. The expert tiering also carries over to DeepSeek-V4-Pro (1.6T) on two workstation GPUs, RAM and
 NVMe: 5.1--6.0\tps{} with every expert computed, or 8.8\tps{} at KL 0.023, in the range of the best published
-single-GPU results for that model, which use lossy 3--4-bit requantizations and three to four times the RAM.
+single-GPU results for that model, which use lossy 3--4-bit requantizations and three to four times the RAM. Next is a 2.8T model, Kimi K3, on a MacBook Air-class laptop
+(Section~\ref{sec:kimi}): a plan whose quality cost is the open question.
 
-\bibliographystyle{IEEEtranN}
+% The references carry no dates; drop the style's "[n. d.]" placeholder.
+\makeatletter
+\let\hf@bibinfo\bibinfo
+\renewcommand\bibinfo[2]{\def\hf@a{#1}\def\hf@y{year}\ifx\hf@a\hf@y\expandafter\hf@skipyear\else\hf@bibinfo{#1}{#2}\fi}
+\def\hf@skipyear{\@ifnextchar\natexlab{\hf@skipnl}{\hf@skipdot}}
+\def\hf@skipnl\natexlab#1.{\ignorespaces}
+\def\hf@skipdot.{\ignorespaces}
+\makeatother
+\bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
 
-\appendices
+\appendix
 
 \section{Hardware}
 \label{app:hw}
@@ -818,7 +855,7 @@ DeepSeek-V4-Pro study (separate; Section~\ref{sec:res-dsv4}) & the workstation a
 \section{Detailed GLM-5.3-Flash results}
 \label{app:glm}
 This appendix holds the per-boot tables and the lever-by-lever measurements behind Section~\ref{sec:results}.
-\paragraph{Anchors.} Every speed boot re-runs reference points from the first boot. If an anchor misses by more than
+\phead{Anchors.} Every speed boot re-runs reference points from the first boot. If an anchor misses by more than
 0.3\tps, the boot's other points are not trusted. That rule rejected boot f2 (finding F8). Boot f3 missed it on one
 anchor by 0.40\tps, entirely in its cold first round, so its results are reported as same-boot comparisons
 (Section~\ref{sec:res-frontier}). Boot d6 (Appendix~\ref{sec:res-stack}) did not re-run the f1 anchors. Its nearest
@@ -851,7 +888,7 @@ first deployment & off-the-shelf llama.cpp splitting the model's layers between 
 \end{tabularx}
 \end{table*}
 
-\begin{table*}[!t]
+\begin{table*}[t]
 \centering\small
 \caption{Early speed progression with workloads. Sources in Appendix~\ref{app:artifacts}.}
 \label{tab:progression}
@@ -894,7 +931,7 @@ top-4, weights renormalised & not timed & +0.1234 (0.0034) & 0.174 & 86.6\% & fa
 \end{tabularx}
 \end{table*}
 
-\paragraph{Earlier operating point: top-7 with the KDA split off, 25.7\tps{} on warm rounds} (25.62 pooled, including
+\phead{Earlier operating point: top-7 with the KDA split off, 25.7\tps{} on warm rounds} (25.62 pooled, including
 the cold first round; superseded by Appendices~\ref{sec:res-nvfp4} and~\ref{sec:res-stack}). Boot f3 missed the 0.3\tps{}
 anchor rule on one anchor, so these are same-boot comparisons. That is about +7.5\% over lossless on the same boot (23.9,
 derived from rounds 2--3) and +10\% over f1's lossless 23.2. $\dNLL$ and KL are inside the control bar. Same-top-1 is
@@ -969,15 +1006,15 @@ top-4 + union + stand-in & 38.12 & 75.5 & 2.88 & +0.0320 (0.0024) & 0.085 & 90.7
 
 At top-6 every domain is within 0.1. The same checkpoint without union or stand-in (boot d5): top-7 31.32, top-6 32.73, top-5 35.46\tps.
 
-\paragraph{What the stand-in and union each buy} (7-chunk subset, NVFP4-attention checkpoint, same boot): top-5 plain
+\phead{What the stand-in and union each buy} (7-chunk subset, NVFP4-attention checkpoint, same boot): top-5 plain
 KL 0.085, + stand-in 0.056, + union + stand-in 0.045; top-4 + stand-in 0.081, + union + stand-in 0.063. On this model
 the stand-in roughly halves the cost of the dropped picks. It does not transfer to Qwen3-30B-A3B, where it is neutral to
 slightly worse (Table~\ref{tab:rejected}).
 
-\paragraph{The 2-bit comparison point} (all routed experts IQ2\_XXS on the Spark GPU, same evaluation and scorer): KL
+\phead{The 2-bit comparison point} (all routed experts IQ2\_XXS on the Spark GPU, same evaluation and scorer): KL
 0.239, top-1 84.9\%, $\dNLL = +0.183$, at about 27--28\tps. $0.239 / 0.065 = 3.7$.
 
-\paragraph{Tool calling} (tool-eval-bench, leaderboard settings): 90/100 for top-5 + union + stand-in vs 89/100 for the
+\phead{Tool calling} (tool-eval-bench, leaderboard settings): 90/100 for top-5 + union + stand-in vs 89/100 for the
 all-8-experts FP8 baseline. The difference is within run-to-run noise, so we read it as matching the baseline. Decode on
 the same benchmark: 28.1 vs 20.8\tps.
 
@@ -1246,7 +1283,7 @@ only moves the same Q4\_K experts between the two machines, and tool calling wit
 
 \section{DeepSeek-V4-Pro details}
 \label{app:dsv4}
-\paragraph{Setup.} The official weights are repacked for llama.cpp~\citep{llamacpp} without touching the experts: they
+\phead{Setup.} The official weights are repacked for llama.cpp~\citep{llamacpp} without touching the experts: they
 stay in their native FP4 (MXFP4, bit-for-bit); the FP8 non-expert weights become Q8\_0 (near-lossless; BF16/F32 kept).
 The model file is 852\,GB: 30\,GB non-expert, 822\,GB experts. The two GPUs run attention, shared and dense parts
 (layer split) plus a per-expert GPU cache (145,000\,MiB); experts that miss it come from a pinned RAM tier or from NVMe.
@@ -1274,7 +1311,7 @@ batches, so its rows and the plain top-4 row beside them are scored in 8-token b
 tokens; the renormalising and union comparisons below use 4,096-token batches, 32 chunks). Their KL depends on the
 cache state: at top-3 the KL run dropped 15.3\% of picks, the speed run 17.7\%.
 
-\paragraph{Where stock llama.cpp loses time.} At 824\ms{} per token it reads only 2.4\,GB/s from an array that
+\phead{Where stock llama.cpp loses time.} At 824\ms{} per token it reads only 2.4\,GB/s from an array that
 delivers $\sim$22\,GB/s with O\_DIRECT, with 30 cores busy. 58\% of CPU time sits in one kernel spinlock: the
 page-cache lock taken when memory-map readahead inserts pages of the single 852\,GB file (plus 9.5\% direct reclaim).
 More copy threads make it worse (69--79\% in the same lock). With the same GPU cache, reading misses with O\_DIRECT
@@ -1284,7 +1321,7 @@ lossless setting, 84--99\ms{} of the 166\ms{} per token go to fetching and uploa
 NVMe); the rest is GPU-side work over 61 sequential layers. Disabling CUDA graphs changes nothing measurable (5.09 vs
 5.10\tps).
 
-\paragraph{What did not work.}
+\phead{What did not work.}
 \begin{itemize}
   \item \textbf{Speculative decoding} with the model's own DSpark draft (3 draft tokens): $-$40\% at the same
     placement (0.42--0.51 vs 0.77--0.84\tps, 2 prompts). Verifying 4 tokens reads the union of their experts from
@@ -1340,13 +1377,13 @@ released FP8; two memory layouts differ by KL 0.077 from arithmetic order).\par}
 \label{app:gate}
 This appendix gives the detail behind Section~\ref{sec:gate}.
 
-\paragraph{Determinism and noise.} Besides re-captures across reboots, days and hook versions, equal-math swaps
+\phead{Determinism and noise.} Besides re-captures across reboots, days and hook versions, equal-math swaps
 such as the serial and parallel tier kernels or the second network lane on and off give bit-identical per-token
 arrays. On the full 41 chunks an equal-math kernel pair moves KL by $-$0.0003. The 16K-token repeats agree on
 top-1 for about 95\% of tokens; the likely cause of their difference is the sparse attention selector, which
 engages only past about 8K tokens. A long-context gate therefore needs at least three repeats.
 
-\paragraph{Fault thresholds and detection.} The S14 change thresholds are the larger of 3 times the median
+\phead{Fault thresholds and detection.} The S14 change thresholds are the larger of 3 times the median
 known-good paired SE and 1.5 times the largest known-good change: $|\Delta\text{KL}| > 0.0030$ and
 $|\Delta\dNLL| > 0.0048$. The previous 7-chunk smoke test missed a single dropped expert, the 5\% scale error and a
 tokenizer prefix fault. A position offset shows up as a \emph{better} $\dNLL$ ($-$0.46 nats) with a worse KL,
@@ -1354,13 +1391,13 @@ because the selector leaks a future token, so a declared no-op must fail in both
 position, mask and strong KV faults stand out (direct KL 0.24--1.41), but KV noise of 0.05 and 0.2 (0.062 and
 0.081) sits at the repeat floor.
 
-\paragraph{Tiers.} Tier~0 checks validity: the incumbent re-captures bit-identically, a declared change is not
+\phead{Tiers.} Tier~0 checks validity: the incumbent re-captures bit-identically, a declared change is not
 bit-identical, and the token set and reference match. The smoke tier screens S14 with the thresholds above. The full
 tier applies the absolute bar plus the paired flags and a shape check. The behaviour tier runs a generation smoke
 test (32 prompts with speculative decoding: degenerate text, draft acceptance, output length), a paired tool-eval
 and paired task evaluations (GSM8K, HumanEval, IFEval, long-context key-value retrieval).
 
-\paragraph{Behaviour results.} The smoke test passes all 7 real operating points and fails a sampler at
+\phead{Behaviour results.} The smoke test passes all 7 real operating points and fails a sampler at
 temperature 1.5, a prompt without its chat template, and ignored end-of-sequence tokens. Tool-eval repeats of one
 configuration already differ by 4--6 of 184 points; only the top-2 point fails it (z $-$2.41). Task evaluations
 separate top-2 (KL 0.245; GSM8K 90.0\% vs 96.7\%, $p$~0.02). HumanEval needs a better harness: most of its failures
