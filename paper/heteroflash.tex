@@ -43,7 +43,9 @@ CPU, with no extra GPUs. KL divergence measures how far the model's next-word pr
 full-precision model (a near-lossless 8-bit copy of the official weights); 0 means identical. Two settings, for one
 user: \textbf{accurate, 29.4\tps}, whose answers stay closer to the full-precision model than the same model on a
 two-GPU workstation server (3.5-bit EXL3): lower KL (0.036 vs 0.042) and log-loss, and matching top-1 agreement; and
-\textbf{fast, 44.1\tps}, which drifts further (KL 0.0996), just under our quality limit of 0.10. For comparison, the
+\textbf{fast, 44.1\tps}, which drifts further (KL 0.0996), just under our quality limit of 0.10. A correctness gate
+calibrated on measured noise floors and 24 injected faults holds this point back under its release rule (KL at most
+0.0938) and releases a 38.9\tps{} setting at KL 0.073. For comparison, the
 usual way to fit this model on one Spark (2-bit weights) runs 27.5\tps{} with far more drift (KL 0.239). A middle
 setting reaches KL 0.073 at 38.9\tps. The gains come from co-design rather than one trick: a per-expert split
 across the two machines' memories that exchanges only activations, mixed precision, rank-aware expert budgets with
@@ -58,7 +60,7 @@ with its source file, including the ideas that did not work.
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.72\textwidth]{figures/frontier.pdf}
+  \includegraphics[width=0.85\textwidth]{figures/frontier.pdf}
   \caption{Speed--quality frontier of HeteroFlash on GLM-5.3-Flash (one DGX Spark plus a workstation CPU, one user)
   against the standard 2-bit build that holds every expert on the Spark. Lower right is better.}
   \label{fig:frontier}
@@ -79,7 +81,7 @@ HeteroFlash answers with a system that pulls four levers on the cost of one deco
 (Figure~\ref{fig:levers}): where each expert runs, how many bits each weight needs, which expert work is worth doing,
 and when each piece of work has to finish. A change is kept only if it moves the speed--quality frontier. The answer
 is yes: at 29.4\tps{} HeteroFlash is inside the two-GPU server's own quality on all three overall measures
-(Section~\ref{sec:res-gpuq}).
+(Appendix~\ref{sec:res-gpuq}).
 
 \paragraph{Results.} Table~\ref{tab:headline} lists the operating points. The fast setting computes the 3 strongest
 expert picks on time, lets the workstation compute picks 4 and 5 (sent over a second network lane) and add them one
@@ -88,15 +90,18 @@ layer later, and replaces picks 6--8 with each expert's mean output. It decodes 
 full model on 10.0\% of tokens, against 15.1\% for the 2-bit build. Tool calling scored 90/100, against 89/100 for the
 model with all experts. The accurate setting keeps attention, shared experts and dense layers in FP8, computes the top-6
 picks on time and picks 7--8 one layer late: 29.4\tps{} at KL 0.036 (6.7$\times$ less drift than the 2-bit build),
-$\dNLL$ +0.0087 and top-1 94.1\%, against the two-GPU server's 0.042, +0.0148 and 94.0\%.
+$\dNLL$ +0.0087 and top-1 94.1\%, against the two-GPU server's 0.042, +0.0148 and 94.0\%. Section~\ref{sec:gate}
+calibrates the quality gate itself: under its release rule the 44.1\tps{} point is a frontier point, and the release
+setting is top-4 + 2 late at 38.9\tps{} and KL 0.073.
 
 \begin{table}[!t]
 \centering\footnotesize
 \caption{Operating points on GLM-5.3-Flash, one user, batch 1. KL is to a Q8 copy of the official BF16 weights (lower is
 better). top-$k$: experts kept per token out of 8; ``+\,2 late'': the next two experts are computed by the workstation and
 added one layer later. ``FP8 attention'': attention, shared experts and dense layers in FP8 instead of NVFP4.
-Top-6 and top-5 were measured before the GPU kernel work (Section~\ref{sec:res-kernels}), so they would be somewhat
-faster today.}
+Top-6 and top-5 were measured before the GPU kernel work (Appendix~\ref{sec:res-kernels}), so they would be somewhat
+faster today. The fast point fails the calibrated release rule (Section~\ref{sec:gate}); the release setting is
+top-4 + 2 late.}
 \label{tab:headline}
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\columnwidth}{L ccc}
@@ -131,13 +136,16 @@ This runtime, all experts on the workstation CPU, no techniques & 15--18 & -- & 
     weak picks inside the speculative verify window, a mean-output stand-in for skipped picks, and weak picks computed
     one layer late on otherwise idle workstation time over a second, preemptible network lane
     (Section~\ref{sec:methods}). Union-aware routing is measured on six
-    MoE models from three families (Section~\ref{sec:res-union}); top-$k$ truncation and union-aware routing are
-    repeated on a consumer PC (Section~\ref{sec:res-frontier}).
+    MoE models from three families (Appendix~\ref{sec:res-union}); top-$k$ truncation and union-aware routing are
+    repeated on a consumer PC (Section~\ref{sec:pc}).
   \item Expert tiering carried over to DeepSeek-V4-Pro (1.6T) in llama.cpp on two workstation GPUs, RAM and NVMe,
     with the bottleneck of stock llama.cpp identified and a comparison against published results
     (Section~\ref{sec:res-dsv4}).
+  \item A calibrated correctness gate: measured noise floors (bit-exact teacher-forced captures; chunk-level standard
+    errors 4.4--4.9$\times$ the token-level ones), 24 injected faults (17 caught, every miss smaller than an equal-math
+    kernel swap) and a release rule taken from them (Section~\ref{sec:gate}).
   \item A measured path from 6.5 to 44.1\tps{} (Figure~\ref{fig:steps}) and twelve labelled findings, including
-    negative results (Section~\ref{sec:findings}).
+    negative results (Appendix~\ref{sec:findings}).
 \end{itemize}
 
 \section{Background}
@@ -195,23 +203,10 @@ fork~\citep{lil}, and llama.cpp's Q4\_K and importance-matrix quantization~\cite
 
 \subsection{Hardware}
 \label{sec:hardware}
-
-\begin{table*}[!t]
-\centering\small
-\caption{Hardware by role.}
-\label{tab:hardware}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} L L}
-\toprule
-role & hardware & what it does \\
-\midrule
-GPU node & one DGX Spark (GB10, 128\,GB unified LPDDR5X, 273\,GB/s rated) & attention, KV cache, a hot subset of experts, the MTP draft head \\
-CPU node & a 32-core, 4-chiplet workstation CPU, 8-channel DDR5-5600, about 230\,GB free RAM; its GPUs are \textbf{not} used at inference & every routed expert in RAM, part of the vocabulary projection, optionally some attention projections \\
-link & one direct 10GBASE-T cable, MTU 9000, TCP (no usable RDMA device) & per-layer exchanges \\
-control (quality and speed reference) & the same model on a two-GPU workstation server: vLLM, EXL3 3.5\,bpw weights~\citep{exllamav3}, tensor parallel 2, MTP with 3 draft tokens & 151\tps{} prose, and the quality bar of Section~\ref{sec:setup} \\
-DeepSeek-V4-Pro study (separate; Section~\ref{sec:res-dsv4}) & the workstation alone, here \emph{with} its two RTX PRO 6000 Blackwell Max-Q GPUs (96\,GB each): 32-core Threadripper PRO, 256\,GB of RAM (246\,GiB usable), two NVMe drives in RAID\,0 ($\sim$22\,GB/s with O\_DIRECT) & GPUs: dense part and a per-expert cache; RAM: a pinned expert tier; NVMe: the whole model \\
-\bottomrule
-\end{tabularx}
-\end{table*}
+The GPU node is one DGX Spark (GB10, 128\,GB of unified memory). The CPU node is a 32-core workstation with
+8-channel DDR5-5600 and about 230\,GB of free RAM; its GPUs are not used at inference. One direct 10GBASE-T cable
+joins them. The quality and speed control is the same model on a two-GPU workstation server (EXL3 3.5\,bpw, tensor
+parallel 2). Table~\ref{tab:hardware} in Appendix~\ref{app:hw} has the details.
 
 The project's targets are 80\tps{} (stretch 120--130) at control quality, a cold 45K-token time to first token (TTFT)
 of at most 10.8\,s, and a cached 45K\,+\,32-token TTFT of at most 0.2\,s. \textbf{None of these is met today}
@@ -222,7 +217,7 @@ of at most 10.8\,s, and a cached 45K\,+\,32-token TTFT of at most 0.2\,s. \textb
 
 Weights come from the official BF16 release of GLM-5.3-Flash (revision \texttt{f9fed3bbc822}). In the base
 configuration the non-expert (``fixed path'') weights run in FP8 on the Spark; the later points
-(Sections~\ref{sec:res-stack}--\ref{sec:res-late}) replace FP8 with NVFP4 for attention, shared experts and dense
+(Appendices~\ref{sec:res-stack}--\ref{sec:res-late}) replace FP8 with NVFP4 for attention, shared experts and dense
 layers. Every routed expert exists as Q4\_K + importance-matrix GGUF bytes in workstation RAM, and the Spark keeps a
 resident hot set of the \emph{same} Q4\_K bytes, so a pick computed on either machine uses identical weights.
 
@@ -268,7 +263,7 @@ systems (device-visible mailboxes, one captured graph); it is not claimed as new
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.78\textwidth]{figures/levers.pdf}
+  \includegraphics[width=0.88\textwidth]{figures/levers.pdf}
   \caption{The four levers on the cost of one decoded token: where each expert runs, how many bits each weight needs,
   which expert work is worth doing, and when each piece of work has to finish.}
   \label{fig:levers}
@@ -291,7 +286,7 @@ resident experts of $\mathcal{U}_\ell$ in expert-index order and gives the first
 of them to the GPU; all other union experts, resident or not, go to the workstation. $A$ is the balance coefficient
 (``A\,0.5'' in the tables), $B$ an offset ($-1$ by default) and $G_{\max}$ the GPU pool limit. The rule is evaluated per
 layer and per step inside the CUDA graph, so the split follows the actual routing of each window rather than a static
-plan. For several concurrent users a smaller GPU share pays (Section~\ref{sec:res-multi}).
+plan. For several concurrent users a smaller GPU share pays (Appendix~\ref{sec:res-multi}).
 
 \subsection{How many bits each weight needs}
 \label{sec:bits}
@@ -299,7 +294,7 @@ Each part of the model gets its own precision, set by how often it is read and h
 routed experts (most of the model's size) in 4-bit Q4\_K, about 4.5 bits per weight with its scales, quantized with an
 importance matrix and identical on both machines; attention, shared experts and dense layers (read by every token) in
 4-bit NVFP4 (W4A16, round-to-nearest from the BF16 weights), down from FP8; the output head in 8-bit MXFP8. The kv\_b
-absorb weights of the 11 DSA attention layers are stored in MXFP8 instead of BF16 (Section~\ref{sec:res-kernels}). Going
+absorb weights of the 11 DSA attention layers are stored in MXFP8 instead of BF16 (Appendix~\ref{sec:res-kernels}). Going
 lower on the experts, to 2 bits, is the usual way to fit the model on one Spark; it costs 3.7$\times$ more quality than
 the top-5 point.
 
@@ -414,7 +409,7 @@ one server boot, so points run interleaved, round-robin, on the same server. A r
 essay, 4 chat prompts (prose, code, chat, reasoning; 400 tokens) and 10 agent-style items (2 each of tool calling,
 multi-turn, coding, prose and reasoning, taken from public benchmarks; 300 tokens; the \texttt{hermes} group in the
 result files). For the frontier of Section~\ref{sec:res-frontier} the reported tok/s pools all 15 requests over 3
-rounds. The GPU kernel work and late-pick points (Sections~\ref{sec:res-kernels} and~\ref{sec:res-late}) report the
+rounds. The GPU kernel work and late-pick points (Appendices~\ref{sec:res-kernels} and~\ref{sec:res-late}) report the
 median over interleaved rounds; there, requests hit by a rare multi-second stall (own time per step of 100\ms{} or more)
 are left out.
 
@@ -446,28 +441,18 @@ control bar only if all three metrics are at least as good:
 The looser \emph{go/no-go bar}~\eqref{eq:gonogo} (KL at most 0.1, no domain above 0.15, tool calling at least 87/100) is
 the one the fastest settings are held to.
 
-\paragraph{Consumer PC.} To test whether the expert-budget levers depend on this hardware, we repeat them on a consumer
-gaming PC (8\,GB RTX 2080 on PCIe 3.0, 6-core i7-8700, runs capped at 12\,GB of RAM, NVMe SSD) with stock
-llama.cpp~\citep{llamacpp} (commit 9fcc40d, CUDA 12.9) plus a small patch, off unless switched on, for top-$K$ without
-renormalisation, union-aware routing and the mean stand-in. Models: Qwen3-30B-A3B (Q4\_K\_M, 18.6\,GB) and gpt-oss-120b
-(MXFP4, 63\,GB; most experts stream from the SSD). Quality: 8,192 teacher-forced tokens of the same evaluation text;
-Qwen against its BF16 weights, gpt-oss against its own unmodified output (no higher-precision copy exists; on raw text
-its perplexity is 463, so its KLs are inflated and comparable only with each other). Speed: one user, median of 8
-answers of 192 tokens (Qwen) or 4 of 64 tokens (gpt-oss, about 10\% noise).
-
 \paragraph{Task scores.} Tool calling uses tool-eval-bench~\citep{tooleval} with leaderboard settings. Differences of 2--3
 points are within run-to-run noise.
 
-\paragraph{Anchors.} Every speed boot re-runs reference points from the first boot. If an anchor misses by more than
-0.3\tps, the boot's other points are not trusted. That rule rejected boot f2 (finding F8). Boot f3 missed it on one
-anchor by 0.40\tps, entirely in its cold first round, so its results are reported as same-boot comparisons
-(Section~\ref{sec:res-frontier}). Boot d6 (Section~\ref{sec:res-stack}) did not re-run the f1 anchors. Its nearest
-cross-boot check, plain top-5 on the same checkpoint, read 35.46\tps{} on d5 and 35.87 on d6 (0.41 apart, just outside
-the 0.3 rule), so d6's absolute speeds are $\pm$0.5\tps; its three rounds agree within 0.4\tps.
-
-\section{Results}
+\paragraph{Standard errors.} Standard errors in parentheses in the tables are token-level (iid) unless stated
+otherwise. Tokens in one chunk share context, so these understate the uncertainty of an absolute level: by about
+4.5$\times$ for mean KL, 1.25--2$\times$ for $\dNLL$ and about 2$\times$ for top-1 (Section~\ref{sec:gate}). The
+anchor rule that decides which speeds may be compared across boots is in Appendix~\ref{app:glm}.
+\section{Results: GLM-5.3-Flash on one DGX Spark and a workstation CPU}
 \label{sec:results}
-
+This section gives the main measurements on GLM-5.3-Flash. The per-boot tables and the lever-by-lever detail are in
+Appendix~\ref{app:glm}; the twelve labelled findings (F1--F12), including the negative results, are in
+Appendix~\ref{sec:findings}.
 \subsection{The two memories add up}
 \label{sec:res-mem}
 Coordinated, time-stamped streaming on both machines at once (Table~\ref{tab:bw}):
@@ -497,41 +482,6 @@ two machines read \textbf{366\,GB/s effective, against 207\,GB/s for the GPU alo
 per cycle, 1.77$\times$}. That figure is with Energy-Efficient Ethernet (EEE) and receive coalescing off; at NIC defaults
 it was 1.45$\times$.
 
-\begin{figure*}[!t]
-  \centering
-  \includegraphics[width=0.7\textwidth]{figures/speed_steps.pdf}
-  \caption{Cumulative steps from 6.5 to 44.1\tps. Each row adds one change on top of all the rows above it. Rows were
-  measured on different boots and slightly different workloads, so the increments are approximate, not a clean
-  ablation.}
-  \label{fig:steps}
-\end{figure*}
-
-\begin{table*}[!t]
-\centering\small
-\caption{Cumulative steps (each adds one change to all rows above it).}
-\label{tab:steps}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.3cm} L >{\centering\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{1.3cm}}
-\toprule
-step & what this step means & tok/s & KL \\
-\midrule
-first deployment & off-the-shelf llama.cpp splitting the model's layers between the two machines over 1\,GbE, no speculative decoding & 6.5 & \\
-+ 10G link + MTP drafting & a faster cable; the draft head guesses 3 tokens ahead & 17.0 & \\
-+ vLLM runtime, all experts on the workstation CPU & our vLLM-based runtime; about the same speed, but the base for the split & 15--18 (16.7 average) & \\
-+ split by memory & hot experts on the Spark GPU, the rest on the workstation CPU & 22--23 & 0.027 \\
-+ low-latency link tuning & link power saving and interrupt batching off; attention no longer split & 24.7 & 0.027 \\
-+ skip the weakest pick (top-7) & 7 of 8 experts per token & 26.4 & 0.038 \\
-+ balance rule & per-step GPU/CPU expert split, Eq.~\eqref{eq:balance} & 27.3 & 0.038 \\
-+ 4-bit attention & attention weights in NVFP4 instead of FP8 & 29.6 & 0.052 \\
-+ 4-bit shared experts and dense layers & the same for the parts every token uses & 31.3 & $\approx$ same \\
-+ top-5, window reuse, mean stand-in & Eqs.~\eqref{eq:union}--\eqref{eq:standin} & 36.2 & 0.065 \\
-+ top-4 & 4 of 8 experts & 38.1 & 0.085 \\
-+ GPU kernel work & parallel tier kernel, FP8 DSA kv\_b + GEMV, KDA projection GEMV & 40.3 & 0.085 \\
-+ late weak picks (top-3 + 2 late) & Eq.~\eqref{eq:late} with $K=3$, $D=2$ & 42.7 (+2.4) & 0.0996 \\
-+ second network lane & late picks on their own preemptible connection (Section~\ref{sec:res-lane}) & \textbf{44.1} (+1.4) & \textbf{0.0996} \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
 \subsection{The split is exact}
 \label{sec:res-exact}
 \begin{itemize}
@@ -545,48 +495,14 @@ first deployment & off-the-shelf llama.cpp splitting the model's layers between 
     (SE 0.0008). The split against the proxy: $+0.0044$ (SE 0.0014), KL 0.027, top-1 95.1\%, well inside the control bar.
 \end{itemize}
 
-\begin{table*}[!t]
-\centering\small
-\caption{Early speed progression with workloads. Sources in Appendix~\ref{app:artifacts}.}
-\label{tab:progression}
-\begin{tabularx}{\textwidth}{L >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{5.0cm}}
-\toprule
-stage & workload & tok/s \\
-\midrule
-control, two-GPU server & prose & 150.8 \\
-first end-to-end deployment (llama.cpp RPC over 1\,GbE, no drafting) & prose & 6.46 \\
-same, direct 10G link + MTP drafting & prose & 17.0 \\
-``config B'': vLLM, FP8 fixed path, \textbf{all} routed experts on the workstation CPU, mailbox, MTP-3 (3 reps) & essay / chat / agent & 16.58 / 15.43 / 18.00 \\
-dual-memory split, same session (3 reps) & essay / chat / agent & 22.82 / 22.05 / 23.03 \\
-frontier boot f1: split, KDA split on & 15-request pool & 20.75 (21.8 on warm rounds 2--3) \\
-f1: KDA split off (lossless) & 15-request pool & 23.21 \\
-f1: KDA split off + workstation NIC interrupt coalescing off (lossless) & 15-request pool & 24.68 (6 rounds, ABBA) \\
-\textbf{f3: top-7 experts + KDA split off (earlier operating point)} & 15-request pool & \textbf{25.62} (25.7 on warm rounds 2--3, derived) \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-\begin{table*}[!t]
-\centering\small
-\caption{Frontier of plain expert dropping (FP8 fixed path, no union, no stand-in).}
-\label{tab:frontier}
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.6cm} cccL}
-\toprule
-point & tok/s (boot) & $\dNLL$ (SE) & KL & top-1 & against the control bar \\
-\midrule
-control bar & & +0.0148 (0.0017) & 0.042 & 94.0\% & \\
-all 8 experts (lossless reference) & 23.2 (f1); 23.9 (f3, rounds 2--3, derived) & +0.0044 (0.0014) & 0.027 & 95.0\% & inside \\
-$\tau = 0.04$ & 24.3 (f3) & +0.0055 (0.0014) & 0.030 & 94.9\% & inside \\
-\textbf{top-7} & \textbf{25.6 (f3)} & \textbf{+0.0099 (0.0016)} & \textbf{0.037} & \textbf{93.9\%} & dNLL and KL inside; top-1 0.1\,pt under \\
-top-7 + $\tau = 0.04$ & 25.8 (f3) & +0.0112 (0.0017) & 0.040 & 93.8\% & top-1 0.2\,pt under \\
-top-6 & 25.8 (f1) & +0.0181 (0.0020) & 0.059 & 92.4\% & outside \\
-$\tau = 0.08$ & 26.4 (f1); 26.3 (f3) & +0.0313 (0.0022) & 0.077 & 91.4\% & outside \\
-top-4 & 27.6 (f1) & +0.0886 (0.0031) & 0.156 & 86.9\% & far outside \\
-top-4, weights renormalised & not timed & +0.1234 (0.0034) & 0.174 & 86.6\% & far outside \\
-\bottomrule
-\end{tabularx}
-\end{table*}
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/speed_steps.pdf}
+  \caption{Cumulative steps from 6.5 to 44.1\tps. Each row adds one change on top of all the rows above it. Rows were
+  measured on different boots and slightly different workloads, so the increments are approximate, not a clean
+  ablation.}
+  \label{fig:steps}
+\end{figure*}
 
 \subsection{Speed progression}
 \label{sec:res-progression}
@@ -608,6 +524,96 @@ dropped weight is not redistributed. All points have the KDA split off. Speed is
 Timed but not quality-scored (past the bar by construction, since each drops more than a scored point that is already
 outside): top-5 27.1, top-6 + $\tau$ 0.08 27.6, top-4 with 3-bit experts on 15 CPU layers 28.0, top-4 + coalescing off
 30.4\tps{} (all f1).
+
+
+\subsection{From the frontier to 44.1\tps, and to the two-GPU server's quality}
+\label{sec:res-summary}
+Each step below is measured on its own boots; the tables are in Appendix~\ref{app:glm}.
+\begin{itemize}
+  \item \textbf{4-bit attention and the full stack} (Appendices~\ref{sec:res-nvfp4} and~\ref{sec:res-stack}). NVFP4
+    attention removed about 12--13\ms{} per cycle at +0.014 KL (F10). With union-aware routing and the mean stand-in,
+    top-6 / top-5 / top-4 run 34.34 / 36.16 / 38.12\tps{} at KL 0.057 / 0.065 / 0.085. On this model the stand-in
+    roughly halves the cost of the dropped picks.
+  \item \textbf{GPU kernel work} (Appendix~\ref{sec:res-kernels}). Three kernels on the critical path take top-4 to
+    40.3\tps{} at 72.0\ms{} per step; full-evaluation KL 0.0856 to 0.0853.
+  \item \textbf{Late weak picks and a second network lane} (Appendices~\ref{sec:res-late} and~\ref{sec:res-lane}).
+    Top-3 on time with picks 4--5 computed by the workstation one layer late gives 42.7\tps{} (+7.6\% over top-4 on
+    the same boot) at KL 0.0996; on their own preemptible connection the late picks reach \textbf{44.07\tps}
+    (67.5\ms{} per step), with byte-identical replies on both lanes. Top-4 + 2 late runs 38.88\tps{} at KL 0.073.
+  \item \textbf{Matching the two-GPU server} (Appendix~\ref{sec:res-gpuq}). On the FP8 checkpoint, top-6 on time with
+    picks 7--8 one layer late runs \textbf{29.4\tps} at KL 0.0356, $\dNLL$ +0.0087 and top-1 94.10\%, against the
+    server's 0.0423, +0.0148 and 93.97\%: lower KL and $\dNLL$, and a tie on top-1.
+  \item \textbf{Union-aware routing on other models} (Appendix~\ref{sec:res-union}). At equal expert reads it removes
+    13--39\% of the quality loss from dropping experts on five more MoE models, and 24\% / 24\% / 31\% at top-6 / 5 / 4
+    in this runtime.
+  \item \textbf{Several users} (Appendix~\ref{sec:res-multi}). At top-4, 4 concurrent users decode 50.5\tps{} in total
+    ($\sim$12.6 each) once more of the work moves to the workstation.
+\end{itemize}
+Section~\ref{sec:gate} decides which of these points may be released: the 44.1\tps{} point is a frontier point
+that fails the calibrated release rule, and the release setting is top-4 + 2 late at 38.9\tps{} and KL 0.073.
+\section{DeepSeek-V4-Pro (1.6T) on two workstation GPUs, RAM and NVMe}
+\label{sec:res-dsv4}
+To test whether expert tiering carries over to a model several times larger than the machine's RAM, we ran
+DeepSeek-V4-Pro~\citep{dsv4pro} (1.6T parameters; 61 layers, 384 routed experts, top-6 plus one shared expert; 3
+hash-routed and 58 learned-router layers) on the workstation alone, using its two GPUs (Table~\ref{tab:hardware}).
+The routed experts take 822\,GB, more than three times the 256\,GB of RAM (246\,GiB usable).
+
+
+The official weights are repacked for llama.cpp with the experts untouched (native FP4). The two GPUs run the dense
+part and hold a per-expert cache, a pinned RAM tier holds frequently used experts, and the remaining misses are read
+from NVMe with O\_DIRECT into pinned memory. Every change is a llama.cpp patch that is off unless switched on. The
+setup, the measurement method, where stock llama.cpp loses time and what did not work are in
+Appendix~\ref{app:dsv4}. Table~\ref{tab:dsv4} gives the path from stock llama.cpp to the best settings.
+\begin{table*}[!t]
+\centering\small
+\caption{DeepSeek-V4-Pro on two RTX PRO 6000 Max-Q GPUs, 256\,GB of RAM and NVMe; each row adds to the rows above it
+until ``best lossless''. $^a$: mean of 4 prompts; other rows: mean of 8. KL / top-1 against all picks in the same
+layout.}
+\label{tab:dsv4}
+\begin{tabularx}{\textwidth}{L cccc}
+\toprule
+setup & decode tok/s & warm & 2K TTFT & KL / top-1 \\
+\midrule
+stock llama.cpp (layer split, experts from the memory-mapped file)$^a$ & 1.10 & -- & 383\,s & 0 (ref.) / 100\% \\
++ per-expert GPU cache (127\,GiB), misses uploaded, 2,048-token prefill batches$^a$ & 1.28 & -- & 124\,s & 0 (own layout) \\
++ O\_DIRECT miss reads$^a$ & 3.22 & -- & 110\,s & 0 \\
++ pinned RAM tier 150\,GiB, GPU cache 145,000\,MiB, O\_DIRECT prefill$^a$ & 3.71 & -- & 50.6\,s & 0 \\
+\quad same, re-measured over 8 prompts & 3.94 & 4.11 & 50.3\,s & 0 \\
++ overlapped reads and uploads & 4.71 & 4.89 & 49.5\,s & 0 \\
++ RAM tier 190\,GiB & 4.93 & 5.10 & 49.5\,s & 0 \\
+\textbf{+ trace seed, frequency admission = best lossless} & \textbf{5.10} & \textbf{5.27} & \textbf{49.5\,s} & \textbf{0} \\
+\midrule
+best + plain top-4 & 7.83 & 8.17 & 46.8\,s & 0.071 / 93.2\% \\
+best + NVMe-miss-only top-4 & 7.16 & 7.42 & 49.1\,s & 0.015 / 97.1\% \\
+\textbf{best + NVMe-miss-only top-3} & \textbf{8.78} & \textbf{8.91} & 48.8\,s & \textbf{0.023 / 96.5\%} \\
+best + NVMe-miss-only top-2 & 10.73 & 11.16 & 48.7\,s & 0.046 / 94.8\% \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+On a 189-token answer the best lossless setting decodes at 166\ms{} per token (6.0\tps): 4.6--5.5$\times$ stock.
+TTFT for an 8K prompt is 105.6\,s with 4,096-token prefill batches (195.6\,s with 2,048). Dropping weak picks only
+when they would come from NVMe is both faster and closer to the full model than plain top-4: top-3 reaches
+8.8--8.9\tps{} at KL 0.023, top-2 10.7--11.2\tps{} at KL 0.046.
+
+\paragraph{Comparison with published results} (Table~\ref{tab:dsv4cmp}). With every expert computed, HeteroFlash's
+tiering (5.1--6.0\tps) is slower than the best published single-GPU runs, which use lossy requantizations: 8.4\tps{}
+(4-bit), $\sim$10\tps{} (3-bit) and up to $\sim$19\tps{} with that run's own draft model. Its 8.8\tps{} point at KL
+0.023 (and 10.7--11.2\tps{} at KL 0.046) is in the range of the runs without a draft model, on about a quarter to a
+third of their RAM (256\,GB against 768\,GB to about 1\,TB), but with two GPUs instead of one. Its prefill is slower at
+long prompts: 105.6\,s for 8K tokens against 45.9\,s reported with 8,192-token batches.
+
+
+\section{The same levers on a consumer PC}
+\label{sec:pc}
+\paragraph{Consumer PC.} To test whether the expert-budget levers depend on this hardware, we repeat them on a consumer
+gaming PC (8\,GB RTX 2080 on PCIe 3.0, 6-core i7-8700, runs capped at 12\,GB of RAM, NVMe SSD) with stock
+llama.cpp~\citep{llamacpp} (commit 9fcc40d, CUDA 12.9) plus a small patch, off unless switched on, for top-$K$ without
+renormalisation, union-aware routing and the mean stand-in. Models: Qwen3-30B-A3B (Q4\_K\_M, 18.6\,GB) and gpt-oss-120b
+(MXFP4, 63\,GB; most experts stream from the SSD). Quality: 8,192 teacher-forced tokens of the same evaluation text;
+Qwen against its BF16 weights, gpt-oss against its own unmodified output (no higher-precision copy exists; on raw text
+its perplexity is 463, so its KLs are inflated and comparable only with each other). Speed: one user, median of 8
+answers of 192 tokens (Qwen) or 4 of 64 tokens (gpt-oss, about 10\% noise).
 
 \paragraph{On a consumer PC} (Table~\ref{tab:pc}), dropping experts is the largest speed lever on both models, and
 not renormalising again beats renormalising on Qwen3-30B (1.2--3.3$\times$ lower KL, top-6 to top-2), but not on
@@ -642,8 +648,254 @@ Further consumer-PC points: frequency-chosen GPU experts would hold 50.7\% of he
 2,048-token prefill batches cut gpt-oss's 2K-prompt time to first token from 182 to 58\,s with experts off the GPU;
 prefetching picked experts from the SSD (madvise) gave no gain (1.52 vs 1.48\tps).
 
+\section{A trusted correctness gate}
+\label{sec:gate}
+Every speed claim above rests on one quality number. The go/no-go bar of mean KL at most 0.10~\eqref{eq:gonogo}
+was set by decision when the NVFP4 stack replaced the stricter two-GPU control bar, and nothing had shown that it
+separates safe changes from broken ones. We therefore calibrated the gate itself on GLM-5.3-Flash on the Spark:
+first its noise floors, then its power against injected faults, then thresholds and a release rule taken from those
+measurements (Table~\ref{tab:gate}). Code: \fpath{bench/gate/} (rules in \fpath{eval_gate.py}); results:
+\fpath{results/2026-11-28-gate/}; the per-fault and noise-floor tables are public at
+\url{https://huggingface.co/datasets/whitebadlabs/eval-gate-fault-injection}.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Calibrating the correctness gate on GLM-5.3-Flash (Spark). S14: a 14-chunk subset (2 per domain); full:
+all 41 chunks. KL is mean KL to the Q8 proxy unless marked direct (run against run).}
+\label{tab:gate}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{L >{\raggedright\arraybackslash}p{3.1cm}}
+\toprule
+measurement & value \\
+\midrule
+\multicolumn{2}{l}{\emph{Noise floors}} \\
+re-capture of 2K-token chunks, across boots & bit-identical (md5) \\
+two clean repeats of 16K documents & direct KL 0.053--0.058 \\
+chunk-bootstrap SE / token-level SE & 4.4--4.9$\times$ \\
+absolute SE of KL, 44.1\tps{} point & 0.0062 \\
+paired SE vs incumbent (full) & 0.0005--0.0026 \\
+equal-math kernel swaps, $|\Delta\text{KL}|$ & up to 0.0020 (S14); 0.0003 (full) \\
+tool-eval repeat floor & 4--6 of 184 points \\
+\midrule
+\multicolumn{2}{l}{\emph{Injected faults (S14, paired with the same-boot clean pass)}} \\
+change threshold, $|\Delta\text{KL}|$ / $|\Delta\dNLL|$ & 0.0030 / 0.0048 \\
+faults caught, of 24 & 16 by KL; 17 with $\dNLL$ \\
+largest missed $|\Delta\text{KL}|$ & 0.0013 \\
+known-good variants flagged & 0 of 8 (in-sample) \\
+\midrule
+\multicolumn{2}{l}{\emph{Release rule B: KL $\le$ 0.10 $-$ 1 SE = 0.0938 (full)}} \\
+top-4, 40.3\tps & 0.0853 $\pm$ 0.0059: pass \\
+top-4 + 2 late, 38.9\tps & 0.0730 $\pm$ 0.0052: pass \\
+accurate, 29.4\tps{} (FP8) & 0.0356 $\pm$ 0.0030: pass \\
+fast, top-3 + 2 late, 44.1\tps & 0.0996 $\pm$ 0.0062: \textbf{fail} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Noise floors.} Teacher-forced capture is deterministic: re-captured 2,048-token chunks give per-token
+arrays with identical md5 across reboots and days, so re-running a configuration adds no noise and the only
+uncertainty is which text was sampled. Its size depends on the question. Tokens of one chunk share context, so
+token-level SEs understate it; a chunk bootstrap stratified by domain gives 4.4--4.9$\times$ the token-level SE of
+mean KL. An absolute level (would another text sample give the same KL?) has SE 0.0062 at the fast point. A change
+on the same tokens has a paired SE of only 0.0005--0.0026, because text difficulty cancels; the fast point is
++0.0143 $\pm$ 0.0023 against top-4. Long context is the exception: two clean repeats of the same 16K-token documents
+differ by direct KL 0.053--0.058.
+
+\paragraph{Injected faults.} A fault hook injects 7 classes (weight scale, dropped experts, router noise, position
+offset, sparse-selector mask, KV latent noise, mantissa truncation) at three strengths each, plus 3 tokenizer and
+template faults: 24 faults, each scored on S14 against the same-boot clean pass with change thresholds fixed before
+the results. The gate catches 17 of the 24, 16 by mean KL alone and one more (a 5\% weight-scale error) by $\dNLL$.
+Each of the 7 misses moves KL by at most 0.0013, less than an equal-math kernel swap on the same subset (up to
+0.0020). No known-good variant crosses the thresholds; this is in-sample, and 5 of the 8 pairs are bit-identical.
+
+\paragraph{Tiers and verdicts.} The gate has a validity tier, a smoke tier on S14, a full tier on all 41 chunks
+(absolute bar plus paired 3-SE flags on KL, $\dNLL$ and the tails, with a shape check) and a behaviour tier
+(generation smoke test, paired tool-eval, paired task evaluations); Appendix~\ref{app:gate} has the details. Release
+rule B asks for mean KL at most the bar minus one absolute SE, $0.10 - 0.0062 = 0.0938$. A point inside that margin
+must clear the task evaluations, which at 100--164 items per task (a 95\% interval 5--8 points wide) they cannot.
+Top-4, top-4 + 2 late (38.9\tps) and the accurate setting (29.4\tps, full tier only) pass. The fast setting,
+44.1\tps{} at KL $0.0996 \pm 0.0062$, is below 0.10 on this fixed set but fails rule B. So 44.1\tps{} is a
+frontier point, and the release setting is top-4 + 2 late at 38.9\tps{} and KL 0.073.
+
+\paragraph{A second backend.} The same rules carry to DeepSeek-V4-Pro on llama.cpp on the two-GPU workstation
+(Section~\ref{sec:res-dsv4}). There a rerun of the same memory layout gives KL 0.000000 and 100\% top-1 agreement,
+while two memory layouts of the same file differ by KL 0.077, from arithmetic order rather than a bug. On the Spark
+the 2K captures are bit-exact and 16K repeats differ by about 0.05, and kernel or summation-order changes whose
+direct run-against-run KL is about 0.01 move KL against a fixed reference by only $\pm$0.0003. So the gate scores
+every backend against one stored reference, never one backend against another, and uses each backend's own measured
+floor.
+\section{Limitations and what is not measured}
+\label{sec:limits}
+\begin{itemize}
+  \item \textbf{Far from the targets.} 44.1\tps{} at KL 0.0996 (Appendix~\ref{sec:res-lane}; 29.4--40.3\tps{} at the
+    lower-KL points of Appendices~\ref{sec:res-stack}--\ref{sec:res-gpuq}) against a goal of 80 and a control at 151.
+    With 4-bit experts and FP8 fixed weights, 80\tps{} exceeds the combined read bandwidth of both machines by about
+    1.6--1.7$\times$ \emph{regardless of placement} (derived). Getting there needs fewer bytes per committed token, not
+    only better scheduling.
+  \item \textbf{TTFT is not measured on the split runtime.} Prefill still sends every expert to the workstation, as in
+    config B. Config B measured 994\,s for a cold 45K prompt and 1.17\,s for cached 45K + 32, against targets of 10.8\,s
+    and 0.2\,s.
+  \item \textbf{The Appendix~\ref{sec:res-stack} speeds are not anchor-confirmed.} Boot d6 did not re-run the f1 anchors;
+    plain top-5 read 35.46\tps{} on d5 and 35.87 on d6, just outside the 0.3\tps{} rule. Treat absolute speeds as
+    $\pm$0.5\tps{} and comparisons as same-boot.
+  \item \textbf{The fastest point passes the quality bar only just.} Full-evaluation KL 0.0996 against the 0.1 bar,
+    worst domain 0.137 against 0.15. Tool calling (90/100) matches the baseline, but the KL margin is thin. Where quality
+    matters more than the last 10\% of speed, top-4 + 2 late (KL 0.073, 38.9\tps) is the safer setting (it is the one the calibrated gate of
+    Section~\ref{sec:gate} releases; the fastest point fails its rule), and the
+    accurate setting (KL 0.036, 29.4\tps) is inside the two-GPU control's quality.
+  \item \textbf{The 40.3\tps{} point is compared across boots.} Its reference (36.4\tps) ran on an earlier boot the
+    same day, and part of the gap is run-to-run variation in accepted draft tokens (Appendix~\ref{sec:res-kernels}). The
+    GPU kernel work is specific to GLM-5.3-Flash (DSA and KDA attention layers) and the Spark.
+  \item \textbf{Top-7 + coalescing off} ($\sim$27\tps) is modeled, not measured. (Coalescing off is now the default;
+    the points in Appendices~\ref{sec:res-nvfp4}--\ref{sec:res-stack} include it.)
+  \item \textbf{Quality is teacher-forced agreement} with a Q8\_0 proxy of the BF16 weights, on 41,943 tokens. Two bars
+    are used: the two-GPU control's own cost (KL 0.042) and a looser go/no-go of KL below 0.1. There is no tool-calling
+    domain in the evaluation; code is the closest proxy. Task scores so far: tool-eval-bench on GLM-5.3-Flash (90/100 at
+    top-5 + union + stand-in vs 89/100 for all 8 experts; 90/100 at top-3 + 2 late; not run on the FP8 points of
+    Appendix~\ref{sec:res-gpuq}) and GSM8K/MMLU-Pro for union routing
+    on Qwen3.6-35B; no math or knowledge benchmark on GLM yet. The agent-suite scores of the early audit are for
+    config B.
+  \item \textbf{Speed is batch 1, greedy,} on one hardware pair and one link type (TCP over 10GBASE-T); only the
+    expert-budget levers are repeated on a consumer PC, on two models. The DeepSeek-V4-Pro study
+    (Section~\ref{sec:res-dsv4}) runs on the workstation alone, its KL is against an all-picks run of the same build
+    (not against full-precision weights), and it has no task scores. The multi-user
+    split (Appendix~\ref{sec:res-multi}) is set by hand per user count.
+  \item \textbf{Unexplained:} the KV-size difference between boots (F8), and a race between the hook's 30-second
+    stats-dump thread and CUDA-graph capture that failed one boot.
+  \item \textbf{The hot set} is calibrated on agent-suite prompts only; the top 120 experts per layer cover 66\% of
+    routes in-sample.
+  \item \textbf{Not built:} an MLA projection split, a shared-expert split, a split draft layer.
+  \item Power outages interrupted quality runs. The interrupted partial passes are kept aside and unused; the
+    measurements of Appendix~\ref{sec:res-gpuq} were redone whole after one.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+On constrained hardware, co-design beats any single trick. Past the first working system each change gave roughly
+5--25\%; together they took GLM-5.3-Flash from 6.5 to 44.1\tps{} for one user on one DGX Spark plus a workstation CPU,
+60\% faster than the standard 2-bit build and 2.4$\times$ closer to the full model. At 29.4\tps{} it is inside the
+two-GPU server's own quality on KL, $\dNLL$ and top-1. Not all expert computation is equal:
+ranking expert work by contribution, approximating instead of dropping, reusing experts already being read in the
+verify window, and letting weak picks arrive one layer late buy speed at a fraction of the usual quality cost. Quality is
+a dial, not a cliff: the frontier runs from better than the two-GPU server (KL 0.036 at 29.4\tps) to 44.1\tps{} at KL 0.0996,
+just inside the 0.1 bar, and every point is measured. A gate calibrated on measured noise floors and injected
+faults releases the 38.9\tps{} setting and holds 44.1\tps{} back as a frontier point. Once the workstation wait is mostly hidden, the Spark GPU sets the
+pace: small kernels on the critical path bought about 7\%, and spare workstation time can carry the weak picks for
+another 7.6--8.2\%, and a second, preemptible network lane for them 2.8\% more, while delaying more of them swamps
+the workstation. The system is not lossless and not yet at the
+two-GPU server's 151\tps; math and knowledge scores on GLM itself, and time to first token on long prompts, are the
+next measurements. The expert tiering also carries over to DeepSeek-V4-Pro (1.6T) on two workstation GPUs, RAM and
+NVMe: 5.1--6.0\tps{} with every expert computed, or 8.8\tps{} at KL 0.023, in the range of the best published
+single-GPU results for that model, which use lossy 3--4-bit requantizations and three to four times the RAM.
+
+\bibliographystyle{IEEEtranN}
+\bibliography{refs}
+
+\appendices
+
+\section{Hardware}
+\label{app:hw}
+Table~\ref{tab:hardware} lists the machines by role.
+
+\begin{table*}[!t]
+\centering\small
+\caption{Hardware by role.}
+\label{tab:hardware}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} L L}
+\toprule
+role & hardware & what it does \\
+\midrule
+GPU node & one DGX Spark (GB10, 128\,GB unified LPDDR5X, 273\,GB/s rated) & attention, KV cache, a hot subset of experts, the MTP draft head \\
+CPU node & a 32-core, 4-chiplet workstation CPU, 8-channel DDR5-5600, about 230\,GB free RAM; its GPUs are \textbf{not} used at inference & every routed expert in RAM, part of the vocabulary projection, optionally some attention projections \\
+link & one direct 10GBASE-T cable, MTU 9000, TCP (no usable RDMA device) & per-layer exchanges \\
+control (quality and speed reference) & the same model on a two-GPU workstation server: vLLM, EXL3 3.5\,bpw weights~\citep{exllamav3}, tensor parallel 2, MTP with 3 draft tokens & 151\tps{} prose, and the quality bar of Section~\ref{sec:setup} \\
+DeepSeek-V4-Pro study (separate; Section~\ref{sec:res-dsv4}) & the workstation alone, here \emph{with} its two RTX PRO 6000 Blackwell Max-Q GPUs (96\,GB each): 32-core Threadripper PRO, 256\,GB of RAM (246\,GiB usable), two NVMe drives in RAID\,0 ($\sim$22\,GB/s with O\_DIRECT) & GPUs: dense part and a per-expert cache; RAM: a pinned expert tier; NVMe: the whole model \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+\section{Detailed GLM-5.3-Flash results}
+\label{app:glm}
+This appendix holds the per-boot tables and the lever-by-lever measurements behind Section~\ref{sec:results}.
+\paragraph{Anchors.} Every speed boot re-runs reference points from the first boot. If an anchor misses by more than
+0.3\tps, the boot's other points are not trusted. That rule rejected boot f2 (finding F8). Boot f3 missed it on one
+anchor by 0.40\tps, entirely in its cold first round, so its results are reported as same-boot comparisons
+(Section~\ref{sec:res-frontier}). Boot d6 (Appendix~\ref{sec:res-stack}) did not re-run the f1 anchors. Its nearest
+cross-boot check, plain top-5 on the same checkpoint, read 35.46\tps{} on d5 and 35.87 on d6 (0.41 apart, just outside
+the 0.3 rule), so d6's absolute speeds are $\pm$0.5\tps; its three rounds agree within 0.4\tps.
+
+\begin{table*}[!t]
+\centering\small
+\caption{Cumulative steps (each adds one change to all rows above it).}
+\label{tab:steps}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.3cm} L >{\centering\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{1.3cm}}
+\toprule
+step & what this step means & tok/s & KL \\
+\midrule
+first deployment & off-the-shelf llama.cpp splitting the model's layers between the two machines over 1\,GbE, no speculative decoding & 6.5 & \\
++ 10G link + MTP drafting & a faster cable; the draft head guesses 3 tokens ahead & 17.0 & \\
++ vLLM runtime, all experts on the workstation CPU & our vLLM-based runtime; about the same speed, but the base for the split & 15--18 (16.7 average) & \\
++ split by memory & hot experts on the Spark GPU, the rest on the workstation CPU & 22--23 & 0.027 \\
++ low-latency link tuning & link power saving and interrupt batching off; attention no longer split & 24.7 & 0.027 \\
++ skip the weakest pick (top-7) & 7 of 8 experts per token & 26.4 & 0.038 \\
++ balance rule & per-step GPU/CPU expert split, Eq.~\eqref{eq:balance} & 27.3 & 0.038 \\
++ 4-bit attention & attention weights in NVFP4 instead of FP8 & 29.6 & 0.052 \\
++ 4-bit shared experts and dense layers & the same for the parts every token uses & 31.3 & $\approx$ same \\
++ top-5, window reuse, mean stand-in & Eqs.~\eqref{eq:union}--\eqref{eq:standin} & 36.2 & 0.065 \\
++ top-4 & 4 of 8 experts & 38.1 & 0.085 \\
++ GPU kernel work & parallel tier kernel, FP8 DSA kv\_b + GEMV, KDA projection GEMV & 40.3 & 0.085 \\
++ late weak picks (top-3 + 2 late) & Eq.~\eqref{eq:late} with $K=3$, $D=2$ & 42.7 (+2.4) & 0.0996 \\
++ second network lane & late picks on their own preemptible connection (Appendix~\ref{sec:res-lane}) & \textbf{44.1} (+1.4) & \textbf{0.0996} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[!t]
+\centering\small
+\caption{Early speed progression with workloads. Sources in Appendix~\ref{app:artifacts}.}
+\label{tab:progression}
+\begin{tabularx}{\textwidth}{L >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{5.0cm}}
+\toprule
+stage & workload & tok/s \\
+\midrule
+control, two-GPU server & prose & 150.8 \\
+first end-to-end deployment (llama.cpp RPC over 1\,GbE, no drafting) & prose & 6.46 \\
+same, direct 10G link + MTP drafting & prose & 17.0 \\
+``config B'': vLLM, FP8 fixed path, \textbf{all} routed experts on the workstation CPU, mailbox, MTP-3 (3 reps) & essay / chat / agent & 16.58 / 15.43 / 18.00 \\
+dual-memory split, same session (3 reps) & essay / chat / agent & 22.82 / 22.05 / 23.03 \\
+frontier boot f1: split, KDA split on & 15-request pool & 20.75 (21.8 on warm rounds 2--3) \\
+f1: KDA split off (lossless) & 15-request pool & 23.21 \\
+f1: KDA split off + workstation NIC interrupt coalescing off (lossless) & 15-request pool & 24.68 (6 rounds, ABBA) \\
+\textbf{f3: top-7 experts + KDA split off (earlier operating point)} & 15-request pool & \textbf{25.62} (25.7 on warm rounds 2--3, derived) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Frontier of plain expert dropping (FP8 fixed path, no union, no stand-in).}
+\label{tab:frontier}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.6cm} cccL}
+\toprule
+point & tok/s (boot) & $\dNLL$ (SE) & KL & top-1 & against the control bar \\
+\midrule
+control bar & & +0.0148 (0.0017) & 0.042 & 94.0\% & \\
+all 8 experts (lossless reference) & 23.2 (f1); 23.9 (f3, rounds 2--3, derived) & +0.0044 (0.0014) & 0.027 & 95.0\% & inside \\
+$\tau = 0.04$ & 24.3 (f3) & +0.0055 (0.0014) & 0.030 & 94.9\% & inside \\
+\textbf{top-7} & \textbf{25.6 (f3)} & \textbf{+0.0099 (0.0016)} & \textbf{0.037} & \textbf{93.9\%} & dNLL and KL inside; top-1 0.1\,pt under \\
+top-7 + $\tau = 0.04$ & 25.8 (f3) & +0.0112 (0.0017) & 0.040 & 93.8\% & top-1 0.2\,pt under \\
+top-6 & 25.8 (f1) & +0.0181 (0.0020) & 0.059 & 92.4\% & outside \\
+$\tau = 0.08$ & 26.4 (f1); 26.3 (f3) & +0.0313 (0.0022) & 0.077 & 91.4\% & outside \\
+top-4 & 27.6 (f1) & +0.0886 (0.0031) & 0.156 & 86.9\% & far outside \\
+top-4, weights renormalised & not timed & +0.1234 (0.0034) & 0.174 & 86.6\% & far outside \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
 \paragraph{Earlier operating point: top-7 with the KDA split off, 25.7\tps{} on warm rounds} (25.62 pooled, including
-the cold first round; superseded by Sections~\ref{sec:res-nvfp4} and~\ref{sec:res-stack}). Boot f3 missed the 0.3\tps{}
+the cold first round; superseded by Appendices~\ref{sec:res-nvfp4} and~\ref{sec:res-stack}). Boot f3 missed the 0.3\tps{}
 anchor rule on one anchor, so these are same-boot comparisons. That is about +7.5\% over lossless on the same boot (23.9,
 derived from rounds 2--3) and +10\% over f1's lossless 23.2. $\dNLL$ and KL are inside the control bar. Same-top-1 is
 93.88\% against the control's 93.97\%, so it fails the strict all-three rule~\eqref{eq:controlbar} by 0.1 point; with a
@@ -675,7 +927,7 @@ d4 & NVFP4 attention (W4A16) & & 29.56 & 32.17 & 33.36 \\
 \begin{table*}[!t]
 \centering\small
 \caption{Quality, full evaluation (41 chunks). ``Weak picks one layer late'' here is the first late-pick test, before
-the GPU kernel work; Section~\ref{sec:res-late} has the current late path.}
+the GPU kernel work; Appendix~\ref{sec:res-late} has the current late path.}
 \label{tab:dq}
 \begin{tabular}{lcccl}
 \toprule
@@ -731,7 +983,7 @@ the same benchmark: 28.1 vs 20.8\tps.
 
 \subsection{GPU kernel work}
 \label{sec:res-kernels}
-Same checkpoint and routing as top-4 in Section~\ref{sec:res-stack}, plus three GPU changes on the Spark: a parallel tier
+Same checkpoint and routing as top-4 in Appendix~\ref{sec:res-stack}, plus three GPU changes on the Spark: a parallel tier
 kernel (the per-layer decision of which expert runs where), MXFP8 weights with a small-batch GEMV for the DSA attention
 kv\_b absorb, and a small-batch GEMV for the KDA attention projections on their existing NVFP4 bytes. Speed is the median
 over interleaved rounds, with stalled requests left out (Section~\ref{sec:setup}).
@@ -766,18 +1018,18 @@ reference, same day (serial tier kernel) & 36.4 & 77.3 & 2.82 & 3 \\
     Tool calling at top-4 scored 89/100, the same as the all-experts baseline; that run was before the kernel work,
     which leaves KL unchanged.
   \item Not kept: an NVFP4 MTP eh\_proj (about 1\ms{} per step saved, but acceptance fell, so tok/s was flat), NVFP4 kv\_b
-    (same speed as MXFP8 at 5$\times$ the KL increase), and the smaller FR-Spec draft head (Section~\ref{sec:negative}).
+    (same speed as MXFP8 at 5$\times$ the KL increase), and the smaller FR-Spec draft head (Appendix~\ref{sec:negative}).
 \end{itemize}
 
 Where each 72--76\ms{} top-4 step went: about 85\% is Spark GPU work (attention, the GPU-resident experts, the draft
 head). The GPU waits on the workstation only about 11\ms{} per step, the workstation CPU is about 40\% busy, and the
 network is 19\% of each round trip. The late path of the next section uses that spare workstation time: one pick fewer
 on time, two late picks on the workstation, 69\ms{} per step (67.5\ms{} with the second lane of
-Section~\ref{sec:res-lane}).
+Appendix~\ref{sec:res-lane}).
 
 \subsection{Late weak picks}
 \label{sec:res-late}
-Same as Section~\ref{sec:res-kernels}, plus the late path of Eq.~\eqref{eq:late}: after the per-layer tier decision,
+Same as Appendix~\ref{sec:res-kernels}, plus the late path of Eq.~\eqref{eq:late}: after the per-layer tier decision,
 picks ranked just below the on-time budget are sent to the workstation in a second request, packed after the main one,
 and their result is added after the next layer's experts. Picks past the late budget keep the mean stand-in; union picks
 stay on time. Speed: median of interleaved rounds against top-4 on the same boot; quality: full evaluation (41 chunks).
@@ -825,9 +1077,9 @@ top-4 + 4 late & top-4 + union & picks 5--8 & 32.5 (40.0), $-$18.6\% & 88.2 & no
 
 \subsection{A second network lane for late picks: the current best}
 \label{sec:res-lane}
-Same as Section~\ref{sec:res-late}, with the late requests on their own connection (Section~\ref{sec:when}). One fresh
+Same as Appendix~\ref{sec:res-late}, with the late requests on their own connection (Section~\ref{sec:when}). One fresh
 server boot, a warm-up, then 5 interleaved rounds; tok/s is the median of the rounds. ``Lane off'' is the single-lane
-order of Section~\ref{sec:res-late} on the same boot.
+order of Appendix~\ref{sec:res-late} on the same boot.
 
 \begin{table*}[!t]
 \centering\small
@@ -861,7 +1113,7 @@ top-4 + 4 late & on & 33.54 & $-$16.5\% & 86.1 & 2.89 & 12.34 \\
   \item \textbf{Same outputs.} 240 seeded test requests (layers 0--42, 1--16 tokens, 1--8 picks per token) give
     byte-identical replies on the main lane, and the 220 late-shaped ones give identical replies on the late lane, also
     with both lanes loaded at once. On the 7-chunk subset, top-4 + 2 late with and without the lane has paired KL 0.0
-    (identical logits). So the full-evaluation quality and tool-calling scores of Section~\ref{sec:res-late} carry over.
+    (identical logits). So the full-evaluation quality and tool-calling scores of Appendix~\ref{sec:res-late} carry over.
   \item \textbf{Main lane unharmed.} Main-request server time 1.33--1.34\ms{} idle vs 1.31--1.33\ms{} with the late
     lane saturated; top-4 reads the same speed with the lane on or off.
   \item \textbf{Separate cores do not work.} Expert GEMV scales with cores up to all 32 (about 211\,GB/s): 8 experts take
@@ -876,11 +1128,11 @@ top-4 + 4 late & on & 33.54 & $-$16.5\% & 86.1 & 2.89 & 12.34 \\
 \label{sec:res-gpuq}
 The question of Section~\ref{sec:intro}: the fastest setting inside the control bar~\eqref{eq:controlbar}. The NVFP4
 stack cannot get there: with all 8 experts it is at KL 0.047. So these points use the FP8 checkpoint (attention, shared
-experts and dense layers in FP8; the KDA projection kernel of Section~\ref{sec:res-kernels} does not apply to it) with
+experts and dense layers in FP8; the KDA projection kernel of Appendix~\ref{sec:res-kernels} does not apply to it) with
 the newest runtime: union routing, mean stand-in, late picks on the second lane. Candidates were screened on the 7-chunk
 subset (top-8 reproduced its earlier subset score), and the full evaluation (41 chunks) decided. Speed: one boot, 4
 interleaved rounds, median. A same-day anchor, top-3 + 2 late on the NVFP4 stack, read 43.4\tps{} against 44.07 in
-Section~\ref{sec:res-lane}.
+Appendix~\ref{sec:res-lane}.
 
 \begin{table*}[!t]
 \centering\small
@@ -992,13 +1244,8 @@ workstation handles big batches well; moving more of the work to the workstation
 only moves the same Q4\_K experts between the two machines, and tool calling with 4 conversations in parallel scored
 89/100. A step with more than 16 tokens falls back to a slower all-workstation path, so $C = 8$ or 10 is not measured.
 
-\subsection{A 1.6T model on two workstation GPUs, RAM and NVMe: DeepSeek-V4-Pro}
-\label{sec:res-dsv4}
-To test whether expert tiering carries over to a model several times larger than the machine's RAM, we ran
-DeepSeek-V4-Pro~\citep{dsv4pro} (1.6T parameters; 61 layers, 384 routed experts, top-6 plus one shared expert; 3
-hash-routed and 58 learned-router layers) on the workstation alone, using its two GPUs (Table~\ref{tab:hardware}).
-The routed experts take 822\,GB, more than three times the 256\,GB of RAM (246\,GiB usable).
-
+\section{DeepSeek-V4-Pro details}
+\label{app:dsv4}
 \paragraph{Setup.} The official weights are repacked for llama.cpp~\citep{llamacpp} without touching the experts: they
 stay in their native FP4 (MXFP4, bit-for-bit); the FP8 non-expert weights become Q8\_0 (near-lossless; BF16/F32 kept).
 The model file is 852\,GB: 30\,GB non-expert, 822\,GB experts. The two GPUs run attention, shared and dense parts
@@ -1027,38 +1274,6 @@ batches, so its rows and the plain top-4 row beside them are scored in 8-token b
 tokens; the renormalising and union comparisons below use 4,096-token batches, 32 chunks). Their KL depends on the
 cache state: at top-3 the KL run dropped 15.3\% of picks, the speed run 17.7\%.
 
-\begin{table*}[!t]
-\centering\small
-\caption{DeepSeek-V4-Pro on two RTX PRO 6000 Max-Q GPUs, 256\,GB of RAM and NVMe; each row adds to the rows above it
-until ``best lossless''. $^a$: mean of 4 prompts; other rows: mean of 8. KL / top-1 against all picks in the same
-layout.}
-\label{tab:dsv4}
-\begin{tabularx}{\textwidth}{L cccc}
-\toprule
-setup & decode tok/s & warm & 2K TTFT & KL / top-1 \\
-\midrule
-stock llama.cpp (layer split, experts from the memory-mapped file)$^a$ & 1.10 & -- & 383\,s & 0 (ref.) / 100\% \\
-+ per-expert GPU cache (127\,GiB), misses uploaded, 2,048-token prefill batches$^a$ & 1.28 & -- & 124\,s & 0 (own layout) \\
-+ O\_DIRECT miss reads$^a$ & 3.22 & -- & 110\,s & 0 \\
-+ pinned RAM tier 150\,GiB, GPU cache 145,000\,MiB, O\_DIRECT prefill$^a$ & 3.71 & -- & 50.6\,s & 0 \\
-\quad same, re-measured over 8 prompts & 3.94 & 4.11 & 50.3\,s & 0 \\
-+ overlapped reads and uploads & 4.71 & 4.89 & 49.5\,s & 0 \\
-+ RAM tier 190\,GiB & 4.93 & 5.10 & 49.5\,s & 0 \\
-\textbf{+ trace seed, frequency admission = best lossless} & \textbf{5.10} & \textbf{5.27} & \textbf{49.5\,s} & \textbf{0} \\
-\midrule
-best + plain top-4 & 7.83 & 8.17 & 46.8\,s & 0.071 / 93.2\% \\
-best + NVMe-miss-only top-4 & 7.16 & 7.42 & 49.1\,s & 0.015 / 97.1\% \\
-\textbf{best + NVMe-miss-only top-3} & \textbf{8.78} & \textbf{8.91} & 48.8\,s & \textbf{0.023 / 96.5\%} \\
-best + NVMe-miss-only top-2 & 10.73 & 11.16 & 48.7\,s & 0.046 / 94.8\% \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-On a 189-token answer the best lossless setting decodes at 166\ms{} per token (6.0\tps): 4.6--5.5$\times$ stock.
-TTFT for an 8K prompt is 105.6\,s with 4,096-token prefill batches (195.6\,s with 2,048). Dropping weak picks only
-when they would come from NVMe is both faster and closer to the full model than plain top-4: top-3 reaches
-8.8--8.9\tps{} at KL 0.023, top-2 10.7--11.2\tps{} at KL 0.046.
-
 \paragraph{Where stock llama.cpp loses time.} At 824\ms{} per token it reads only 2.4\,GB/s from an array that
 delivers $\sim$22\,GB/s with O\_DIRECT, with 30 cores busy. 58\% of CPU time sits in one kernel spinlock: the
 page-cache lock taken when memory-map readahead inserts pages of the single 852\,GB file (plus 9.5\% direct reclaim).
@@ -1086,13 +1301,6 @@ NVMe); the rest is GPU-side work over 61 sequential layers. Disabling CUDA graph
   \item \textbf{llama.cpp's per-expert cache with the CPU computing misses} from the memory map is slower than the
     plain layer split (0.68--0.85 vs 0.88--0.90\tps, 2 prompts); it pays only when misses are uploaded to the GPU.
 \end{itemize}
-
-\paragraph{Comparison with published results} (Table~\ref{tab:dsv4cmp}). With every expert computed, HeteroFlash's
-tiering (5.1--6.0\tps) is slower than the best published single-GPU runs, which use lossy requantizations: 8.4\tps{}
-(4-bit), $\sim$10\tps{} (3-bit) and up to $\sim$19\tps{} with that run's own draft model. Its 8.8\tps{} point at KL
-0.023 (and 10.7--11.2\tps{} at KL 0.046) is in the range of the runs without a draft model, on about a quarter to a
-third of their RAM (256\,GB against 768\,GB to about 1\,TB), but with two GPUs instead of one. Its prefill is slower at
-long prompts: 105.6\,s for 8K tokens against 45.9\,s reported with 8,192-token batches.
 
 \begin{table*}[!t]
 \centering\footnotesize
@@ -1127,6 +1335,38 @@ computed, KL 0 against stock llama.cpp on the same repacked file and memory layo
 released FP8; two memory layouts differ by KL 0.077 from arithmetic order).\par}
 \end{table*}
 
+
+\section{Correctness-gate details}
+\label{app:gate}
+This appendix gives the detail behind Section~\ref{sec:gate}.
+
+\paragraph{Determinism and noise.} Besides re-captures across reboots, days and hook versions, equal-math swaps
+such as the serial and parallel tier kernels or the second network lane on and off give bit-identical per-token
+arrays. On the full 41 chunks an equal-math kernel pair moves KL by $-$0.0003. The 16K-token repeats agree on
+top-1 for about 95\% of tokens; the likely cause of their difference is the sparse attention selector, which
+engages only past about 8K tokens. A long-context gate therefore needs at least three repeats.
+
+\paragraph{Fault thresholds and detection.} The S14 change thresholds are the larger of 3 times the median
+known-good paired SE and 1.5 times the largest known-good change: $|\Delta\text{KL}| > 0.0030$ and
+$|\Delta\dNLL| > 0.0048$. The previous 7-chunk smoke test missed a single dropped expert, the 5\% scale error and a
+tokenizer prefix fault. A position offset shows up as a \emph{better} $\dNLL$ ($-$0.46 nats) with a worse KL,
+because the selector leaks a future token, so a declared no-op must fail in both directions. On 16K documents,
+position, mask and strong KV faults stand out (direct KL 0.24--1.41), but KV noise of 0.05 and 0.2 (0.062 and
+0.081) sits at the repeat floor.
+
+\paragraph{Tiers.} Tier~0 checks validity: the incumbent re-captures bit-identically, a declared change is not
+bit-identical, and the token set and reference match. The smoke tier screens S14 with the thresholds above. The full
+tier applies the absolute bar plus the paired flags and a shape check. The behaviour tier runs a generation smoke
+test (32 prompts with speculative decoding: degenerate text, draft acceptance, output length), a paired tool-eval
+and paired task evaluations (GSM8K, HumanEval, IFEval, long-context key-value retrieval).
+
+\paragraph{Behaviour results.} The smoke test passes all 7 real operating points and fails a sampler at
+temperature 1.5, a prompt without its chat template, and ignored end-of-sequence tokens. Tool-eval repeats of one
+configuration already differ by 4--6 of 184 points; only the top-2 point fails it (z $-$2.41). Task evaluations
+separate top-2 (KL 0.245; GSM8K 90.0\% vs 96.7\%, $p$~0.02). HumanEval needs a better harness: most of its failures
+are completions that run past the function to the length limit and end in a syntax error, so the top-8 gain
+($p$ 0.004) is mostly cleaner stopping, not better code. Across points and tasks, KL and answer flips rank only
+loosely together (Spearman 0.36, $n = 16$).
 
 \section{Findings and negative results}
 \label{sec:findings}
@@ -1239,7 +1479,7 @@ In a 4-token verify window each token's top-$k$ core picks define the experts re
 expert is already in that set (Eq.~\eqref{eq:union}), so the experts read are exactly those of plain top-$k$. Subset KL
 (core picks / with union): top-6 0.042 / 0.032; top-5 0.079 / 0.060; top-4 0.144 / 0.099. Speed is unchanged: top-5
 33.36 vs top-5 + union 33.18\tps{} (same boot). Only about 21--29\% of weak picks fall inside the union (GLM decode
-traces), which bounds the gain. Section~\ref{sec:res-union} extends the measurement to five more models. In llama.cpp on
+traces), which bounds the gain. Appendix~\ref{sec:res-union} extends the measurement to five more models. In llama.cpp on
 a consumer PC it removes 35--40\% of the expert-dropping loss on Qwen3-30B (union / plain 0.60--0.65 against the
 Q4\_K\_M model at top-8) and 22\% on gpt-oss-120b, but there speculative decoding itself costs 15--28\%.
 
@@ -1248,8 +1488,8 @@ Q4\_K\_M model at top-8) and 22\% on gpt-oss-120b, but there speculative decodin
   \item \textbf{Late weak experts pay only while the workstation has slack.} Their quality is good (F9). In the first
     test the workstation's page cache was thrashing (since fixed), so the extra late work landed on the critical path:
     22--24\tps{} (MoE blocked 45--57\ms{} per window) against 33\tps{} for plain drops. With a healthy expert server,
-    two late picks are +7.6--8.2\% (Section~\ref{sec:res-late}) and +9.8\% with the second lane
-    (Section~\ref{sec:res-lane}); four late picks are still $-$16.5\%.
+    two late picks are +7.6--8.2\% (Appendix~\ref{sec:res-late}) and +9.8\% with the second lane
+    (Appendix~\ref{sec:res-lane}); four late picks are still $-$16.5\%.
   \item \textbf{Grouping co-selected experts does not survive realistic load balancing.} A side study replayed routing
     traces on 8--32 simulated GPUs. Experts do have partners, co-selected 2.2--4.3$\times$ above chance on all five
     models studied (GLM-5.3-Flash, Qwen3.6-35B, Qwen3-30B, gpt-oss-120b, DeepSeek-V2-Lite), stable across task types.
@@ -1289,78 +1529,6 @@ Mean stand-in on Qwen3-30B-A3B & did not transfer: neutral to worse (also in lla
 \end{tabularx}
 \end{table*}
 
-\section{Limitations and what is not measured}
-\label{sec:limits}
-\begin{itemize}
-  \item \textbf{Far from the targets.} 44.1\tps{} at KL 0.0996 (Section~\ref{sec:res-lane}; 29.4--40.3\tps{} at the
-    lower-KL points of Sections~\ref{sec:res-stack}--\ref{sec:res-gpuq}) against a goal of 80 and a control at 151.
-    With 4-bit experts and FP8 fixed weights, 80\tps{} exceeds the combined read bandwidth of both machines by about
-    1.6--1.7$\times$ \emph{regardless of placement} (derived). Getting there needs fewer bytes per committed token, not
-    only better scheduling.
-  \item \textbf{TTFT is not measured on the split runtime.} Prefill still sends every expert to the workstation, as in
-    config B. Config B measured 994\,s for a cold 45K prompt and 1.17\,s for cached 45K + 32, against targets of 10.8\,s
-    and 0.2\,s.
-  \item \textbf{The Section~\ref{sec:res-stack} speeds are not anchor-confirmed.} Boot d6 did not re-run the f1 anchors;
-    plain top-5 read 35.46\tps{} on d5 and 35.87 on d6, just outside the 0.3\tps{} rule. Treat absolute speeds as
-    $\pm$0.5\tps{} and comparisons as same-boot.
-  \item \textbf{The fastest point passes the quality bar only just.} Full-evaluation KL 0.0996 against the 0.1 bar,
-    worst domain 0.137 against 0.15. Tool calling (90/100) matches the baseline, but the KL margin is thin. Where quality
-    matters more than the last 10\% of speed, top-4 + 2 late (KL 0.073, 38.9\tps) is the safer setting, and the
-    accurate setting (KL 0.036, 29.4\tps) is inside the two-GPU control's quality.
-  \item \textbf{The 40.3\tps{} point is compared across boots.} Its reference (36.4\tps) ran on an earlier boot the
-    same day, and part of the gap is run-to-run variation in accepted draft tokens (Section~\ref{sec:res-kernels}). The
-    GPU kernel work is specific to GLM-5.3-Flash (DSA and KDA attention layers) and the Spark.
-  \item \textbf{Top-7 + coalescing off} ($\sim$27\tps) is modeled, not measured. (Coalescing off is now the default;
-    the points in Sections~\ref{sec:res-nvfp4}--\ref{sec:res-stack} include it.)
-  \item \textbf{Quality is teacher-forced agreement} with a Q8\_0 proxy of the BF16 weights, on 41,943 tokens. Two bars
-    are used: the two-GPU control's own cost (KL 0.042) and a looser go/no-go of KL below 0.1. There is no tool-calling
-    domain in the evaluation; code is the closest proxy. Task scores so far: tool-eval-bench on GLM-5.3-Flash (90/100 at
-    top-5 + union + stand-in vs 89/100 for all 8 experts; 90/100 at top-3 + 2 late; not run on the FP8 points of
-    Section~\ref{sec:res-gpuq}) and GSM8K/MMLU-Pro for union routing
-    on Qwen3.6-35B; no math or knowledge benchmark on GLM yet. The agent-suite scores of the early audit are for
-    config B.
-  \item \textbf{Speed is batch 1, greedy,} on one hardware pair and one link type (TCP over 10GBASE-T); only the
-    expert-budget levers are repeated on a consumer PC, on two models. The DeepSeek-V4-Pro study
-    (Section~\ref{sec:res-dsv4}) runs on the workstation alone, its KL is against an all-picks run of the same build
-    (not against full-precision weights), and it has no task scores. The multi-user
-    split (Section~\ref{sec:res-multi}) is set by hand per user count.
-  \item \textbf{Unexplained:} the KV-size difference between boots (F8), and a race between the hook's 30-second
-    stats-dump thread and CUDA-graph capture that failed one boot.
-  \item \textbf{The hot set} is calibrated on agent-suite prompts only; the top 120 experts per layer cover 66\% of
-    routes in-sample.
-  \item \textbf{Not built:} an MLA projection split, a shared-expert split, a split draft layer.
-  \item Power outages interrupted quality runs. The interrupted partial passes are kept aside and unused; the
-    measurements of Section~\ref{sec:res-gpuq} were redone whole after one.
-\end{itemize}
-
-\section{Conclusion}
-\label{sec:conclusion}
-On constrained hardware, co-design beats any single trick. Past the first working system each change gave roughly
-5--25\%; together they took GLM-5.3-Flash from 6.5 to 44.1\tps{} for one user on one DGX Spark plus a workstation CPU,
-60\% faster than the standard 2-bit build and 2.4$\times$ closer to the full model. At 29.4\tps{} it is inside the
-two-GPU server's own quality on KL, $\dNLL$ and top-1. Not all expert computation is equal:
-ranking expert work by contribution, approximating instead of dropping, reusing experts already being read in the
-verify window, and letting weak picks arrive one layer late buy speed at a fraction of the usual quality cost. Quality is
-a dial, not a cliff: the frontier runs from better than the two-GPU server (KL 0.036 at 29.4\tps) to 44.1\tps{} at KL 0.0996,
-just inside the 0.1 bar, and every point is measured. Once the workstation wait is mostly hidden, the Spark GPU sets the
-pace: small kernels on the critical path bought about 7\%, and spare workstation time can carry the weak picks for
-another 7.6--8.2\%, and a second, preemptible network lane for them 2.8\% more, while delaying more of them swamps
-the workstation. The system is not lossless and not yet at the
-two-GPU server's 151\tps; math and knowledge scores on GLM itself, and time to first token on long prompts, are the
-next measurements. The expert tiering also carries over to DeepSeek-V4-Pro (1.6T) on two workstation GPUs, RAM and
-NVMe: 5.1--6.0\tps{} with every expert computed, or 8.8\tps{} at KL 0.023, in the range of the best published
-single-GPU results for that model, which use lossy 3--4-bit requantizations and three to four times the RAM.
-
-\bibliographystyle{IEEEtranN}
-\bibliography{refs}
-
-\appendices
-
-\section{Artifacts}
-\label{app:artifacts}
-All paths are relative to the repository root. Each experiment directory has a \texttt{README.md} write-up with raw files
-beside it. Where only a file name is given, it sits in the directory named in the same row.
-
 \begin{table*}[!t]
 \centering\footnotesize
 \caption{Sources of the reported measurements.}\label{tab:artifacts}
@@ -1376,12 +1544,12 @@ Exactness (Sec.~\ref{sec:res-exact}) & \fpath{results/2026-11-16-dualmem/headspl
 Speed progression (Table~\ref{tab:progression}) & \fpath{results/2026-11-07-control-baseline/README.md}, \fpath{results/2026-11-07-e2e-v0/README.md}, \fpath{results/2026-11-07-e2e-v1/README.md}, \fpath{results/2026-11-17-dualrt/cfgB_base_r1_client.jsonl}, \fpath{results/2026-11-17-dualrt/m4_final_g11a7_client.jsonl}, \fpath{results/2026-11-17-frontier/f1_frontier_speed.json} (\texttt{base}, \texttt{kdaoff}, \texttt{coal\_kdaoff\_c0}), \fpath{results/2026-11-17-frontier/f3_frontier_speed.json} (\texttt{k7\_kdaoff}); split vs config B: \fpath{results/2026-11-17-dualrt/README.md} (section 3) \\
 Frontier (Table~\ref{tab:frontier}) & \fpath{results/2026-11-17-frontier/README.md}; quality \fpath{q_fq1_{base,k6,k4,k4rn}_vs_q8_bal.json} and \fpath{q_fq2_{k7,tau0.04,k7tau0.04,tau0.08}_vs_q8_bal.json} (key \texttt{\_overall}; per-token arrays in \fpath{*_pertoken.npz}) \\
 2-bit build & \fpath{results/2026-11-17-frontier/gpuonly/r17_drop_base_vs_q8_bal.json}, \fpath{results/2026-11-16-dualmem/README.md} (section 5) \\
-NVFP4, deferral, union, full stack (Secs.~\ref{sec:res-nvfp4}--\ref{sec:res-stack}) & \fpath{results/2026-11-18-deferral/}: \fpath{PROGRESS.md}, \fpath{d3_speed.jsonl}, \fpath{d4_speed.jsonl}, \fpath{d5_speed.jsonl}, \fpath{d6_speed.jsonl}, \fpath{q_dq2_*}, \fpath{q_dq7_*_vs_q8_bal.json}, \fpath{q_dq10_*}, \fpath{q_dq12_*_vs_q8_bal.json}; converter \fpath{src/build_mixed_checkpoint.py} (\texttt{-{}-fixed fp8\_nvfp4attn\_sd}); runtime \fpath{bench/dualrt/hook_mean/} \\
+NVFP4, deferral, union, full stack (Apps.~\ref{sec:res-nvfp4}--\ref{sec:res-stack}) & \fpath{results/2026-11-18-deferral/}: \fpath{PROGRESS.md}, \fpath{d3_speed.jsonl}, \fpath{d4_speed.jsonl}, \fpath{d5_speed.jsonl}, \fpath{d6_speed.jsonl}, \fpath{q_dq2_*}, \fpath{q_dq7_*_vs_q8_bal.json}, \fpath{q_dq10_*}, \fpath{q_dq12_*_vs_q8_bal.json}; converter \fpath{src/build_mixed_checkpoint.py} (\texttt{-{}-fixed fp8\_nvfp4attn\_sd}); runtime \fpath{bench/dualrt/hook_mean/} \\
 Mean stand-in on Qwen & \fpath{results/2026-11-19-union-qwen/}, \fpath{results/2026-11-19-token-fill/} \\
 Tool calling & \fpath{results/2026-11-19-llmbench/} \\
-GPU kernel work, late weak picks, second lane, control-bar points (Secs.~\ref{sec:res-kernels}--\ref{sec:res-gpuq}) & \fpath{results/2026-11-24-gpuopt/}, \fpath{results/2026-11-25-late/}, \fpath{results/2026-11-26-toolval/}, \fpath{results/2026-11-26-lane/}, \fpath{results/2026-11-26-gpuq/}; code \fpath{bench/dualrt/hook_gpuopt/}, \fpath{bench/dualrt/hook_late/}, \fpath{bench/dualrt/hook_lane/}, \fpath{bench/dualrt/HOOKS.md} \\
-Union on other models (Sec.~\ref{sec:res-union}) & \fpath{results/2026-11-19-union-large/} \\
-Multi-stream (Sec.~\ref{sec:res-multi}) & \fpath{results/2026-11-21-multistream/} \\
+GPU kernel work, late weak picks, second lane, control-bar points (Apps.~\ref{sec:res-kernels}--\ref{sec:res-gpuq}) & \fpath{results/2026-11-24-gpuopt/}, \fpath{results/2026-11-25-late/}, \fpath{results/2026-11-26-toolval/}, \fpath{results/2026-11-26-lane/}, \fpath{results/2026-11-26-gpuq/}; code \fpath{bench/dualrt/hook_gpuopt/}, \fpath{bench/dualrt/hook_late/}, \fpath{bench/dualrt/hook_lane/}, \fpath{bench/dualrt/HOOKS.md} \\
+Union on other models (App.~\ref{sec:res-union}) & \fpath{results/2026-11-19-union-large/} \\
+Multi-stream (App.~\ref{sec:res-multi}) & \fpath{results/2026-11-21-multistream/} \\
 Consumer PC (Table~\ref{tab:pc}) & \fpath{results/2026-11-29-consumer-pc/}; patch \fpath{llamacpp_patches/consumer_pc/} \\
 DeepSeek-V4-Pro (Sec.~\ref{sec:res-dsv4}) & \fpath{results/2026-11-30-dsv4-pro/}; patches \fpath{llamacpp_patches/deepseek_v4/} (expert budget, converter; the MoE-cache patch with the O\_DIRECT reader is not yet in this repository) \\
 F1 & \fpath{results/2026-11-17-frontier/q_fq1_k4rn_vs_q8_bal.json}, \fpath{q_fq1_k4_vs_q8_bal.json}; \fpath{results/2026-11-07-g2-topk-decomposition/README.md}; \fpath{CURRENT_STATUS.md} (M2 round 3) \\
@@ -1395,6 +1563,13 @@ Limitations & \fpath{results/2026-11-09-audit/README.md}; TTFT: \fpath{docs/RESE
 \bottomrule
 \end{tabularx}
 \end{table*}
+
+\section{Artifacts}
+\label{app:artifacts}
+All paths are relative to the repository root. Each experiment directory has a \texttt{README.md} write-up with raw files
+beside it. Where only a file name is given, it sits in the directory named in the same row.
+
+
 
 \section{Reproduction}
 \label{app:repro}
@@ -1440,3 +1615,4 @@ Unit tests for the analysis code: \path!python3 -m unittest discover -s tests -v
 \vspace{1em}\noindent{\small Copyright Whitebad Labs. Code: Apache-2.0. Results, data and this report: CC-BY-4.0.}
 
 \end{document}
+
