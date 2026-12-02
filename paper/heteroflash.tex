@@ -207,6 +207,15 @@ Co-selection and routing patterns are studied in Patterns behind Chaos, ExFlow a
 We use NVFP4 formats from NVIDIA Model Optimizer~\citep{modelopt}, Spark kernels from the Local Inference Lab vLLM
 fork~\citep{lil}, and llama.cpp's Q4\_K and importance-matrix quantization~\citep{llamacpp}.
 
+Concurrent and independent work, SGLang Paged Experts~\citep{pagedexperts} (merged into SGLang on December~2, 2026),
+applies the same lossless GPU/RAM/SSD expert tiering that we use for DeepSeek-V4-Pro (Section~\ref{sec:res-dsv4}): $K$
+of each layer's experts sit in GPU slots and all of them in pinned RAM, with an optional NVMe tier, LRU replacement and a
+pre-copy of the next layer's predicted experts, and the output stays bit-identical. It runs DeepSeek-V4-Flash (167\,GB)
+at 13.0\tps{} on a 16\,GB RTX 5070 Ti. HeteroFlash adds to this idea lossy shortcuts held to the correctness gate of
+Section~\ref{sec:gate} (top-$K$ only on SSD misses, the mean-output stand-in, late weak picks), expert compute on a
+second machine's CPU over the network, speculative decoding with union-aware expert reuse, and a 1.6T model on two GPUs.
+A head-to-head on the same hardware is in progress.
+
 \section{System design}
 \label{sec:system}
 

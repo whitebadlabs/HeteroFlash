@@ -358,6 +358,7 @@ reproduce the results.
 Sources of the techniques used (also credited inline in "What worked and what didn't"):
 - CPU expert computation: Fiddler (arXiv 2402.07033), KTransformers, HybriMoE
 - Hot-expert offloading: Mixtral offloading (arXiv 2312.17238), MoE-Infinity, HOBBIT (arXiv 2411.01433)
+- Concurrent, independent lossless GPU/RAM/SSD expert tiering: [SGLang Paged Experts](https://www.lmsys.org/blog/2026-12-02-paged-experts/) (LMSYS, 2026-12-02), the same idea we use for DeepSeek-V4-Pro
 - NVFP4 formats and Spark kernels: NVIDIA ModelOpt; Local Inference Lab's vLLM fork and b12x
 - Q4_K experts and importance matrix: llama.cpp / ggml
 - Speculative decoding: arXiv 2211.17192, arXiv 2302.01318; FR-Spec draft vocabulary (arXiv 2502.14856)
