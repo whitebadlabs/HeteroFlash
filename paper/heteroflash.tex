@@ -214,7 +214,8 @@ pre-copy of the next layer's predicted experts, and the output stays bit-identic
 at 13.0\tps{} on a 16\,GB RTX 5070 Ti. HeteroFlash adds to this idea lossy shortcuts held to the correctness gate of
 Section~\ref{sec:gate} (top-$K$ only on SSD misses, the mean-output stand-in, late weak picks), expert compute on a
 second machine's CPU over the network, speculative decoding with union-aware expert reuse, and a 1.6T model on two GPUs.
-A head-to-head on the same hardware is in progress.
+A head-to-head on the same hardware is in progress. Section~\ref{sec:cosel} tests, in simulation, a co-selection-aware
+eviction rule for this design.
 
 \section{System design}
 \label{sec:system}
@@ -1536,18 +1537,85 @@ Q4\_K\_M model at top-8) and 22\% on gpt-oss-120b, but there speculative decodin
     22--24\tps{} (MoE blocked 45--57\ms{} per window) against 33\tps{} for plain drops. With a healthy expert server,
     two late picks are +7.6--8.2\% (Appendix~\ref{sec:res-late}) and +9.8\% with the second lane
     (Appendix~\ref{sec:res-lane}); four late picks are still $-$16.5\%.
-  \item \textbf{Grouping co-selected experts does not survive realistic load balancing.} A side study replayed routing
-    traces on 8--32 simulated GPUs. Experts do have partners, co-selected 2.2--4.3$\times$ above chance on all five
-    models studied (GLM-5.3-Flash, Qwen3.6-35B, Qwen3-30B, gpt-oss-120b, DeepSeek-V2-Lite), stable across task types.
-    Grouping partners on one GPU cuts simulated cross-GPU sends by 9--21\% at 8 GPUs against vLLM's
-    DefaultEplbPolicy~\citep{eplb}. This is the inverse of Insight 5 in Patterns behind Chaos~\citep{chaos}, which
-    advises spreading co-selected experts. But it unbalances load. Redundant-expert copies fix that only when the planner
-    sees the current batch, as MegaFlux~\citep{megaflux} does; causal planners (last batch, moving average, decode-step
-    streams) miss the balance limit in every cell.
+  \item \textbf{Grouping co-selected experts pays only when the batch's task mix matches calibration.} A side study
+    replayed routing traces on 8--32 simulated GPUs. Experts do have partners, co-selected 2.2--4.3$\times$ above chance
+    on all five models studied (GLM-5.3-Flash, Qwen3.6-35B, Qwen3-30B, gpt-oss-120b, DeepSeek-V2-Lite), stable across
+    task types. In single-task batches, grouping partners on one GPU cuts simulated cross-GPU sends by 9--21\% at 8 GPUs
+    against vLLM's DefaultEplbPolicy~\citep{eplb}. This is the inverse of Insight 5 in Patterns behind
+    Chaos~\citep{chaos}, which advises spreading co-selected experts. But it unbalances load. Redundant-expert copies fix
+    that only when the planner sees the current batch, as MegaFlux~\citep{megaflux} does; causal planners (last batch,
+    moving average, decode-step streams) miss the balance limit in every cell. A follow-up on held-out traces found one
+    setting where it works. In batches with the same task mix as calibration, partners grouped on one GPU plus a
+    per-batch copy budget of 2\% of the experts cut sends by 17--30\% against DefaultEplbPolicy, at a p95 batch
+    imbalance of 1.04--1.09 (8 GPUs, five models). That is 13--25\% fewer sends than vLLM's static redundancy at the
+    same budget. It fails once half of a batch comes from one task (p95 1.18--1.78). The greedy planner also re-copies
+    85--97\% of its slots every batch; for large experts that traffic is about as large as the dispatch it saves, so it
+    needs a planner with hysteresis before it is a real gain. The planner was revised once after the first holdout run;
+    every arm uses the same planner.
   \item \textbf{A duplicate-replica waste in vLLM's DefaultEplbPolicy.} With redundant experts it places 2 copies of one
     expert on the same GPU for 4--6\% of the spare slots, the same issue the original DeepSeek balancer fixed upstream.
     The effect on balance is small: it helps only at large replica budgets.
 \end{itemize}
+
+\subsection{Temporal co-selection for offloaded expert caches}
+\label{sec:cosel}
+Co-selection does pay in one setting: choosing which expert to evict from an offloaded GPU expert cache at batch 1.
+Lossless serving with Paged Experts~\citep{pagedexperts} keeps $K$ of each layer's experts in GPU slots, replaces them
+by LRU, and pre-copies the next layer's experts predicted by router replay. Routing has structure~\citep{chaos}, and the
+part that helps here is temporal: the experts one token uses predict which experts the next few tokens need.
+
+\phead{Method.} When a slot must be freed, each cached expert $e$ gets a linear score. Its terms are log age, log
+calibration frequency, and a temporal co-selection term: the sum, over the experts $a$ that the current token uses in
+this layer, of the log lift of ``$a$ now, then $e$ within the next $H$ tokens''. The expert with the lowest score is
+evicted. The weights are a logistic fit for ``$e$ is used in this layer within $H$ tokens''. Only the victim changes,
+so the output is unchanged.
+
+\phead{Setup.} A trace-driven simulation over routing traces (expert ids only) of six models. Each trace is split by
+prompt into calibration and holdout; all tables and weights come from calibration. The horizon was chosen on a dev split
+inside calibration: $H{=}4$ moved fewer bytes than $H{=}16$ for five of six models (one tie). The simulator models a
+per-layer GPU cache, a PCIe~5 link that serves demand misses first, and a Paged-Experts-style router-replay pre-copy.
+Our traces cannot replay the router, so the pre-copy is modelled: it keeps each true next-layer expert with probability
+0.75. Its used fraction (0.70--0.74) matches the 0.745 we measured live in SGLang. The baseline is LRU with the same
+pre-copy. The bar, set before the holdout run, was at least 15\% less stall at a realistic $K$.
+
+\begin{table}[!t]
+\centering\small
+\caption{Temporal co-selection eviction against LRU, both with the modelled router-replay pre-copy. Holdout traces,
+$K = 25\%$ of each layer's experts, batch 1. Trace-driven simulation; not yet measured on a GPU.}
+\label{tab:cosel}
+\begin{tabular}{lrrl}
+\toprule
+model & bytes & stall & verdict \\
+\midrule
+Qwen3-30B-A3B & $-$13.0\% & $-$20.6\% & pass \\
+gpt-oss-120b & $-$16.4\% & $-$20.7\% & pass \\
+Qwen3.6-35B-A3B & $-$13.1\% & $-$21.9\% & pass \\
+DeepSeek-V2-Lite & $-$5.3\% & $-$6.8\% & fail \\
+GLM-5.3-Flash & $-$1.8\% & $-$2.4\% & fail \\
+DeepSeek-V4-Pro$^{a}$ & $-$11.6\% & $-$19.5\% & fail \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.95\columnwidth}{\footnotesize $^{a}$Not attributable: recency and frequency alone give the same cut
+($-$10.8\% / $-$19.6\%). The row is hypothetical (the model does not fit in RAM) and has only 8.2K holdout tokens.}
+\end{table}
+
+\phead{Results.} The rule passes on three of six models (Table~\ref{tab:cosel}). At $K = 37.5\%$ the three passing
+models reach $-$23 to $-$27\% stall. Stall falls more than bytes, because better eviction also protects pre-copied
+experts. Three controls point to co-selection as the cause. A shuffled partner table is worse than LRU. Against a
+local-frequency control (an LRU-K or ARC-style signal), co-selection still removes 5--8\% more bytes on four models,
+but only 1\% on GLM; that control's decay was not tuned, so this margin may be overstated. Dropping the same-token
+partner feature changes nothing; dropping the temporal feature loses almost all of the gain. An offline Belady bound
+shows about 45\% headroom, so the rule captures about a third of it on the passing models.
+
+\phead{Caveats.} The timing model gives $+$6 to $+$13\% tok/s over the better of LRU and LRU with pre-copy when the
+link is the bottleneck, and near zero when compute is four times larger. That model is uncalibrated: it predicts that
+pre-copy hurts, but measured pre-copy helps (SGLang, GLM-4.5-Air: $+$1.9\%). Bytes and misses do not depend on it. A
+GPU A/B on Qwen3-30B and gpt-oss-120b is pending. Co-selection did not help elsewhere: prefetching partners
+(cross-layer, on a miss, or NVMe staging 2--4 layers ahead), storing partners together on the SSD, fitting placement to
+the prompt's prefill, and same-token pairs as an eviction signal were all no-go. The full study is in
+\fpath{docs/coselection.md}.
 
 \subsection{Other approaches that were not kept}
 \label{sec:negative}
@@ -1605,6 +1673,7 @@ F5 & \fpath{results/2026-11-16-dualmem/README.md} (section 6) \\
 F6 & \fpath{results/2026-11-17-frontier/f1_frontier_speed.json} (\texttt{coal\_*}), \fpath{coal_ab_run2.log}; \fpath{results/2026-11-16-dualmem/README.md} (section 3), \fpath{results/2026-11-08-runtime-v1/README.md} \\
 F8 & \fpath{results/2026-11-17-frontier/README.md} (``Boots and anchor checks''), \fpath{f2_frontier_speed.json}, \fpath{f3_frontier_speed.json} (\texttt{kdaoff}) \\
 F12 (co-selection study) & branch \texttt{expert-correlation} \\
+Temporal co-selection (Sec.~\ref{sec:cosel}) & \fpath{docs/coselection.md} \\
 Limitations & \fpath{results/2026-11-09-audit/README.md}; TTFT: \fpath{docs/RESEARCH_PLAN_2026-11-16.md} (first table); boot race: \fpath{results/2026-11-17-frontier/README.md}; interrupted passes: \fpath{results/2026-11-17-frontier/partial_fq2_pre1653/}, \fpath{partial_fq2_pre1919/} \\
 \bottomrule
 \end{tabularx}
