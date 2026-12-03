@@ -53,7 +53,8 @@ H tokens" on calibration data.
   6 models (GLM a tie), so H = 4 is used for all holdout numbers.
 - **Simulator:**
   - a per-layer GPU cache of K slots, persistent across requests, warm-started with the hottest calibration experts;
-  - a PCIe 5 x16 link (50 GB/s, 8 us per copy) that serves demand misses first;
+  - one PCIe 5 x16 link (50 GB/s, 8 us per copy) used in issue order: this layer's demand copies, then the next
+    layer's pre-copy, with no priority or cancel;
   - experts at 4.25 bits per weight.
 - **Router replay:** routing-id traces cannot replay the router, so the pre-copy is modelled. Each true next-layer
   expert is kept with probability 0.75, and the rest are replaced by the best co-selection guesses. The modelled used

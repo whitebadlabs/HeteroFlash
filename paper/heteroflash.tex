@@ -214,7 +214,7 @@ pre-copy of the next layer's predicted experts, and the output stays bit-identic
 at 13.0\tps{} on a 16\,GB RTX 5070 Ti. HeteroFlash adds to this idea lossy shortcuts held to the correctness gate of
 Section~\ref{sec:gate} (top-$K$ only on SSD misses, the mean-output stand-in, late weak picks), expert compute on a
 second machine's CPU over the network, speculative decoding with union-aware expert reuse, and a 1.6T model on two GPUs.
-A head-to-head on the same hardware is in progress. Section~\ref{sec:cosel} tests, in simulation, a co-selection-aware
+A head-to-head on the same hardware is in progress. Appendix~\ref{sec:cosel} tests, in simulation, a co-selection-aware
 eviction rule for this design.
 
 \section{System design}
@@ -1573,7 +1573,8 @@ so the output is unchanged.
 \phead{Setup.} A trace-driven simulation over routing traces (expert ids only) of six models. Each trace is split by
 prompt into calibration and holdout; all tables and weights come from calibration. The horizon was chosen on a dev split
 inside calibration: $H{=}4$ moved fewer bytes than $H{=}16$ for five of six models (one tie). The simulator models a
-per-layer GPU cache, a PCIe~5 link that serves demand misses first, and a Paged-Experts-style router-replay pre-copy.
+per-layer GPU cache, one PCIe~5 link used in issue order (this layer's demand copies, then the next layer's
+pre-copy, with no priority or cancel), and a Paged-Experts-style router-replay pre-copy.
 Our traces cannot replay the router, so the pre-copy is modelled: it keeps each true next-layer expert with probability
 0.75. Its used fraction (0.70--0.74) matches the 0.745 we measured live in SGLang. The baseline is LRU with the same
 pre-copy. The bar, set before the holdout run, was at least 15\% less stall at a realistic $K$.
@@ -1673,7 +1674,7 @@ F5 & \fpath{results/2026-11-16-dualmem/README.md} (section 6) \\
 F6 & \fpath{results/2026-11-17-frontier/f1_frontier_speed.json} (\texttt{coal\_*}), \fpath{coal_ab_run2.log}; \fpath{results/2026-11-16-dualmem/README.md} (section 3), \fpath{results/2026-11-08-runtime-v1/README.md} \\
 F8 & \fpath{results/2026-11-17-frontier/README.md} (``Boots and anchor checks''), \fpath{f2_frontier_speed.json}, \fpath{f3_frontier_speed.json} (\texttt{kdaoff}) \\
 F12 (co-selection study) & branch \texttt{expert-correlation} \\
-Temporal co-selection (Sec.~\ref{sec:cosel}) & \fpath{docs/coselection.md} \\
+Temporal co-selection (App.~\ref{sec:cosel}) & \fpath{docs/coselection.md} \\
 Limitations & \fpath{results/2026-11-09-audit/README.md}; TTFT: \fpath{docs/RESEARCH_PLAN_2026-11-16.md} (first table); boot race: \fpath{results/2026-11-17-frontier/README.md}; interrupted passes: \fpath{results/2026-11-17-frontier/partial_fq2_pre1653/}, \fpath{partial_fq2_pre1919/} \\
 \bottomrule
 \end{tabularx}
