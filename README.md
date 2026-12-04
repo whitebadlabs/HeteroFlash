@@ -131,7 +131,7 @@ approximate, not a clean ablation.
 
 | step | what this step means | decode tok/s | KL |
 |---|---|---|---|
-| first deployment | Off-the-shelf llama.cpp splitting the model's layers between the two machines over a 1 GbE link, no speculative decoding | 6.5 | |
+| first deployment | Off-the-shelf llama.cpp over a 1 GbE link, no speculative decoding (a device-order bug left every layer on the workstation CPU) | 6.5 | |
 | + 10G link + MTP speculative drafting | A faster cable, and the model's built-in draft head guesses 3 tokens ahead that the full model then checks in one pass | 17.0 | |
 | + vLLM runtime, all experts on the workstation CPU | Switched to our own vLLM-based runtime. About the same speed, but it is the base that allows the later GPU/CPU split | 15-18 (16.7 average) | |
 | + split by memory | Hot experts computed on the Spark GPU, the rest on the workstation CPU next to its RAM | 22-23 | 0.027 |
