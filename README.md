@@ -151,6 +151,38 @@ The GPU waits on the workstation only about 11 ms per step, the workstation CPU 
 19% of each round trip. The last two steps use that spare workstation time: one pick fewer on time, two late picks on
 the workstation (69 ms per step), then a separate network lane for those late picks (67.5 ms per step).
 
+## Reproduce a step
+
+Each row of the step table has a git tag on the first commit that holds both its measurement and the code or config
+that produced it:
+
+```
+git fetch --tags
+git checkout step-04-split-by-memory
+```
+
+The scripts were written for one Spark and one workstation and still contain host-specific paths; some read
+`ops/local.env`, which is not in the repository. The build order is in the [technical report](paper/heteroflash.pdf),
+appendix "Reproduction". Steps 9-11 and 12-14 share a commit because their results were committed together; within each
+group only the run point differs. Result paths are relative to the tagged commit.
+
+| tag | commit | what produces the number | result files |
+|---|---|---|---|
+| `step-01-first-deployment` | `ed02022` | `ops/e2e_v0.sh` (llama.cpp RPC, 1 GbE, no drafting) | `results/2026-11-07-e2e-v0/` |
+| `step-02-10g-link-mtp` | `ee378e4` | `ops/e2e_v0.sh` with the MTP draft flags passed in `LLAMA_EXTRA` (the exact flags were not recorded) | `results/2026-11-07-e2e-v1/mtp3/` |
+| `step-03-vllm-runtime-cpu-experts` | `83f812b` | `bench/dualrt/run_speed.sh cfgB_base_r1` (config B, no split) | `results/2026-11-17-dualrt/cfgB_base_r1_client.jsonl` |
+| `step-04-split-by-memory` | `bb25373` | speed: `bench/dualrt/run_split.sh` (run `m4_final_g11a7`); KL: `bench/dualrt/run_quality_chain.sh` (`q_split_bf16`) | `results/2026-11-17-dualrt/` |
+| `step-05-low-latency-link` | `c02ef07` | speed: `results/2026-11-17-frontier/coal_ab.sh` on boot `bench/dualrt/boot_frontier.sh f1` (point `coal_kdaoff_c0`); KL: `bench/dualrt/run_frontier_quality.sh` (`fq1` base) | `results/2026-11-17-frontier/` |
+| `step-06-top-7` | `d4c6790` | `bench/dualrt/run_d2_chain.sh` (boot d2, point `k7`; full KL `dq2` k7) | `results/2026-11-18-deferral/d2_speed.jsonl`, `q_dq2_k7_vs_q8_bal.json` |
+| `step-07-balance-rule` | `64be3d4` | `bench/dualrt/run_d3_chain.sh` (boot d3, point `k7_a05`) | `results/2026-11-18-deferral/d3_speed.jsonl` |
+| `step-08-4bit-attention` | `fc2a725` | `bench/dualrt/run_d4_chain.sh` (boot d4, point `k7_a05`; full KL `dq7` k7) | `results/2026-11-18-deferral/d4_speed.jsonl`, `q_dq7_k7_vs_q8_bal.json` |
+| `step-09-4bit-shared-dense` | `8f3b827` | checkpoint: `src/build_mixed_checkpoint.py --fixed fp8_nvfp4attn_sd`; speed: `bench/dualrt/run_master2_chain.sh` step A (boot d5, point `k7_a05`) | `results/2026-11-18-deferral/d5_speed.jsonl` |
+| `step-10-top-5-union-mean` | `8f3b827` | `bench/dualrt/run_master3_chain.sh` (boot d6, point `k5us_a05`; full KL `dq12` k5us) | `results/2026-11-18-deferral/d6_speed.jsonl`, `q_dq12_k5us_vs_q8_bal.json` |
+| `step-11-top-4` | `8f3b827` | `bench/dualrt/run_master3_chain.sh` (boot d6, point `k4us_a05`; full KL `dq12` k4us) | `results/2026-11-18-deferral/d6_speed.jsonl`, `q_dq12_k4us_vs_q8_bal.json` |
+| `step-12-gpu-kernel-work` | `fbcf1bb` | speed: `bench/dualrt/run_go2g.sh` (boot go2g, point `fin`); KL: `bench/dualrt/run_go2_chain.sh` (`gqf`) | `results/2026-11-24-gpuopt/` |
+| `step-13-late-weak-picks` | `fbcf1bb` | speed: `bench/dualrt/run_tv_chain.sh` (boot tv1 via `boot_late.sh`, point `L32`); KL: `bench/dualrt/run_late_chain.sh` (`lqf`) | `results/2026-11-26-toolval/`, `results/2026-11-25-late/` |
+| `step-14-second-network-lane` | `fbcf1bb` | `bench/dualrt/run_lane_chain.sh` (boot ln1 via `boot_lane.sh`, point `L32`; the workstation runs `runtime/expert_server_gguf_v6.c`) | `results/2026-11-26-lane/` |
+
 ## How the headline numbers were measured
 
 | setting | speed (tok/s) | KL | top-1 | tool calling | worst domain |
